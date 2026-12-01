@@ -191,9 +191,34 @@ function showLessonMenu(){
  }
  screen(`<div class="center"><h2>${esc(studentName)}'s Typing Progress</h2><div class="grid lesson-grid">${tiles.join("")}</div><div class="bottom">${button("BACK TO STUDENTS","showStudentMenu()")}</div></div>`);
 }
-function startKeyboardQuest(level){sessionStorage.setItem("typingUnitReturn","1");sessionStorage.setItem("typingUnitStudent",studentName);sessionStorage.setItem("typingUnitNextLesson",String((level-1)*3+4));window.location.href="Keyboard_Quest.html?level="+encodeURIComponent(level)+"&return=Typing_Unit.html"}
-function startTypingDefender(level,groupEnd){const nextLesson=groupEnd+1;sessionStorage.setItem("typingUnitReturn","1");sessionStorage.setItem("typingUnitStudent",studentName);sessionStorage.setItem("typingUnitNextLesson",String(nextLesson));window.location.href="Typing_Defender.html?level="+encodeURIComponent(level)+"&return=Typing_Unit.html&nextLesson="+encodeURIComponent(nextLesson)}
-function startCosmicDefender(level,groupEnd){const nextLesson=groupEnd+1;sessionStorage.setItem("typingUnitReturn","1");sessionStorage.setItem("typingUnitStudent",studentName);sessionStorage.setItem("typingUnitNextLesson",String(nextLesson));window.location.href="Typing_Cosmic_Defender.html?level="+encodeURIComponent(level)+"&return=Typing_Unit.html&nextLesson="+encodeURIComponent(nextLesson)}
+function startEmbeddedTypingGame(gameKey,level,groupEnd){
+ const nextLesson=groupEnd+1;
+ sessionStorage.setItem("typingUnitReturn","1");
+ sessionStorage.setItem("typingUnitStudent",studentName);
+ sessionStorage.setItem("typingUnitNextLesson",String(nextLesson));
+ sessionStorage.setItem("typingUnitGameGroup",String(groupEnd));
+ const files={keyboard:"Keyboard_Quest.html",zombie:"Typing_Defender.html",cosmic:"Typing_Cosmic_Defender.html"};
+ const file=files[gameKey];if(!file)return;
+ const src=file+"?level="+encodeURIComponent(level)+"&return=Typing_Unit.html&nextLesson="+encodeURIComponent(nextLesson)+"&groupEnd="+encodeURIComponent(groupEnd)+"&embedded=1";
+ screen(`<div style="height:calc(100vh - 20px);display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(studentName)} · ${gameKey==="keyboard"?"Keyboard Quest":gameKey==="zombie"?"Zombie Defender":"Cosmic Defender"}</strong><button onclick="showLessonMenu()">ALL LESSONS</button></div><iframe id="typingGameFrame" title="Typing game" src="${src}" style="border:0;width:100%;flex:1;min-height:0;background:#000;border-radius:8px"></iframe></div>`);
+}
+function typingUnitGameAction(action,gameKey){
+ const groupEnd=Number(sessionStorage.getItem("typingUnitGameGroup")||3);
+ const level={3:1,6:2,9:3,12:4,15:5}[groupEnd]||1;
+ if(action==="all"){showLessonMenu();return;}
+ if(action==="next"){
+  if(gameKey==="keyboard")startEmbeddedTypingGame("zombie",level,groupEnd);
+  else if(gameKey==="zombie")startEmbeddedTypingGame("cosmic",level,groupEnd);
+  else if(gameKey==="cosmic"){
+   const next=groupEnd+1;
+   if(next<=15)startLesson(next,1);else showLessonMenu();
+  }
+ }
+}
+window.typingUnitGameAction=typingUnitGameAction;
+function startKeyboardQuest(level,groupEnd){startEmbeddedTypingGame("keyboard",level,groupEnd||level*3);}
+function startTypingDefender(level,groupEnd){startEmbeddedTypingGame("zombie",level,groupEnd);}
+function startCosmicDefender(level,groupEnd){startEmbeddedTypingGame("cosmic",level,groupEnd);}
 const NINJA_GROUPS={3:{letters:"asdfjklghei."},6:{letters:"asdfjklgheirutywo"},9:{letters:"asdfjklgheirutywoqpcmvbnx"},12:{letters:"asdfjklgheirutywoqpcmvbnxz;"},15:{letters:"asdfjklgheirutywoqpcmvbnxz;"}};
 let ninjaState=null;
 let ninjaRaf=0;
@@ -248,7 +273,7 @@ function showLevelMenu(n){
 }
 function showGamesMenu(groupEnd){
  const gameLevel={3:1,6:2,9:3,12:4,15:5}[groupEnd]||1;
- screen(`<div class="center"><h2>Games</h2><div class="subtitle">Lessons ${groupEnd-2}-${groupEnd}</div><div class="grid level-grid">${button("🍓 FRUIT NINJA<br>LEVEL "+gameLevel,`startNinjaReview(${groupEnd})`)}${button("⌨️ KEYBOARD QUEST<br>LEVEL "+gameLevel,`startKeyboardQuest(${gameLevel})`)}${button("🧟 ZOMBIE DEFENDER<br>LEVEL "+gameLevel,`startTypingDefender(${gameLevel},${groupEnd})`)}${button("🌌 COSMIC DEFENDER<br>LEVEL "+gameLevel,`startCosmicDefender(${gameLevel},${groupEnd})`)}</div><div class="bottom">${button("BACK TO LESSONS","showLessonMenu()")}</div></div>`)
+ screen(`<div class="center"><h2>Games</h2><div class="subtitle">Lessons ${groupEnd-2}-${groupEnd}</div><div class="grid level-grid">${button("🍓 FRUIT NINJA<br>LEVEL "+gameLevel,`startNinjaReview(${groupEnd})`)}${button("⌨️ KEYBOARD QUEST<br>LEVEL "+gameLevel,`startKeyboardQuest(${gameLevel},${groupEnd})`)}${button("🧟 ZOMBIE DEFENDER<br>LEVEL "+gameLevel,`startTypingDefender(${gameLevel},${groupEnd})`)}${button("🌌 COSMIC DEFENDER<br>LEVEL "+gameLevel,`startCosmicDefender(${gameLevel},${groupEnd})`)}</div><div class="bottom">${button("BACK TO LESSONS","showLessonMenu()")}</div></div>`)
 }
 function startLesson(n,lvl){
  lessonNumber=n;levelNumber=lvl;prompt=LESSONS[n].levels[lvl-1];currentPosition=0;correctCount=0;errorCount=0;correctedErrorCount=0;
