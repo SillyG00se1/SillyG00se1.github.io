@@ -450,7 +450,7 @@ function showLeaderboard(levelOnly=null){
 }
 function launchCosmicDefender(){const mission=Math.min(5,Math.max(1,level));window.location.href="Typing_Cosmic_Defender.html?level="+mission+(unitIntegrated?"&return=Typing_Unit.html":"")}
 let lastStats={acc:0,wpm:0};
-function submitScore(){let n=document.getElementById("scoreName").value.trim();if(!n){alert("Please enter a name.");return}saveScore(n,lastStats);showLeaderboard(level)}
+function submitScore(){let n=document.getElementById("scoreName").value.trim();if(!n){alert("Please enter a name.");return}saveScore(n,lastStats);if(unitIntegrated){unitScoreSaved=true;showUnitGameEnd("GAME OVER");}else showLeaderboard(level)}
 const launchParams=new URLSearchParams(location.search);
 const unitIntegrated=launchParams.get("return")==="Typing_Unit.html";
 const nextLessonFromUnit=Number(launchParams.get("nextLesson")||0);
@@ -459,10 +459,20 @@ function continueToNextTypingLesson(){
  sessionStorage.setItem("typingUnitReturn","1");
  window.location.href="Typing_Unit.html?lesson="+encodeURIComponent(nextLessonFromUnit)+"&level=1";
 }
-function endGame(title="Level Complete"){running=false;cancelAnimationFrame(raf);screen="over";document.getElementById("hud").hidden=true;document.getElementById("word").hidden=true;document.getElementById("typed").hidden=true;lastStats=stats();
+let unitScoreSaved=false;
+function unitGameAction(action){if(unitIntegrated&&window.parent!==window&&typeof window.parent.typingUnitGameAction==="function"){window.parent.typingUnitGameAction(action,"zombie");return true}return false}
+function showUnitGameEnd(title){
+ const list=getScores().filter(x=>x.level===level).sort((a,b)=>b.score-a.score).slice(0,10);
+ const rows=list.map((x,i)=>'<div class="board-row"><span>'+(i+1)+'</span><span>'+esc(x.name)+'</span><span>'+x.score+'</span></div>').join("");
+ ui('<div class="overlay"><div class="panel"><h1>'+title+'</h1><h2>'+score+' points</h2><p>ACCURACY: <b>'+lastStats.acc.toFixed(0)+'%</b> &nbsp; WPM: <b>'+lastStats.wpm.toFixed(0)+'</b></p><h2>LEVEL '+level+' LEADERBOARD</h2><div class="board"><div class="board-row head"><span>#</span><span>NAME</span><span>SCORE</span></div>'+(rows||'<div class="board-row"><span>—</span><span>No scores yet</span><span>—</span></div>')+'</div>'+(unitScoreSaved?'<p>Score saved.</p>':'<input id="scoreName" class="namebox" maxlength="18" placeholder="Enter name"><button onclick="submitScore()">SAVE SCORE</button>')+'<div class="levels"><button onclick="unitGameAction(\'next\')">NEXT GAME</button><button onclick="unitGameAction(\'all\')">ALL LESSONS</button><button onclick="startGame('+level+')">PLAY AGAIN</button></div></div></div>');
+ draw();
+}
+function endGame(title="Level Complete"){
+ running=false;cancelAnimationFrame(raf);screen="over";document.getElementById("hud").hidden=true;document.getElementById("word").hidden=true;document.getElementById("typed").hidden=true;lastStats=stats();unitScoreSaved=false;
+ if(unitIntegrated){showUnitGameEnd(title);return}
  if(isTopScore(score)){ui('<div class="overlay"><div class="panel"><h1>NEW HIGH SCORE!</h1><h2>'+score+' points</h2><p>ACCURACY: <b>'+lastStats.acc.toFixed(0)+'%</b> &nbsp; WPM: <b>'+lastStats.wpm.toFixed(0)+'</b></p><input id="scoreName" class="namebox" maxlength="18" placeholder="Enter name" autofocus><div class="levels"><button onclick="submitScore()">SAVE SCORE & VIEW LEADERBOARD</button><button onclick="showLeaderboard(level)">VIEW LEADERBOARD WITHOUT SAVING</button></div></div></div>');draw();return}
- if(unitIntegrated){showLeaderboard(level);return}
- ui('<div class="overlay"><div class="panel"><h1>Zombie Defender</h1><h2>'+title+'</h2><p>SCORE: <b>'+score+'</b></p><p>ACCURACY: <b>'+lastStats.acc.toFixed(0)+'%</b> &nbsp; WPM: <b>'+lastStats.wpm.toFixed(0)+'</b></p><div class="levels"><button onclick="startGame('+level+')">PLAY AGAIN</button><button onclick="showLeaderboard(level)">THIS LEVEL LEADERBOARD</button><button onclick="showLeaderboard(level)">VIEW LEADERBOARD WITHOUT SAVING</button><button onclick="showMenu()">LEVELS</button></div></div></div>');draw()}
+ ui('<div class="overlay"><div class="panel"><h1>Zombie Defender</h1><h2>'+title+'</h2><p>SCORE: <b>'+score+'</b></p><p>ACCURACY: <b>'+lastStats.acc.toFixed(0)+'%</b> &nbsp; WPM: <b>'+lastStats.wpm.toFixed(0)+'</b></p><div class="levels"><button onclick="startGame('+level+')">PLAY AGAIN</button><button onclick="showLeaderboard(level)">THIS LEVEL LEADERBOARD</button><button onclick="showLeaderboard(level)">VIEW LEADERBOARD WITHOUT SAVING</button><button onclick="showMenu()">LEVELS</button></div></div></div>');draw()
+}
 
 addEventListener("keydown",e=>{
  if(e.key==="Escape"){e.preventDefault();showMenu();return}
