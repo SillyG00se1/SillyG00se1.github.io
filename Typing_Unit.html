@@ -255,7 +255,7 @@ function ninjaShowEndScreen(){
  ${s.scoreSaved?'<div style="margin-top:12px;font-size:22px"><b>Score saved.</b></div>':'<div style="margin-top:12px;font-size:22px"><b>Save your score:</b></div><input id="ninjaNameInput" maxlength="20" autocomplete="off" placeholder="Student name" style="width:100%;font:24px Trebuchet MS,Verdana,sans-serif;padding:10px;margin:8px 0;border:2px solid #555;border-radius:6px"><button onclick="ninjaSaveScore()" style="font:700 22px Trebuchet MS,Verdana,sans-serif;padding:12px 20px">SAVE SCORE</button>'}
  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button onclick="startNinjaReview(${s.groupEnd})">PLAY AGAIN</button><button onclick="nextFromNinja()">NEXT GAME → KEYBOARD QUEST</button><button onclick="endNinjaReview()">ALL LESSONS</button></div></div>`;
  panel.style.display="flex";
- if(!s.scoreSaved){const input=document.getElementById("ninjaNameInput");if(input){input.focus();input.select()}}
+ if(!s.scoreSaved){const input=document.getElementById("ninjaNameInput");if(input){input.value=sessionStorage.getItem("typingUnitStudent")||"";input.focus();input.select()}}
 }
 function ninjaSaveScore(){
  const s=ninjaState,input=document.getElementById("ninjaNameInput");if(!s||!input)return;
