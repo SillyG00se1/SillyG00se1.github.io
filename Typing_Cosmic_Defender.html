@@ -94,7 +94,7 @@ async function showScoreEntry(title,buttonText,afterSave){
   const list=board.map((r,i)=>'<p style="font-size:18px;margin:6px 0">'+(i+1)+'. <strong>'+escapeHtml(r.name)+'</strong> — '+r.score+' energy</p>').join("");
   overlay.innerHTML='<div class="panel"><h2>'+title+'</h2><p>Level '+(mission+1)+' · '+missions[mission].name+'</p><p><strong>Energy collected: '+score+'</strong></p><h3>LEADERBOARD</h3><div style="max-height:190px;overflow:auto;text-align:left">'+(list||'<p>No scores saved yet.</p>')+'</div>'+(saved?'<p>Score saved.</p>':'<label for="playerName" style="display:block;font-size:20px;margin:10px">Player name</label><input id="playerName" maxlength="18" style="width:min(360px,90%);font:700 24px Trebuchet MS,Arial,sans-serif;text-align:center;padding:10px;border-radius:10px;border:3px solid var(--cyan)" autocomplete="off"><button id="saveScore">SAVE SCORE</button>')+'<p id="saveError" style="color:#ffb4b4;font-size:16px"></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">'+(unitIntegrated?'<button id="nextGame">NEXT LESSON / GAME</button><button id="allLessons">ALL LESSONS</button>':'')+'<button id="retry">PLAY AGAIN</button></div></div>';
   overlay.style.display="flex";
-  if(!saved){
+  if(!saved){const nameInput=document.getElementById("playerName");if(nameInput)nameInput.value=sessionStorage.getItem("typingUnitStudent")||"";
    document.getElementById("saveScore").onclick=async()=>{
     const name=document.getElementById("playerName").value.trim();if(!name){document.getElementById("playerName").focus();return}
     const btn=document.getElementById("saveScore");btn.disabled=true;btn.textContent="SAVING…";
