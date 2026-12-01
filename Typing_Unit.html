@@ -201,6 +201,9 @@ function startEmbeddedTypingGame(gameKey,level,groupEnd){
  const file=files[gameKey];if(!file)return;
  const src=file+"?level="+encodeURIComponent(level)+"&return=Typing_Unit.html&nextLesson="+encodeURIComponent(nextLesson)+"&groupEnd="+encodeURIComponent(groupEnd)+"&embedded=1";
  screen(`<div style="height:calc(100vh - 20px);display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(studentName)} · ${gameKey==="keyboard"?"Keyboard Quest":gameKey==="zombie"?"Zombie Defender":"Cosmic Defender"}</strong><button onclick="showLessonMenu()">ALL LESSONS</button></div><iframe id="typingGameFrame" title="Typing game" src="${src}" style="border:0;width:100%;flex:1;min-height:0;background:#000;border-radius:8px"></iframe></div>`);
+ const gameFrame=document.getElementById("typingGameFrame");
+ if(gameFrame){gameFrame.tabIndex=0;gameFrame.addEventListener("load",()=>{gameFrame.focus();try{gameFrame.contentWindow.focus();const gameCanvas=gameFrame.contentDocument.querySelector("canvas");if(gameCanvas){gameCanvas.tabIndex=0;gameCanvas.focus();}}catch(e){gameFrame.focus();}});}
+
 }
 function typingUnitGameAction(action,gameKey){
  const groupEnd=Number(sessionStorage.getItem("typingUnitGameGroup")||3);
