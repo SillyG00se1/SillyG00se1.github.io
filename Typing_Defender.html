@@ -476,7 +476,7 @@ function endGame(title="Level Complete"){
 }
 
 addEventListener("keydown",e=>{
- if(e.key==="Escape"){e.preventDefault();showMenu();return}
+ if(e.key==="Escape"){e.preventDefault();if(unitIntegrated&&window.parent!==window&&typeof window.parent.typingUnitGameAction==="function")window.parent.typingUnitGameAction("all","zombie");else showMenu();return}
  if(e.target&&["INPUT","TEXTAREA"].includes(e.target.tagName))return;
  if(!running||screen!=="game")return;
  if(e.key==="Enter"){e.preventDefault();return}
