@@ -75,7 +75,7 @@ function overUI(){
   const rows=list.map((q,i)=>'<div class="result" style="font-size:18px">'+(i+1)+'. '+String(q.name).replace(/[&<>]/g,"")+' — '+q.score+'</div>').join("");
   d.innerHTML='<div class="gameover">GAME OVER</div><div class="result">SCORE: '+score+' · ACCURACY: '+st.acc.toFixed(1)+'% · WPM: '+st.wpm.toFixed(1)+'</div><h2>LEADERBOARD</h2><div style="max-height:220px;overflow:auto">'+(rows||'<div class="result">No scores yet</div>')+'</div>'+(unitScoreSaved?'<div class="result">Score saved.</div>':'<input id="kqName" class="name" maxlength="20" placeholder="Student name"><button class="big" id="kqSave">SAVE SCORE</button>')+'<div><button class="big" onclick="unitGameAction(\'next\')">NEXT GAME</button><button class="big" onclick="unitGameAction(\'all\')">ALL LESSONS</button><button class="big" onclick="startGame(level)">PLAY AGAIN</button></div>';
   document.getElementById("app").appendChild(d);
-  if(!unitScoreSaved){nameBox=document.getElementById("kqName");document.getElementById("kqSave").onclick=saveLevel;}
+  if(!unitScoreSaved){nameBox=document.getElementById("kqName");nameBox.value=sessionStorage.getItem("typingUnitStudent")||"";document.getElementById("kqSave").onclick=saveLevel;}
   return;
  }
  const nextLesson=Number(sessionStorage.getItem("typingUnitNextLesson")||0);
