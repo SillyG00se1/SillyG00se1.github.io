@@ -466,6 +466,7 @@ function showUnitGameEnd(title){
  const rows=list.map((x,i)=>'<div class="board-row"><span>'+(i+1)+'</span><span>'+esc(x.name)+'</span><span>'+x.score+'</span></div>').join("");
  ui('<div class="overlay"><div class="panel"><h1>'+title+'</h1><h2>'+score+' points</h2><p>ACCURACY: <b>'+lastStats.acc.toFixed(0)+'%</b> &nbsp; WPM: <b>'+lastStats.wpm.toFixed(0)+'</b></p><h2>LEVEL '+level+' LEADERBOARD</h2><div class="board"><div class="board-row head"><span>#</span><span>NAME</span><span>SCORE</span></div>'+(rows||'<div class="board-row"><span>—</span><span>No scores yet</span><span>—</span></div>')+'</div>'+(unitScoreSaved?'<p>Score saved.</p>':'<input id="scoreName" class="namebox" maxlength="18" placeholder="Enter name"><button onclick="submitScore()">SAVE SCORE</button>')+'<div class="levels"><button onclick="unitGameAction(\'next\')">NEXT GAME</button><button onclick="unitGameAction(\'all\')">ALL LESSONS</button><button onclick="startGame('+level+')">PLAY AGAIN</button></div></div></div>');
  draw();
+ const scoreName=document.getElementById("scoreName");if(scoreName)scoreName.value=sessionStorage.getItem("typingUnitStudent")||"";
 }
 function endGame(title="Level Complete"){
  running=false;cancelAnimationFrame(raf);screen="over";document.getElementById("hud").hidden=true;document.getElementById("word").hidden=true;document.getElementById("typed").hidden=true;lastStats=stats();unitScoreSaved=false;
