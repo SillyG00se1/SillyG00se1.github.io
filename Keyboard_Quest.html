@@ -56,7 +56,7 @@ function loop(now){if(!running)return;let dt=Math.min(.035,(now-last)/1000||.016
   draw();
   raf=requestAnimationFrame(loop)}
 function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startGame(n){unitScoreSaved=false;level=n||level;clearUI();cancelAnimationFrame(raf);screen="game";running=true;score=correct=wrong=0;combo=0;dist=0;obs=[];parts=[];booms=[];approachSpeed=0;slowUntil=0;successfulHits=0;correctStreak=0;speedWpm=20;queue=shuffleArray([...KEYS[level]]);start=last=performance.now();spawn=0;cloudsMake();spawnObstacle();raf=requestAnimationFrame(loop)}
+function startGame(n){unitScoreSaved=false;level=n||level;clearUI();cancelAnimationFrame(raf);screen="game";running=true;try{window.focus();c.tabIndex=0;c.focus()}catch(e){}score=correct=wrong=0;combo=0;dist=0;obs=[];parts=[];booms=[];approachSpeed=0;slowUntil=0;successfulHits=0;correctStreak=0;speedWpm=20;queue=shuffleArray([...KEYS[level]]);start=last=performance.now();spawn=0;cloudsMake();spawnObstacle();raf=requestAnimationFrame(loop)}
 let pendingTopTen=false;
 function finish(){if(!running)return;running=false;cancelAnimationFrame(raf);raf=0;pendingTopTen=topTen();if(!pendingTopTen&&!unitIntegrated)addScore();screen="game_over";draw()}
 function completeLevel(){running=false;screen="level_complete";pendingTopTen=topTen();if(!pendingTopTen&&!unitIntegrated)addScore();completeUI(pendingTopTen)}
