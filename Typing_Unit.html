@@ -295,7 +295,7 @@ function wrapAtWords(value,maxChars=75){
 }
 function showTypingScreen(){
  let chars="";
- for(const line of wrapAtWords(prompt)){
+ for(const line of wrapAtWords(prompt,lessonNumber===10&&levelNumber===3?69:75)){
   let row="",offset=0;
   for(const word of line.text.match(/[^ ]+ ?| +/g)||[]){
    const wordChars=word.split("").map(c=>{const i=line.start+offset++;return `<span id="c${i}" class="char">${c===" "?"\u00a0":esc(c)}</span>`;}).join("");
