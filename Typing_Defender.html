@@ -100,7 +100,7 @@ function showMenu(){
  draw();
 }
 function startGame(n){
- level=Number(n)||1;currentScene=level;screen="game";running=true;score=correct=wrong=0;typed="";combo=0;round=0;spawnTimer=0;shake=0;slowTimer=0;targetWordLength=3;lengthStreak=0;correctWordsTotal=0;correctWordsInRow=0;startTime=performance.now();
+ level=Number(n)||1;currentScene=level;screen="game";running=true;try{window.focus();canvas.tabIndex=0;canvas.focus()}catch(e){}score=correct=wrong=0;typed="";combo=0;round=0;spawnTimer=0;shake=0;slowTimer=0;targetWordLength=3;lengthStreak=0;correctWordsTotal=0;correctWordsInRow=0;startTime=performance.now();
  zombies=[];splats=[];particles=[];clouds=[];
  for(let i=0;i<5;i++)clouds.push({x:Math.random()*W,y:80+Math.random()*170,s:35+Math.random()*70,v:8+Math.random()*12});
  document.getElementById("hud").hidden=false;document.getElementById("word").hidden=false;document.getElementById("typed").hidden=false;
@@ -479,8 +479,7 @@ addEventListener("keydown",e=>{
  if(e.key==="Escape"){e.preventDefault();if(unitIntegrated&&window.parent!==window&&typeof window.parent.typingUnitGameAction==="function")window.parent.typingUnitGameAction("all","zombie");else showMenu();return}
  if(e.target&&["INPUT","TEXTAREA"].includes(e.target.tagName))return;
  if(!running||screen!=="game")return;
- if(e.key==="Enter"){e.preventDefault();return}
- if(e.code==="Space"||e.key===" "){
+ if(e.code==="Space"||e.key===" "||e.key==="Enter"){
   e.preventDefault();
   if(wordIndex>=word.length&&word.length>0)paintball();
   return;
