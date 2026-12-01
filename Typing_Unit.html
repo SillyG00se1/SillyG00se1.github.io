@@ -241,8 +241,26 @@ function startLesson(n,lvl){
  lessonNumber=n;levelNumber=lvl;prompt=LESSONS[n].levels[lvl-1];currentPosition=0;correctCount=0;errorCount=0;correctedErrorCount=0;
  timerStarted=false;startTime=0;submitted=false;characterStatus=Array.from(prompt,()=> "untyped");typedText="";showTypingScreen()
 }
+function wrapAtWords(value,maxChars=75){
+ const rows=[];let start=0;
+ while(start<value.length){
+  let end=Math.min(start+maxChars,value.length);
+  if(end<value.length){const space=value.lastIndexOf(" ",end-1);if(space>=start)end=space+1;}
+  if(end<=start)end=Math.min(start+maxChars,value.length);
+  rows.push({start,text:value.slice(start,end)});start=end;
+ }
+ return rows;
+}
 function showTypingScreen(){
- let chars="",start=0;while(start<prompt.length){let end=Math.min(start+75,prompt.length);if(end<prompt.length){let space=prompt.lastIndexOf(" ",end-1);if(space>=start)end=space+1}if(end<=start)end=Math.min(start+75,prompt.length);let segment=prompt.slice(start,end),row="",offset=0;for(const word of segment.match(/[^ ]+ ?| +/g)||[]){let wordChars=word.split("").map(c=>{let i=start+offset++;return `<span id="c${i}" class="char">${c===" "?"\u00a0":esc(c)}</span>`}).join("");row+=`<span class="prompt-word">${wordChars}</span>`;}chars+=`<div class="prompt-row">${row}</div>`;start=end;}
+ let chars="";
+ for(const line of wrapAtWords(prompt)){
+  let row="",offset=0;
+  for(const word of line.text.match(/[^ ]+ ?| +/g)||[]){
+   const wordChars=word.split("").map(c=>{const i=line.start+offset++;return `<span id="c${i}" class="char">${c===" "?"\u00a0":esc(c)}</span>`;}).join("");
+   row+=`<span class="prompt-word">${wordChars}</span>`;
+  }
+  chars+=`<div class="prompt-row">${row}</div>`;
+ }
  screen(`<div class="typing-wrap"><h2>Lesson ${lessonNumber} • Level ${levelNumber}: ${LEVEL_NAMES[levelNumber-1]}</h2><div style="font-size:20px;margin-bottom:8px">${esc(studentName)}</div>
  <div id="prompt" class="prompt">${chars}</div>
  <textarea id="typingArea" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div id="timer" class="timer">Time: 0.0 seconds</div>
@@ -251,7 +269,7 @@ function showTypingScreen(){
 }
 function startTimer(){if(!timerStarted){timerStarted=true;startTime=performance.now()}}
 function updateTimer(){let e=document.getElementById("timer");if(!e)return;e.textContent=`Time: ${timerStarted?((performance.now()-startTime)/1000).toFixed(1):"0.0"} seconds`;timerId=requestAnimationFrame(updateTimer)}
-function renderTypingArea(){let a=document.getElementById("typingArea");if(!a)return;let rows=[],start=0;while(start<typedText.length){let end=Math.min(start+75,typedText.length);if(end<typedText.length){let space=typedText.lastIndexOf(" ",end-1);if(space>=start)end=space;}if(end<=start)end=Math.min(start+75,typedText.length);rows.push(typedText.slice(start,end));start=end;if(start<typedText.length&&typedText[start]===" ")start++;}a.value=rows.join("\n");keepTypingCaretAtEnd()}
+function renderTypingArea(){let a=document.getElementById("typingArea");if(!a)return;a.value=wrapAtWords(typedText).map(row=>row.text).join("\n");keepTypingCaretAtEnd()}
 function keepTypingCaretAtEnd(){const a=document.getElementById("typingArea");if(!a)return;const end=a.value.length;try{a.setSelectionRange(end,end)}catch(e){}}
 function updatePromptColors(){characterStatus.forEach((s,i)=>{let e=document.getElementById("c"+i);if(!e)return;e.className="char";if(i===currentPosition)e.classList.add("current");else if(i===currentPosition+1&&prompt[i]===" "){}else if(s==="correct")e.classList.add("correct");else if(s==="error")e.classList.add("error");else if(s==="corrected")e.classList.add("corrected")})}
 function handleKey(e){
