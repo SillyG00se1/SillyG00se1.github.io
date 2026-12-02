@@ -26,7 +26,7 @@
 <div id="collections" class="muted">Connect to inspect the device's input, output, and feature reports.</div>
 </section>
 <section class="card" id="tinyusbCard">
-<h2>Keyboard switch interface (TinyUSB / LOLIN-S2-MINI)</h2>
+<h2>Four-input USB-C switch interface (TinyUSB / LOLIN-S2-MINI)</h2>
 <div class="row"><button class="primary" id="keyboardTest">Start keyboard switch test</button><button id="keyboardClear">Clear</button></div>
 <div id="keyboardStatus" class="status" role="status">Start the test, then press the switch connected to the TinyUSB interface. This tests keyboard output; it does not reprogram the interface.</div>
 <div class="grid" style="margin-top:10px">
@@ -36,10 +36,12 @@
 <div class="info" style="margin-top:12px">
 <strong>Reprogram switch outputs</strong>
 <div class="row"><button class="primary" id="serialConnect">Connect to switch interface</button><button id="serialRead" disabled>Read saved settings</button></div>
-<div id="serialStatus" class="status" role="status">Connect the LOLIN-S2-MINI to this computer with USB, then connect here to configure its outputs.</div>
+<div id="serialStatus" class="status" role="status">Connect the four-input USB-C switch interface to this computer, then connect here to configure inputs 01–04.</div>
 <div class="grid" style="margin-top:10px">
-<div><label>Switch port 1 / GPIO 1<br><select id="tinyKey1" disabled></select></label><label>Action<br><select id="tinyMode1" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div>
-<div><label>Switch port 2 / GPIO 2<br><select id="tinyKey2" disabled></select></label><label>Action<br><select id="tinyMode2" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div>
+<div class="info"><strong>Input 01 / GPIO 1</strong><div class="row"><label>Key <select id="tinyKey1" disabled></select></label><label>Action <select id="tinyMode1" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div></div>
+<div class="info"><strong>Input 02 / GPIO 2</strong><div class="row"><label>Key <select id="tinyKey2" disabled></select></label><label>Action <select id="tinyMode2" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div></div>
+<div class="info"><strong>Input 03 / GPIO 3</strong><div class="row"><label>Key <select id="tinyKey3" disabled></select></label><label>Action <select id="tinyMode3" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div></div>
+<div class="info"><strong>Input 04 / GPIO 4</strong><div class="row"><label>Key <select id="tinyKey4" disabled></select></label><label>Action <select id="tinyMode4" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div></div>
 </div>
 <div class="row"><button class="primary" id="serialSave" disabled>Save assignments to interface</button></div>
 </div>
@@ -85,7 +87,7 @@ const HID_KEYS = [
  ["Print Screen",70],["Scroll Lock",71],["Pause",72],["Insert",73],["Home",74],["Page Up",75],["End",77],["Page Down",78],["Right Arrow",79],["Left Arrow",80],["Down Arrow",81],["Up Arrow",82],["Num Lock",83],["Keypad /",84],["Keypad *",85],["Keypad -",86],["Keypad +",87],["Keypad Enter",88],["Keypad 1",89],["Keypad 2",90],["Keypad 3",91],["Keypad 4",92],["Keypad 5",93],["Keypad 6",94],["Keypad 7",95],["Keypad 8",96],["Keypad 9",97],["Keypad 0",98],["Keypad .",99],["Application/Menu",101]
 ];
 for (const [label, usage] of HID_KEYS) $("key").add(new Option(label, String(usage)));
-for (const id of ["tinyKey1","tinyKey2"]) for (const [label,usage] of HID_KEYS) $(id).add(new Option(label,String(usage)));
+for (const id of ["tinyKey1","tinyKey2","tinyKey3","tinyKey4"]) for (const [label,usage] of HID_KEYS) $(id).add(new Option(label,String(usage)));
 let serialPort=null, serialReader=null, serialWriter=null, serialBuffer="", serialWaiters=[];
 function serialLine(line){
  line=line.trim(); if(!line)return; log("SERIAL RX "+line);
@@ -122,14 +124,17 @@ async function serialCommand(command,test){
  return await response;
 }
 function setSerialControls(connected){
- ["tinyKey1","tinyKey2","tinyMode1","tinyMode2","serialRead","serialSave"].forEach(id=>$(id).disabled=!connected);
+ ["tinyKey1","tinyKey2","tinyKey3","tinyKey4","tinyMode1","tinyMode2","tinyMode3","tinyMode4","serialRead","serialSave"].forEach(id=>$(id).disabled=!connected);
  $("serialConnect").textContent=connected?"Switch interface connected":"Connect to switch interface";
 }
 async function readTinySettings(){
  const line=await serialCommand("GET",s=>s.startsWith("CFG,"));
  const p=line.split(",");
- if(p.length!==5)throw new Error("Unrecognized settings reply: "+line);
- $("tinyKey1").value=p[1];$("tinyMode1").value=p[2];$("tinyKey2").value=p[3];$("tinyMode2").value=p[4];
+ if(p.length!==9)throw new Error("Unrecognized four-input settings reply: "+line);
+ for(let port=1;port<=4;port++){
+  $("tinyKey"+port).value=p[1+(port-1)*2];
+  $("tinyMode"+port).value=p[2+(port-1)*2];
+ }
  $("serialStatus").textContent="Settings read from the board.";
 }
 $("serialConnect").addEventListener("click",async()=>{
@@ -147,7 +152,8 @@ $("serialConnect").addEventListener("click",async()=>{
 $("serialRead").addEventListener("click",async()=>{try{await readTinySettings();}catch(e){$("serialStatus").textContent=e.message;}});
 $("serialSave").addEventListener("click",async()=>{
  try{
-  const configs=[[1,$("tinyKey1").value,$("tinyMode1").value],[2,$("tinyKey2").value,$("tinyMode2").value]];
+  const configs=[];
+  for(let port=1;port<=4;port++) configs.push([port,$("tinyKey"+port).value,$("tinyMode"+port).value]);
   for(const [port,key,mode] of configs){
    const line=await serialCommand("SET,"+port+","+key+","+mode,s=>s.startsWith("OK,"+port+",")||s.startsWith("ERR,"));
    if(line.startsWith("ERR,"))throw new Error(line);
