@@ -88,44 +88,88 @@ const HID_KEYS = [
 ];
 for (const [label, usage] of HID_KEYS) $("key").add(new Option(label, String(usage)));
 for (const id of ["tinyKey1","tinyKey2","tinyKey3","tinyKey4"]) for (const [label,usage] of HID_KEYS) $(id).add(new Option(label,String(usage)));
-let serialPort=null, serialReader=null, serialWriter=null, serialBuffer="", serialWaiters=[];
+let serialPort=null, serialReader=null, serialWriter=null, serialBuffer="", serialWaiters=[], serialReadTask=null, serialConnecting=false;
 function serialLine(line){
  line=line.trim(); if(!line)return; log("SERIAL RX "+line);
  const i=serialWaiters.findIndex(w=>w.test(line));
  if(i>=0){const w=serialWaiters.splice(i,1)[0];w.resolve(line);}
 }
-async function serialReadLoop(){
+async function serialReadLoop(port){
  const decoder=new TextDecoder();
+ const reader=port.readable.getReader();
+ serialReader=reader;
+ log("SERIAL reader ready");
  try{
-  while(serialPort && serialPort.readable){
-   serialReader=serialPort.readable.getReader();
-   try{
-    while(true){
-     const {value,done}=await serialReader.read(); if(done)break;
-     serialBuffer+=decoder.decode(value,{stream:true});
-     let nl; while((nl=serialBuffer.indexOf("\n"))>=0){const line=serialBuffer.slice(0,nl);serialBuffer=serialBuffer.slice(nl+1);serialLine(line);}
+  while(true){
+   const {value,done}=await reader.read();
+   if(done)break;
+   if(value && value.length){
+    const chunk=decoder.decode(value,{stream:true});
+    log("SERIAL RX bytes "+Array.from(value,b=>b.toString(16).padStart(2,"0")).join(" ").toUpperCase());
+    serialBuffer+=chunk;
+    let nl;
+    while((nl=serialBuffer.indexOf("\n"))>=0){
+     const line=serialBuffer.slice(0,nl);
+     serialBuffer=serialBuffer.slice(nl+1);
+     serialLine(line);
     }
-   }finally{serialReader.releaseLock();serialReader=null;}
-   break;
+   }
   }
- }catch(e){$("serialStatus").textContent="Serial connection ended: "+e.message;}
+ }catch(e){
+  if(port===serialPort) $("serialStatus").textContent="Serial connection ended: "+e.message;
+  if(port===serialPort) log("Serial reader error: "+e.message);
+ }finally{
+  try{reader.releaseLock();}catch(_){}
+  if(serialReader===reader)serialReader=null;
+ }
 }
-function waitSerial(test,timeout=2500){
+function waitSerial(test,timeout=5000){
  return new Promise((resolve,reject)=>{
-  const entry={test,resolve};serialWaiters.push(entry);
-  setTimeout(()=>{const i=serialWaiters.indexOf(entry);if(i>=0){serialWaiters.splice(i,1);reject(new Error("No response from switch interface."));}},timeout);
+  const entry={test,resolve,reject};
+  serialWaiters.push(entry);
+  entry.timer=setTimeout(()=>{
+   const i=serialWaiters.indexOf(entry);
+   if(i>=0){serialWaiters.splice(i,1);reject(new Error("No response from switch interface. Check that the board is connected and the correct USB serial port was selected."));}
+  },timeout);
  });
 }
 async function serialCommand(command,test){
  if(!serialWriter)throw new Error("Connect to the switch interface first.");
  const response=waitSerial(test);
- await serialWriter.write(new TextEncoder().encode(command+"\n"));
- log("SERIAL TX "+command);
+ try{
+  await serialWriter.write(new TextEncoder().encode(command+"\n"));
+  log("SERIAL TX "+command);
+ }catch(e){
+  const i=serialWaiters.findIndex(w=>w===response);
+  if(i>=0)serialWaiters.splice(i,1);
+  throw e;
+ }
  return await response;
 }
 function setSerialControls(connected){
  ["tinyKey1","tinyKey2","tinyKey3","tinyKey4","tinyMode1","tinyMode2","tinyMode3","tinyMode4","serialRead","serialSave"].forEach(id=>$(id).disabled=!connected);
- $("serialConnect").textContent=connected?"Switch interface connected":"Connect to switch interface";
+ $("serialConnect").textContent=connected?"Disconnect switch interface":"Connect to switch interface";
+}
+async function closeSerialConnection(){
+ const port=serialPort;
+ const reader=serialReader;
+ const writer=serialWriter;
+ serialPort=null;
+ serialReader=null;
+ serialWriter=null;
+ serialBuffer="";
+ for(const waiter of serialWaiters.splice(0)){
+  clearTimeout(waiter.timer);
+  waiter.reject(new Error("Serial connection closed."));
+ }
+ if(reader){try{await reader.cancel();}catch(_){}}
+ if(serialReadTask){try{await serialReadTask;}catch(_){} serialReadTask=null;}
+ if(writer){try{writer.releaseLock();}catch(_){}}
+ if(port){
+  try{if(port.readable?.locked || port.writable?.locked) log("Serial stream is still locked; waiting for release.");}catch(_){}
+  try{await port.close();}catch(e){log("Serial close warning: "+e.message);}
+ }
+ setSerialControls(false);
 }
 async function readTinySettings(){
  const line=await serialCommand("GET",s=>s.startsWith("CFG,"));
@@ -138,19 +182,44 @@ async function readTinySettings(){
  $("serialStatus").textContent="Settings read from the board.";
 }
 $("serialConnect").addEventListener("click",async()=>{
+ if(serialConnecting)return;
+ if(serialPort){await closeSerialConnection();$("serialStatus").textContent="Disconnected.";return;}
  if(!("serial" in navigator)){ $("serialStatus").textContent="Web Serial is unavailable. Use current Chrome or Edge on HTTPS.";return;}
+ serialConnecting=true;
+ $("serialConnect").disabled=true;
  try{
-  serialPort=await navigator.serial.requestPort({filters:[{usbVendorId:0x303A,usbProductId:0x80C2}]});
-  await serialPort.open({baudRate:115200});
-  serialWriter=serialPort.writable.getWriter();
-  setSerialControls(true); serialReadLoop();
+  const port=await navigator.serial.requestPort({filters:[{usbVendorId:0x303A,usbProductId:0x80C2}]});
+  serialPort=port;
+  await port.open({baudRate:115200});
+  if(!port.readable || !port.writable)throw new Error("The selected USB device did not expose readable and writable serial streams.");
+  serialWriter=port.writable.getWriter();
+  serialBuffer="";
+  serialReadTask=serialReadLoop(port);
+  await port.setSignals({dataTerminalReady:true,requestToSend:false});
+  setSerialControls(true);
+  $("serialConnect").disabled=true;
   $("serialStatus").textContent="Connected. Reading saved assignments…";
-  await new Promise(r=>setTimeout(r,700));
+  log("Serial port opened at 115200 baud; DTR asserted.");
+  await new Promise(r=>setTimeout(r,500));
   await readTinySettings();
- }catch(e){$("serialStatus").textContent="Connection failed: "+e.message;log("Serial connection error: "+e.message);setSerialControls(false);try{await serialPort?.close();}catch(_){}serialPort=null;serialWriter=null;}
+  $("serialConnect").disabled=false;
+ }catch(e){
+  $("serialStatus").textContent="Connection failed: "+e.message;
+  log("Serial connection error: "+e.message);
+  await closeSerialConnection();
+ }finally{
+  serialConnecting=false;
+  $("serialConnect").disabled=false;
+ }
 });
-$("serialRead").addEventListener("click",async()=>{try{await readTinySettings();}catch(e){$("serialStatus").textContent=e.message;}});
+$("serialRead").addEventListener("click",async()=>{
+ $("serialRead").disabled=true;
+ try{await readTinySettings();}
+ catch(e){$("serialStatus").textContent=e.message;log("Serial read error: "+e.message);}
+ finally{$("serialRead").disabled=!serialPort;}
+});
 $("serialSave").addEventListener("click",async()=>{
+ $("serialSave").disabled=true;
  try{
   const configs=[];
   for(let port=1;port<=4;port++) configs.push([port,$("tinyKey"+port).value,$("tinyMode"+port).value]);
@@ -159,8 +228,9 @@ $("serialSave").addEventListener("click",async()=>{
    if(line.startsWith("ERR,"))throw new Error(line);
   }
   await readTinySettings();
-  $("serialStatus").textContent="Both switch assignments were saved to the board.";
+  $("serialStatus").textContent="Switch assignments saved to the board.";
  }catch(e){$("serialStatus").textContent="Could not save settings: "+e.message;log("Serial save error: "+e.message);}
+ finally{$("serialSave").disabled=!serialPort;}
 });
 window.addEventListener("beforeunload",()=>{try{serialReader?.cancel();serialWriter?.releaseLock();serialPort?.close();}catch(_){}});
 
