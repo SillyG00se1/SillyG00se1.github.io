@@ -170,21 +170,24 @@ function deviceType(d=device){if(!d)return "none";if(d.vendorId===IKKEGOL.vendor
 function pedalCount(d=device){return deviceType(d)==="ikkegol"?2:3;}
 function updatePedalChoices(){const select=$("pedal"),count=pedalCount();const previous=Number(select.value)||1;select.replaceChildren();const labels=deviceType()==="ikkegol"?["Pedal 1 / Left","Pedal 2 / Right"]:["Pedal 1 / Left","Pedal 2 / Center","Pedal 3 / Right"];for(let n=1;n<=count;n++)select.add(new Option(labels[n-1],String(n)));select.value=String(Math.min(previous,count));}
 let keyboardTestActive=false,keyboardPressCount=0,keyboardLastKey="";
-function keyboardKeyName(event){if(event.code==="Space")return "Space";if(event.code==="Enter"||event.code==="NumpadEnter")return "Enter";return event.key;}
+function keyboardKeyName(event){
+ if(event.code==="Space")return "Space";
+ if(event.code==="Enter"||event.code==="NumpadEnter")return "Enter";
+ if(event.code==="Backspace")return "Backspace";
+ if(event.code==="Delete")return "Delete";
+ if(event.code==="Tab")return "Tab";
+ return event.key || event.code || "Unknown key";
+}
 function keyboardSwitchDown(event){
  if(!keyboardTestActive)return;
- if(event.code==="Space"||event.code==="Enter"||event.code==="NumpadEnter"){
-  keyboardLastKey=event.code==="Space"?"Space":"Enter";
-  $("keyboardKey").textContent=keyboardLastKey;
-  $("keyboardStatus").textContent="Detected "+keyboardLastKey+" keydown. Release the switch to complete the press.";
-  if(!event.repeat){keyboardPressCount++;$("keyboardCount").textContent=keyboardPressCount+" presses";}
- }
+ keyboardLastKey=keyboardKeyName(event);
+ $("keyboardKey").textContent=keyboardLastKey;
+ $("keyboardStatus").textContent="Detected "+keyboardLastKey+" keydown. Release the switch to complete the press.";
+ if(!event.repeat){keyboardPressCount++;$("keyboardCount").textContent=keyboardPressCount+" presses";}
 }
 function keyboardSwitchUp(event){
  if(!keyboardTestActive)return;
- if(event.code==="Space"||event.code==="Enter"||event.code==="NumpadEnter"){
-  $("keyboardStatus").textContent="Detected "+(event.code==="Space"?"Space":"Enter")+" press and release.";
- }
+ $("keyboardStatus").textContent="Detected "+keyboardKeyName(event)+" press and release.";
 }
 function log(message) {
  const line = "[" + new Date().toLocaleTimeString() + "] " + message;
