@@ -26,7 +26,7 @@
 <div id="collections" class="muted">Connect to inspect the device's input, output, and feature reports.</div>
 </section>
 <section class="card" id="tinyusbCard">
-<h2>Four-input USB-C switch interface (TinyUSB / LOLIN-S2-MINI)</h2>
+<h2 id="tinyTitle">USB-C switch interface (TinyUSB / LOLIN-S2-MINI)</h2>
 <div class="row"><button class="primary" id="keyboardTest">Start keyboard switch test</button><button id="keyboardClear">Clear</button></div>
 <div id="keyboardStatus" class="status" role="status">Start the test, then press the switch connected to the TinyUSB interface. This tests keyboard output; it does not reprogram the interface.</div>
 <div class="grid" style="margin-top:10px">
@@ -36,7 +36,7 @@
 <div class="info" style="margin-top:12px">
 <strong>Reprogram switch outputs</strong>
 <div class="row"><button class="primary" id="serialConnect">Connect to switch interface</button><button id="serialRead" disabled>Read saved settings</button></div>
-<div id="serialStatus" class="status" role="status">Connect the four-input USB-C switch interface to this computer, then connect here to configure inputs 01–04.</div>
+<div id="serialStatus" class="status" role="status">Connect the USB-C switch interface to this computer, then connect here to configure its inputs.</div>
 <div class="grid" style="margin-top:10px">
 <div class="info"><strong>Input 01 / GPIO 1</strong><div class="row"><label>Key <select id="tinyKey1" disabled></select></label><label>Action <select id="tinyMode1" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div></div>
 <div class="info"><strong>Input 02 / GPIO 2</strong><div class="row"><label>Key <select id="tinyKey2" disabled></select></label><label>Action <select id="tinyMode2" disabled><option value="1">Press once</option><option value="2">Hold while pressed</option></select></label></div></div>
@@ -88,7 +88,7 @@ const HID_KEYS = [
 ];
 for (const [label, usage] of HID_KEYS) $("key").add(new Option(label, String(usage)));
 for (const id of ["tinyKey1","tinyKey2","tinyKey3","tinyKey4"]) for (const [label,usage] of HID_KEYS) $(id).add(new Option(label,String(usage)));
-let serialPort=null, serialReader=null, serialWriter=null, serialBuffer="", serialWaiters=[], serialReadTask=null, serialConnecting=false;
+let serialPort=null, serialReader=null, serialWriter=null, serialBuffer="", serialWaiters=[], serialReadTask=null, serialConnecting=false, serialInputCount=4;
 function serialLine(line){
  line=line.trim(); if(!line)return; log("SERIAL RX "+line);
  const i=serialWaiters.findIndex(w=>w.test(line));
@@ -174,12 +174,19 @@ async function closeSerialConnection(){
 async function readTinySettings(){
  const line=await serialCommand("GET",s=>s.startsWith("CFG,"));
  const p=line.split(",");
- if(p.length!==9)throw new Error("Unrecognized four-input settings reply: "+line);
+ const detectedCount=(p.length-1)/2;
+ if(!Number.isInteger(detectedCount) || ![2,4].includes(detectedCount)) throw new Error("Unrecognized switch-interface settings reply: "+line);
+ serialInputCount=detectedCount;
+ $("tinyTitle").textContent=detectedCount+"-input USB-C switch interface (TinyUSB / LOLIN-S2-MINI)";
  for(let port=1;port<=4;port++){
-  $("tinyKey"+port).value=p[1+(port-1)*2];
-  $("tinyMode"+port).value=p[2+(port-1)*2];
+  const visible=port<=detectedCount;
+  $("tinyKey"+port).closest(".info").hidden=!visible;
+  if(visible){
+   $("tinyKey"+port).value=p[1+(port-1)*2];
+   $("tinyMode"+port).value=p[2+(port-1)*2];
+  }
  }
- $("serialStatus").textContent="Settings read from the board.";
+ $("serialStatus").textContent="Settings read from the "+detectedCount+"-input board.";
 }
 $("serialConnect").addEventListener("click",async()=>{
  if(serialConnecting)return;
@@ -222,7 +229,7 @@ $("serialSave").addEventListener("click",async()=>{
  $("serialSave").disabled=true;
  try{
   const configs=[];
-  for(let port=1;port<=4;port++) configs.push([port,$("tinyKey"+port).value,$("tinyMode"+port).value]);
+  for(let port=1;port<=serialInputCount;port++) configs.push([port,$("tinyKey"+port).value,$("tinyMode"+port).value]);
   for(const [port,key,mode] of configs){
    const line=await serialCommand("SET,"+port+","+key+","+mode,s=>s.startsWith("OK,"+port+",")||s.startsWith("ERR,"));
    if(line.startsWith("ERR,"))throw new Error(line);
