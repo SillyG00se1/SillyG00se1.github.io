@@ -232,7 +232,7 @@ function renderStore(){
  const available=PRIZES.filter(p=>!ownedPrizes.includes(p.id)&&ownedPrizes.length>=(p.unlockAfter||0));
  $('storeItems').innerHTML=available.length?available.map(p=>{
   return '<div class="storeItem"><div class="prizeIcon" aria-hidden="true">'+p.icon+'</div><strong>'+p.name+'</strong><span>'+p.desc+'</span><span class="cost">'+p.cost+' ⭐</span><button type="button" data-prize="'+p.id+'" '+(stars<p.cost?'disabled':'')+'>Buy prize</button></div>';
- }).join(''):'<p>You've collected every prize!</p>';
+ }).join(''):'<p>You have collected every prize!</p>';
  $('storeItems').querySelectorAll('[data-prize]').forEach(b=>b.addEventListener('click',()=>buyPrize(b.dataset.prize)));
  $('collection').innerHTML=ownedPrizes.length?ownedPrizes.map(id=>{const p=PRIZES.find(x=>x.id===id);return p?'<span class="badge">'+p.icon+' '+p.name+'</span>':'';}).join(''):'<span class="badge">No prizes purchased yet.</span>';
 }
