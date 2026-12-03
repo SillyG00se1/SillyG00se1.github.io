@@ -82,6 +82,7 @@ input{font:inherit}
 </section>
 
 <section class="panel view-hidden" id="missionPanel">
+ <div class="actions"><button class="backHome" type="button">← Home</button></div>
  <div class="statrow">
   <span class="badge" id="levelBadge">Level 1</span>
   <span class="badge" id="missionCount">Missions completed: 0</span>
@@ -119,7 +120,8 @@ input{font:inherit}
  </div>
 </section>
 
-<section class="panel">
+<section class="panel view-hidden" id="profilePanel">
+ <div class="actions"><button class="backHome" type="button">← Home</button></div>
  <h2>Student profile</h2>
  <p>Save this student's level, stars, missions, and purchased prizes in this browser.</p>
  <div class="controls">
@@ -133,7 +135,8 @@ input{font:inherit}
  </div>
  <div id="profileStatus" class="status" role="status">Profiles are saved only in this browser on this device.</div>
 </section>
-<section class="panel">
+<section class="panel view-hidden" id="storePanel">
+ <div class="actions"><button class="backHome" type="button">← Home</button></div>
  <h2>⭐ Silly Prize Store</h2>
  <p>Spend earned stars on fun badges and silly prizes. Purchased prizes are saved with the student's profile.</p>
  <div id="storeBalance" class="statrow"></div>
@@ -143,10 +146,11 @@ input{font:inherit}
 </section>
 
 
-<section class="panel">
+<section class="panel view-hidden" id="levelNavPanel">
  <div class="actions" style="justify-content:center">
   <button id="prevLevel" type="button">← Easier level</button>
   <button id="nextLevel" type="button">Next level → (or press Space)</button>
+  <button class="backHome" type="button">← Home</button>
  </div>
 </section>
 
