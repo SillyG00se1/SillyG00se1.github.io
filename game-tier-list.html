@@ -82,15 +82,13 @@ function announce(message){statusEl.textContent=message}
 function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;scanStarted=false;renderTiers()}
 function showScan(){
  renderTiers();
- const tier=TIERS[selectedTier],container=document.getElementById("games-"+tier);
- const preview=document.createElement("div");preview.className="scan-item";preview.textContent=gameName.value.trim();preview.setAttribute("aria-label","Game being considered: "+gameName.value.trim());
- container.prepend(preview);
- announce("Scanning "+tier+".");
+ announce("Scanning "+TIERS[selectedTier]+".");
 }
 function startScan(){
  if(!activeStudent){announce("Choose a student first.");return}
  if(!gameName.value.trim()){announce("Type a game name first.");gameName.focus();return}
  if(scanTimer)clearInterval(scanTimer);
+ selectedTier=0;
  scanStarted=true;showScan();
  scanTimer=setInterval(()=>{selectedTier=(selectedTier+1)%TIERS.length;showScan()},900);
 }
