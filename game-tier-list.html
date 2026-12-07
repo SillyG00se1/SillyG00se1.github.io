@@ -38,6 +38,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 <h1>Game Tier List</h1>
 <div class="controls">
   <div><label for="studentSelect">Student</label><select id="studentSelect"><option value="">Loading students…</option></select></div>
+  <div><label for="newStudentName">Add student</label><input id="newStudentName" type="text" placeholder="Student name" autocomplete="off" style="min-width:210px"></div>
+  <button id="addStudent" type="button">SAVE STUDENT</button>
   <div style="flex:1;min-width:260px"><label for="gameName">Game name</label><input id="gameName" type="text" autocomplete="off" placeholder="Type a game name"></div>
   <button id="startScan" type="button">START SCAN</button>
   <button id="resetScan" type="button">STOP</button>
@@ -62,6 +64,7 @@ const TIERS=["S","A","B","C","D","E","F"];
 const EMPTY_TIERS=()=>({S:[],A:[],B:[],C:[],D:[],E:[],F:[]});
 const studentSelect=document.getElementById("studentSelect");
 const gameName=document.getElementById("gameName");
+const newStudentName=document.getElementById("newStudentName");
 const statusEl=document.getElementById("status");
 const saveStatus=document.getElementById("saveStatus");
 let selectedTier=0,scanTimer=null,inputPauseTimer=null,tiers=EMPTY_TIERS(),activeStudent="",scanStarted=false,saveQueue=Promise.resolve();
@@ -91,13 +94,13 @@ function renderTiers(){
  });
 }
 async function loadStudents(){
- const rows=await api("typing_students?select=name&order=name.asc");
+ const rows=await api("game_tier_list_students?select=name&order=name.asc");
  studentSelect.replaceChildren();
  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose student";studentSelect.appendChild(placeholder);
  rows.forEach(row=>{const option=document.createElement("option");option.value=row.name;option.textContent=row.name;studentSelect.appendChild(option)});
  const remembered=localStorage.getItem("gameTierSelectedStudent");
  if(remembered&&rows.some(r=>r.name===remembered)){studentSelect.value=remembered;await loadStudent(remembered)}
- else announce(rows.length?"Choose a student and type a game name.":"No student profiles found. Add students in the Typing Unit first.");
+ else announce(rows.length?"Choose a student and type a game name.":"Add a student name to get started.");
 }
 async function loadStudent(name){
  stopScan();activeStudent=name;tiers=EMPTY_TIERS();renderTiers();saveStatus.textContent="Loading…";
@@ -125,6 +128,19 @@ function placeGame(){
  tiers[tier].push(name);renderTiers();gameName.value="";
  announce(name+" placed in "+tier+" tier.");saveStudentList();gameName.focus();
 }
+async function addStudent(){
+ const name=newStudentName.value.trim();
+ if(!name){announce("Type a student name first.");newStudentName.focus();return;}
+ try{
+  await api("game_tier_list_students?on_conflict=name",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=representation"},body:JSON.stringify({name})});
+  await loadStudents();
+  studentSelect.value=name;localStorage.setItem("gameTierSelectedStudent",name);
+  newStudentName.value="";await loadStudent(name);
+  announce(name+" is saved and selected.");
+ }catch(error){announce("Could not save student: "+error.message);}
+}
+document.getElementById("addStudent").addEventListener("click",addStudent);
+newStudentName.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();addStudent();}});
 studentSelect.addEventListener("change",()=>{const name=studentSelect.value;localStorage.setItem("gameTierSelectedStudent",name);if(name)loadStudent(name);else{activeStudent="";stopScan();tiers=EMPTY_TIERS();renderTiers();}});
 document.getElementById("startScan").addEventListener("click",startScan);
 document.getElementById("resetScan").addEventListener("click",()=>{stopScan();announce("Scanning stopped.");});
