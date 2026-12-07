@@ -18,7 +18,8 @@ select,input{font-size:22px;min-height:54px}
 #gameName{flex:1;min-width:260px}
 .tier .scan-item{background:#fff;color:#171017;border:3px solid #fff;border-radius:5px;padding:9px 14px;font-size:23px;font-weight:700;max-width:100%;overflow-wrap:anywhere;box-shadow:0 0 0 2px #4b3450}
 .game-chip{display:inline-flex;align-items:center;gap:8px;font-size:19px;padding:6px 9px;border-radius:8px;background:#302735;border:1px solid #9c8da1;flex-wrap:wrap}
-.game-chip .game-name{font-size:20px}
+.game-chip .game-name{font-size:20px;color:#160c19;font-weight:700}
+.tier-item-s{background:#f6b8e5}.tier-item-a{background:#e99cdb}.tier-item-b{background:#d987d4}.tier-item-c{background:#c47bd6}.tier-item-d{background:#a96bc9}.tier-item-e{background:#8957b5}.tier-item-f{background:#68418f}
 .item-action{font-size:14px;padding:5px 8px;border-width:1px;background:#17131a}
 .item-edit-input{font-size:18px;min-width:100px;width:min(260px,100%);min-height:38px;padding:5px}
 button{font-weight:700;cursor:pointer}
@@ -97,7 +98,7 @@ function renderTiers(){
  TIERS.forEach(tier=>{
   const container=document.getElementById("games-"+tier);container.replaceChildren();
   tiers[tier].forEach((name,index)=>{
-   const chip=document.createElement("div");chip.className="game-chip";
+   const chip=document.createElement("div");chip.className="game-chip tier-item-"+tier.toLowerCase();
    const label=document.createElement("span");label.className="game-name";label.textContent=name;chip.appendChild(label);
    const edit=document.createElement("button");edit.type="button";edit.className="item-action";edit.textContent="Edit";edit.setAttribute("aria-label","Edit "+name);edit.addEventListener("click",()=>editGame(tier,index,chip));chip.appendChild(edit);
    const del=document.createElement("button");del.type="button";del.className="item-action";del.textContent="Delete";del.setAttribute("aria-label","Delete "+name);del.addEventListener("click",()=>deleteGame(tier,index));chip.appendChild(del);
