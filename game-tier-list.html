@@ -72,7 +72,7 @@ async function api(path,options={}){
  const body=await response.text();return body?JSON.parse(body):[];
 }
 function announce(message){statusEl.textContent=message}
-function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;scanStarted=false;document.querySelectorAll(".tier").forEach(row=>row.classList.remove("active"))}
+function stopScan(){if(scanTimer)clearInterval(scanTimer);if(inputPauseTimer)clearTimeout(inputPauseTimer);inputPauseTimer=null;scanTimer=null;scanStarted=false;document.querySelectorAll(".tier").forEach(row=>row.classList.remove("active"))}
 function showScan(){
  document.querySelectorAll(".tier").forEach((row,index)=>row.classList.toggle("active",index===selectedTier));
  const tier=TIERS[selectedTier];announce("Scanning "+tier+" tier.");
