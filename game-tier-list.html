@@ -64,7 +64,7 @@ const studentSelect=document.getElementById("studentSelect");
 const gameName=document.getElementById("gameName");
 const statusEl=document.getElementById("status");
 const saveStatus=document.getElementById("saveStatus");
-let selectedTier=0,scanTimer=null,tiers=EMPTY_TIERS(),activeStudent="",scanStarted=false,saveQueue=Promise.resolve();
+let selectedTier=0,scanTimer=null,inputPauseTimer=null,tiers=EMPTY_TIERS(),activeStudent="",scanStarted=false,saveQueue=Promise.resolve();
 
 async function api(path,options={}){
  const response=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=representation",...(options.headers||{})}});
@@ -128,7 +128,7 @@ function placeGame(){
 studentSelect.addEventListener("change",()=>{const name=studentSelect.value;localStorage.setItem("gameTierSelectedStudent",name);if(name)loadStudent(name);else{activeStudent="";stopScan();tiers=EMPTY_TIERS();renderTiers();}});
 document.getElementById("startScan").addEventListener("click",startScan);
 document.getElementById("resetScan").addEventListener("click",()=>{stopScan();announce("Scanning stopped.");});
-gameName.addEventListener("input",()=>{if(gameName.value.trim()&&!scanStarted)startScan();if(!gameName.value.trim())stopScan();});
+gameName.addEventListener("input",()=>{if(inputPauseTimer)clearTimeout(inputPauseTimer);if(!gameName.value.trim()){stopScan();return;}if(!scanStarted)inputPauseTimer=setTimeout(()=>{if(gameName.value.trim())startScan()},850);});
 gameName.addEventListener("keydown",event=>{
  if(event.key===" "||event.key==="Enter"){
   if(scanStarted){event.preventDefault();placeGame();}
