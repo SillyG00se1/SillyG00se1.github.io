@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Tier List</title>
+<style>
+:root{color-scheme:dark;--bg:#09070b;--fg:#fff;--panel:#211b25;--line:#766a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,sans-serif}
+main{max-width:1500px;margin:auto;padding:16px}
+h1{text-align:center;font-size:clamp(28px,4vw,42px);margin:4px 0 16px}
+.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+label{display:block;font-size:18px;margin-bottom:6px}
+select,input,button{font:inherit;color:white;background:#28222d;border:2px solid #8b7e90;border-radius:8px;padding:12px}
+select,input{font-size:22px;min-height:54px}
+#studentSelect{min-width:230px}
+#gameName{flex:1;min-width:260px}
+button{font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#status{min-height:30px;font-size:18px;margin:8px 0 12px}
+.tier-list{display:grid;grid-template-columns:1fr;gap:7px}
+.tier{display:grid;grid-template-columns:105px 1fr;min-height:88px;border:3px solid transparent;border-radius:10px;overflow:hidden}
+.tier-label{display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#160c19}
+.tier-games{display:flex;align-items:center;align-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#17131a;min-width:0}
+.game-chip{font-size:21px;padding:8px 13px;border-radius:8px;background:#302735;border:1px solid #9c8da1}
+.tier.active{border-color:#fff;outline:4px solid #fff;outline-offset:1px;box-shadow:0 0 0 7px #000,0 0 18px #fff}
+.tier.active .tier-label{color:#000}
+#instructions{font-size:17px;text-align:center;margin:12px 0 0;color:#e7dce9}
+#saveStatus{font-size:16px;text-align:right;min-height:22px;color:#e9c8f3}
+.tier-s{background:#f6b8e5}.tier-a{background:#e99cdb}.tier-b{background:#d987d4}.tier-c{background:#c47bd6}.tier-d{background:#a96bc9}.tier-e{background:#8957b5}.tier-f{background:#68418f}
+@media(max-width:600px){main{padding:10px}.tier{grid-template-columns:70px 1fr;min-height:76px}.tier-label{font-size:29px}.game-chip{font-size:18px}.controls>*{width:100%}#gameName{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Game Tier List</h1>
+<div class="controls">
+  <div><label for="studentSelect">Student</label><select id="studentSelect"><option value="">Loading students…</option></select></div>
+  <div style="flex:1;min-width:260px"><label for="gameName">Game name</label><input id="gameName" type="text" autocomplete="off" placeholder="Type a game name"></div>
+  <button id="startScan" type="button">START SCAN</button>
+  <button id="resetScan" type="button">STOP</button>
+</div>
+<div id="status" role="status" aria-live="polite">Choose a student and type a game name.</div>
+<div id="tierList" class="tier-list" aria-label="Game tiers">
+  <div class="tier tier-s" data-tier="S"><div class="tier-label">S</div><div class="tier-games" id="games-S"></div></div>
+  <div class="tier tier-a" data-tier="A"><div class="tier-label">A</div><div class="tier-games" id="games-A"></div></div>
+  <div class="tier tier-b" data-tier="B"><div class="tier-label">B</div><div class="tier-games" id="games-B"></div></div>
+  <div class="tier tier-c" data-tier="C"><div class="tier-label">C</div><div class="tier-games" id="games-C"></div></div>
+  <div class="tier tier-d" data-tier="D"><div class="tier-label">D</div><div class="tier-games" id="games-D"></div></div>
+  <div class="tier tier-e" data-tier="E"><div class="tier-label">E</div><div class="tier-games" id="games-E"></div></div>
+  <div class="tier tier-f" data-tier="F"><div class="tier-label">F</div><div class="tier-games" id="games-F"></div></div>
+</div>
+<div id="instructions">The highlighted row is being scanned. Press Space or Enter to place the game there.</div>
+<div id="saveStatus" aria-live="polite"></div>
+</main>
+<script>
+const SUPABASE_URL="https://bszanoiwepiqhvzbcvnz.supabase.co";
+const SUPABASE_KEY="sb_publishable_B6A3Pp4Tsa3oDKUn3Q7zBA_lM1who2g";
+const TIERS=["S","A","B","C","D","E","F"];
+const EMPTY_TIERS=()=>({S:[],A:[],B:[],C:[],D:[],E:[],F:[]});
+const studentSelect=document.getElementById("studentSelect");
+const gameName=document.getElementById("gameName");
+const statusEl=document.getElementById("status");
+const saveStatus=document.getElementById("saveStatus");
+let selectedTier=0,scanTimer=null,tiers=EMPTY_TIERS(),activeStudent="",scanStarted=false,saveQueue=Promise.resolve();
+
+async function api(path,options={}){
+ const response=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=representation",...(options.headers||{})}});
+ if(!response.ok)throw new Error(await response.text());
+ const body=await response.text();return body?JSON.parse(body):[];
+}
+function announce(message){statusEl.textContent=message}
+function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;scanStarted=false;document.querySelectorAll(".tier").forEach(row=>row.classList.remove("active"))}
+function showScan(){
+ document.querySelectorAll(".tier").forEach((row,index)=>row.classList.toggle("active",index===selectedTier));
+ const tier=TIERS[selectedTier];announce("Scanning "+tier+" tier.");
+}
+function startScan(){
+ if(!activeStudent){announce("Choose a student first.");return}
+ if(!gameName.value.trim()){announce("Type a game name first.");gameName.focus();return}
+ if(scanTimer)clearInterval(scanTimer);
+ scanStarted=true;showScan();
+ scanTimer=setInterval(()=>{selectedTier=(selectedTier+1)%TIERS.length;showScan()},900);
+}
+function renderTiers(){
+ TIERS.forEach(tier=>{
+  const container=document.getElementById("games-"+tier);container.replaceChildren();
+  tiers[tier].forEach(name=>{const chip=document.createElement("span");chip.className="game-chip";chip.textContent=name;container.appendChild(chip)});
+ });
+}
+async function loadStudents(){
+ const rows=await api("typing_students?select=name&order=name.asc");
+ studentSelect.replaceChildren();
+ const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose student";studentSelect.appendChild(placeholder);
+ rows.forEach(row=>{const option=document.createElement("option");option.value=row.name;option.textContent=row.name;studentSelect.appendChild(option)});
+ const remembered=localStorage.getItem("gameTierSelectedStudent");
+ if(remembered&&rows.some(r=>r.name===remembered)){studentSelect.value=remembered;await loadStudent(remembered)}
+ else announce(rows.length?"Choose a student and type a game name.":"No student profiles found. Add students in the Typing Unit first.");
+}
+async function loadStudent(name){
+ stopScan();activeStudent=name;tiers=EMPTY_TIERS();renderTiers();saveStatus.textContent="Loading…";
+ try{
+  const rows=await api("game_tier_lists?select=tiers&student_name=eq."+encodeURIComponent(name)+"&limit=1");
+  if(rows.length&&rows[0].tiers)TIERS.forEach(t=>{tiers[t]=Array.isArray(rows[0].tiers[t])?rows[0].tiers[t]:[]});
+  renderTiers();saveStatus.textContent="";announce(name+"'s tier list is ready.");
+ }catch(error){saveStatus.textContent="Could not load saved tier list.";announce("Database error: "+error.message)}
+}
+function saveStudentList(){
+ if(!activeStudent)return Promise.resolve();
+ const snapshot=JSON.stringify(tiers);
+ saveQueue=saveQueue.then(async()=>{
+  const response=await api("game_tier_lists?on_conflict=student_name",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify({student_name:activeStudent,tiers:JSON.parse(snapshot),updated_at:new Date().toISOString()})});
+  if(!response.length)throw new Error("No saved row was returned.");
+ });
+ saveStatus.textContent="Saving…";
+ saveQueue.then(()=>{saveStatus.textContent="Saved";}).catch(error=>{saveStatus.textContent="Save failed";announce("Could not save to Supabase: "+error.message)});
+ return saveQueue;
+}
+function placeGame(){
+ if(!scanStarted||!activeStudent)return;
+ const name=gameName.value.trim();if(!name)return;
+ stopScan();const tier=TIERS[selectedTier];
+ tiers[tier].push(name);renderTiers();gameName.value="";
+ announce(name+" placed in "+tier+" tier.");saveStudentList();gameName.focus();
+}
+studentSelect.addEventListener("change",()=>{const name=studentSelect.value;localStorage.setItem("gameTierSelectedStudent",name);if(name)loadStudent(name);else{activeStudent="";stopScan();tiers=EMPTY_TIERS();renderTiers();}});
+document.getElementById("startScan").addEventListener("click",startScan);
+document.getElementById("resetScan").addEventListener("click",()=>{stopScan();announce("Scanning stopped.");});
+gameName.addEventListener("input",()=>{if(gameName.value.trim()&&!scanStarted)startScan();if(!gameName.value.trim())stopScan();});
+gameName.addEventListener("keydown",event=>{
+ if(event.key===" "||event.key==="Enter"){
+  if(scanStarted){event.preventDefault();placeGame();}
+ }
+ if(event.key==="Escape"){event.preventDefault();stopScan();announce("Scanning stopped.");}
+});
+document.addEventListener("keydown",event=>{
+ if(event.target===gameName)return;
+ if((event.key===" "||event.key==="Enter")&&scanStarted){event.preventDefault();placeGame();}
+ if(event.key==="Escape"&&scanStarted){event.preventDefault();stopScan();announce("Scanning stopped.");}
+});
+loadStudents().catch(error=>{studentSelect.innerHTML='<option value="">Unable to load students</option>';announce("Could not connect to Supabase: "+error.message)});
+</script>
+</body>
+</html>
