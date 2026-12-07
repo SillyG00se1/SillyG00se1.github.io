@@ -291,7 +291,7 @@ function showFreePracticeEditor(){
 }
 function lockFreePractice(){
  const editor=document.getElementById("promptEditor");if(!editor)return;const text=editor.value;if(!text.trim()){editor.focus();return;}
- prompt=text;freePracticePrompt=text;freePracticeLocked=true;currentPosition=0;correctCount=0;errorCount=0;correctedErrorCount=0;typedText="";characterStatus=Array.from(prompt,()=>"untyped");timerStarted=false;startTime=0;submitted=false;renderFreePracticeTyping();
+ prompt=text.replace(/\r\n?/g,"\n").replace(/\n/g," ").replace(/ {2,}/g," ");freePracticePrompt=prompt;freePracticeLocked=true;currentPosition=0;correctCount=0;errorCount=0;correctedErrorCount=0;typedText="";characterStatus=Array.from(prompt,()=>"untyped");timerStarted=false;startTime=0;submitted=false;renderFreePracticeTyping();
 }
 function renderFreePracticeTyping(){
  let chars="",offset=0;const lines=prompt.split("\n");
@@ -337,13 +337,21 @@ function startTimer(){if(!timerStarted){timerStarted=true;startTime=performance.
 function updateTimer(){let e=document.getElementById("timer");if(!e)return;e.textContent=`Time: ${timerStarted?((performance.now()-startTime)/1000).toFixed(1):"0.0"} seconds`;timerId=requestAnimationFrame(updateTimer)}
 function renderTypingArea(){let a=document.getElementById("typingArea");if(!a)return;a.value=isFreePractice?typedText:wrapAtWords(typedText).map(row=>row.text).join("\n");keepTypingCaretAtEnd()}
 function keepTypingCaretAtEnd(){const a=document.getElementById("typingArea");if(!a)return;const end=a.value.length;try{a.setSelectionRange(end,end)}catch(e){}}
-function updatePromptColors(){characterStatus.forEach((s,i)=>{let e=document.getElementById("c"+i);if(!e)return;e.className="char";if(i===currentPosition)e.classList.add("current");else if(i===currentPosition+1&&prompt[i]===" "){}else if(s==="correct")e.classList.add("correct");else if(s==="error")e.classList.add("error");else if(s==="corrected")e.classList.add("corrected")})}
+function updatePromptColors(){characterStatus.forEach((s,i)=>{let e=document.getElementById("c"+i);if(!e)return;e.className="char";if(i===currentPosition)e.classList.add("current");else if(i===currentPosition+1&&prompt[i]===" "){}else if(s==="correct")e.classList.add("correct");else if(s==="error")e.classList.add("error");else if(s==="corrected")e.classList.add("corrected")});if(isFreePractice)scrollFreePracticeGuide()}
+function scrollFreePracticeGuide(){
+ const guide=document.getElementById("freePracticeGuide"),current=document.getElementById("c"+currentPosition);if(!guide||!current)return;
+ const guideRect=guide.getBoundingClientRect(),currentRect=current.getBoundingClientRect();
+ const lineHeight=parseFloat(getComputedStyle(guide).lineHeight)||60;
+ const secondToBottom=guideRect.bottom-lineHeight*2;
+ if(currentRect.bottom>secondToBottom){guide.scrollTop+=currentRect.bottom-secondToBottom;}
+}
 function handleKey(e){
  if(["Shift","Control","Alt","Meta","CapsLock"].includes(e.key)||(/^F\d+$/.test(e.key)&&e.key.startsWith("F"))){e.preventDefault();return}
  if(e.key==="Backspace"){e.preventDefault();handleBackspace();return}if(e.key==="Enter"&&!isFreePractice){e.preventDefault();submitTest();return}
- if(submitted||currentPosition>=prompt.length||(e.key.length!==1&&!(isFreePractice&&e.key==="Enter"))){e.preventDefault();return}
+ if(isFreePractice&&e.key==="Enter"&&currentPosition>=prompt.length){e.preventDefault();submitTest();return}
+ if(submitted||currentPosition>=prompt.length||e.key.length!==1&&!(isFreePractice&&e.key==="Enter")){e.preventDefault();return}
  if(isFreePractice&&!freePracticeLocked){e.preventDefault();return}
- startTimer();let typedKey=e.key==="Enter"?"\n":e.key;let expected=prompt[currentPosition],idx=currentPosition;
+ startTimer();let typedKey=e.key==="Enter"?" ":e.key;let expected=prompt[currentPosition],idx=currentPosition;
  if(typedKey===expected){if(characterStatus[idx]==="error"||characterStatus[idx]==="retry"){characterStatus[idx]="corrected";correctedErrorCount++}else if(characterStatus[idx]!=="corrected")characterStatus[idx]="correct";correctCount++;currentPosition++;typedText+=typedKey;renderTypingArea()}
  else{errorCount++;characterStatus[idx]="error";currentPosition++;typedText+=typedKey;renderTypingArea()}
  updatePromptColors();e.preventDefault()
