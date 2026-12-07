@@ -366,7 +366,10 @@ function handleBackspace(){
 }
 function submitTest(){
  if(submitted||(isFreePractice&&!freePracticeLocked))return;submitted=true;let elapsed=timerStarted?(performance.now()-startTime)/1000:0;stopTimer();
- let creditedCorrect=characterStatus.reduce((sum,status)=>sum+(status==="correct"?1:status==="corrected"?0.5:0),0),attemptedPositions=characterStatus.filter(status=>status!=="untyped"&&status!=="retry").length,wpm=elapsed>0?(creditedCorrect/5)/(elapsed/60):0,accuracy=attemptedPositions>0?creditedCorrect/attemptedPositions*100:0;
+ let missedPositions=0;
+ characterStatus.forEach((status,index)=>{if(status==="untyped"||status==="retry"){characterStatus[index]="error";missedPositions++}});
+ errorCount+=missedPositions;
+ let creditedCorrect=characterStatus.reduce((sum,status)=>sum+(status==="correct"?1:status==="corrected"?0.5:0),0),attemptedPositions=prompt.length,wpm=elapsed>0?(creditedCorrect/5)/(elapsed/60):0,accuracy=attemptedPositions>0?creditedCorrect/attemptedPositions*100:0;
  saveData(elapsed,wpm,accuracy);showResults(elapsed,wpm,accuracy)
 }
 async function saveSharedResult(row){
