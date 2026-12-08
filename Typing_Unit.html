@@ -418,7 +418,7 @@ async function viewData(refresh=true){
    }
   }catch(e){console.error("Could not refresh typing data.",e);alert("Could not refresh data from Supabase. Showing this browser's saved copy instead. No local records were overwritten.");}
  }
- let h=["Date","Time","Student","Lesson","Level","Level Name","Prompt","Time Seconds","WPM","Accuracy","Correct Characters","Errors","Corrected Characters"];
+ let h=["Date","Time","Student","Lesson","Level","Prompt","Time Seconds","WPM","Accuracy","Correct Characters","Errors","Corrected Characters","Level Name"];
  let rows=data.length?data.map(r=>`<tr>${h.map(k=>`<td>${esc(r[k]??"")}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}">No typing data saved in this browser.</td></tr>`;
  screen(`<div style="height:100%;min-height:0;display:flex;flex-direction:column"><h2 style="flex:0 0 auto">Typing Data</h2><div class="bottom" style="justify-content:flex-start;flex:0 0 auto;margin:8px 0">${button("DOWNLOAD CSV","downloadData()")}${button("BACK","showStudentMenu()")}${button("RESET STUDENT DATA","resetStudentData()")}</div><div class="data-wrap" style="min-height:0;min-width:0;flex:1;overflow:auto"><table style="width:max-content;min-width:100%"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`)
 }
