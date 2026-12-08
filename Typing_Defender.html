@@ -139,7 +139,9 @@ function newZombie(){
  const spawnX=W+100;
  const boundaryX=Math.max(44,W*.075)+42;
  const distance=spawnX-boundaryX;
- const typingSeconds=(Math.max(1,paceWPM)>0?60*Math.max(1,word.length)/Math.max(1,paceWPM):60);
+ // Keep movement speed tied only to the earned pace, not the selected word length.
+ // Longer words should require more typing, but must never make the next zombie move slower.
+ const typingSeconds=60*3/Math.max(1,paceWPM);
  const zombieSpeed=distance/typingSeconds;
  zombies=[{x:spawnX,lane,scale:.86+Math.random()*.16,flash:0,paint:[],speed:zombieSpeed,baseSpeed:zombieSpeed,walkTime:Math.random()*2.9,paceWPM}];
  updateWord();
