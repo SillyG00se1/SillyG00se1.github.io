@@ -26,13 +26,17 @@ button{font-weight:700;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #status{min-height:30px;font-size:18px;margin:8px 0 12px}
 .tier-list{display:grid;grid-template-columns:1fr;gap:7px}
-.tier{display:grid;grid-template-columns:105px 1fr;min-height:88px;border:3px solid transparent;border-radius:10px;overflow:hidden}
+.tier{display:grid;grid-template-columns:105px 1fr;min-height:88px;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#09070b}
 .tier-label{display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#160c19}
-.tier-games{display:flex;align-items:center;align-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:transparent;min-width:0}
+.tier-games{display:flex;align-items:center;align-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#09070b;min-width:0}
+.tier.scanning{border-width:4px}
+.tier-s .tier-label{background:#f6b8e5}.tier-a .tier-label{background:#e99cdb}.tier-b .tier-label{background:#d987d4}.tier-c .tier-label{background:#c47bd6}.tier-d .tier-label{background:#a96bc9}.tier-e .tier-label{background:#8957b5}.tier-f .tier-label{background:#68418f}
+.tier-s{border-color:#f6b8e5}.tier-a{border-color:#e99cdb}.tier-b{border-color:#d987d4}.tier-c{border-color:#c47bd6}.tier-d{border-color:#a96bc9}.tier-e{border-color:#8957b5}.tier-f{border-color:#68418f}
 .game-chip{font-size:21px;padding:8px 13px;border-radius:8px;background:#302735;border:1px solid #9c8da1}
 #instructions{font-size:17px;text-align:center;margin:12px 0 0;color:#e7dce9}
 #saveStatus{font-size:16px;text-align:right;min-height:22px;color:#e9c8f3}
-.tier-s{background:#f6b8e5}.tier-a{background:#e99cdb}.tier-b{background:#d987d4}.tier-c{background:#c47bd6}.tier-d{background:#a96bc9}.tier-e{background:#8957b5}.tier-f{background:#68418f}
+.tier-item-s{background:#f6b8e5}.tier-item-a{background:#e99cdb}.tier-item-b{background:#d987d4}.tier-item-c{background:#c47bd6}.tier-item-d{background:#a96bc9}.tier-item-e{background:#8957b5}.tier-item-f{background:#68418f}
+.game-chip.tier-item-s{background:#f6b8e5}.game-chip.tier-item-a{background:#e99cdb}.game-chip.tier-item-b{background:#d987d4}.game-chip.tier-item-c{background:#c47bd6}.game-chip.tier-item-d{background:#a96bc9}.game-chip.tier-item-e{background:#8957b5}.game-chip.tier-item-f{background:#68418f}
 @media(max-width:600px){main{padding:10px}.tier{grid-template-columns:70px 1fr;min-height:76px}.tier-label{font-size:29px}.game-chip{font-size:18px}.controls>*{width:100%}#gameName{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -95,6 +99,7 @@ function startScan(){
 function renderTiers(){
  TIERS.forEach(tier=>{
   const container=document.getElementById("games-"+tier);container.replaceChildren();
+  const row=container.closest(".tier");row.classList.toggle("scanning",scanStarted&&TIERS[selectedTier]===tier);
   tiers[tier].forEach((name,index)=>{
    const chip=document.createElement("div");chip.className="game-chip tier-item-"+tier.toLowerCase();chip.tabIndex=0;chip.setAttribute("role","group");chip.setAttribute("aria-label",name+". Click to show delete. Double-click to edit.");
    const label=document.createElement("span");label.className="game-name";label.textContent=name;chip.appendChild(label);
