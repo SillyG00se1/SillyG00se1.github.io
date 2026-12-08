@@ -99,14 +99,14 @@ function showMenu(){
  ui('<div class="overlay"><div class="panel"><h1>Zombie Defender</h1><div class="levels">'+Object.keys(LEVELS).map(n=>'<button onclick="startGame('+n+')">LEVEL '+n+'<br><span style="font-size:17px">'+LEVELS[n].name+'</span></button>').join("")+'<button onclick="showLeaderboard()">LEADERBOARD</button></div></div></div>');
  draw();
 }
+function showStartCountdown(done){const d=document.createElement("div");d.className="overlay";d.style.zIndex="20";d.style.background="rgba(5,10,14,.88)";d.style.fontSize="clamp(110px,22vw,200px)";d.style.fontWeight="900";d.style.color="#8fe7ff";d.style.textShadow="0 0 28px #5cc9e9";ui("");document.getElementById("ui").appendChild(d);let n=3;d.textContent=n;const tick=()=>{n--;if(n>0){d.textContent=n;setTimeout(tick,1000)}else{d.remove();done()}};setTimeout(tick,1000)}
 function startGame(n){
- level=Number(n)||1;currentScene=level;screen="game";running=true;try{window.focus();canvas.tabIndex=0;canvas.focus()}catch(e){}score=correct=wrong=0;typed="";combo=0;round=0;spawnTimer=0;shake=0;slowTimer=0;targetWordLength=3;lengthStreak=0;correctWordsTotal=0;correctWordsInRow=0;startTime=performance.now();
+ level=Number(n)||1;currentScene=level;screen="game";running=false;try{window.focus()}catch(e){}score=correct=wrong=0;typed="";combo=0;round=0;spawnTimer=0;shake=0;slowTimer=0;targetWordLength=3;lengthStreak=0;correctWordsTotal=0;correctWordsInRow=0;
  zombies=[];splats=[];particles=[];clouds=[];
  for(let i=0;i<5;i++)clouds.push({x:Math.random()*W,y:80+Math.random()*170,s:35+Math.random()*70,v:8+Math.random()*12});
  document.getElementById("hud").hidden=false;document.getElementById("word").hidden=false;document.getElementById("typed").hidden=false;
  document.getElementById("levelText").textContent=level;
- ui("");
- newZombie();last=performance.now();raf=requestAnimationFrame(loop);
+ showStartCountdown(()=>{running=true;startTime=performance.now();newZombie();last=performance.now();raf=requestAnimationFrame(loop)});
 }
 let lastWordByLevel={};
 // Words gradually grow as the player succeeds. Mistakes shorten the next target.
