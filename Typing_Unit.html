@@ -172,7 +172,7 @@ function resultRows(n,level=null){
 }
 function bestResult(n,level=null){
  let rows=resultRows(n,level);
- return rows.reduce((b,r)=>!b||Number(r.WPM)>Number(b.WPM)||(Number(r.WPM)===Number(b.WPM)&&Number(r.Accuracy)>Number(b.Accuracy))?r:b,null)
+ return rows.reduce((b,r)=>!b||Number(r.Accuracy)>Number(b.Accuracy)||(Number(r.Accuracy)===Number(b.Accuracy)&&Number(r.WPM)>Number(b.WPM))?r:b,null)
 }
 function levelIsComplete(n,l){return resultRows(n,l).some(r=>Number.parseFloat(r.Accuracy)>85)}
 function completedLevelCount(n){return [1,2,3].filter(l=>resultRows(n,l).length>0).length}
