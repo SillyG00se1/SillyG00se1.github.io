@@ -36,7 +36,7 @@ function load(){let m=missions[current];passed=false;hintUsed=false;undo=[];redo
 function snapshot(){undo.push($("editor").innerHTML);if(undo.length>30)undo.shift();redo=[]}
 function selectAll(){let r=document.createRange();r.selectNodeContents($("editor"));let s=getSelection();s.removeAllRanges();s.addRange(r)}
 function check(){let m=missions[current];if(m.check()){passed=true;let firstTime=!done.has(current),n=hintUsed||support==="guided"?1:2;if(firstTime){stars+=n;done.add(current)}persist();$("feedback").textContent=firstTime?"Mission complete! You earned "+n+" star"+(n===1?"":"s")+".":"Mission complete!";$("feedback").className="feedback good";$("check").hidden=true;$("next").hidden=false;$("editor").setAttribute("contenteditable","false");$("answerBox").setAttribute("contenteditable","false");$("editor").style.background="#e8f8ed";$("answerBox").style.background="#e8f8ed"}else{$("feedback").textContent="Not quite yet. Try again, or use a hint.";$("feedback").className="feedback bad"}}
-function next(){let nextIndex=missions.findIndex((m,i)=>!done.has(i));if(nextIndex>=0){current=nextIndex;load()}else{renderMissionMap();screen("region")}}
+function next(){if(current+1<missions.length){current++;load()}else{renderMissionMap();screen("region")}}
 $("enter").onclick=()=>{student=$("student").value.trim()||"Adventurer";support=$("support").value;persist();map();start()};
 $("mapBack").onclick=()=>{map();screen("home")};$("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};$("check").onclick=check;$("next").onclick=next;
 $("hint").onclick=()=>{hintUsed=true;$("hintText").textContent=missions[current].hint;$("hintText").hidden=false};
