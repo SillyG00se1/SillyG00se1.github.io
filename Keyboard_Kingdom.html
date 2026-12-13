@@ -149,7 +149,8 @@ step("Zoom in once.","Press Ctrl and +.",()=>state.zoom>0),
 step("Zoom out once with Ctrl and -.","Press Ctrl and -.",()=>state.zoom===0)
 ],{line:"Set the page back to its normal view.",portrait:"📚",guide:"The Archivist"});
 add(5,"Adjust the text size","Increase the document text size, then decrease it.","Ctrl + Shift + . / Ctrl + Shift + ,","Increase and decrease font size","Signal status: READY.",[
-step("Increase the text size with Ctrl+Shift+period.","Press Ctrl+Shift+period.",()=>state.font>0)
+step("Increase the text size with Ctrl+Shift+period.","Press Ctrl+Shift+period.",()=>state.font>0),
+step("Decrease the text size with Ctrl+Shift+comma.","Press Ctrl+Shift+comma to return to the original size.",()=>state.font===0)
 ],{line:"The final message needs a larger type size.",portrait:"📚",guide:"The Archivist"});
 add(5,"Prepare the print copy","Increase text size, then decrease it and open the print preview.","Ctrl + Shift + . / Ctrl + Shift + , / Ctrl + P","Format and print","ROYAL BEACON — SIGNAL RESTORED.",[
 step("Increase text size.","Press Ctrl+Shift+period.",()=>state.font>0),
@@ -222,7 +223,7 @@ function regionUnlocked(i){return i===0||missions.filter(m=>m.region===i-1).ever
 function map(){
  let box=$("map");box.innerHTML="";
  regions.forEach((r,i)=>{
-  let b=document.createElement("button");b.className="map-node";b.disabled=!regionUnlocked(i);
+  let b=document.createElement("button");b.className="map-node";b.disabled=!profileKey||!regionUnlocked(i);
   const total=missionCount(i),complete=missions.filter((m,j)=>m.region===i&&done.has(j)).length;
   b.innerHTML="<span class='symbol'>"+r[0]+"</span><strong>"+r[1]+"</strong><small>"+(complete+"/"+total+" missions")+"</small>";
   b.addEventListener("click",()=>openRegion(i));box.appendChild(b);
