@@ -51,11 +51,14 @@
 </section>
 
 <section class="card" id="miniFirmwareCard">
-<h2>Vision Team Switch Interface Firmware</h2>
-<p class="small muted">Install the four-input firmware. You can use only inputs 1 and 2 now; inputs 3 and 4 will be ready if you add switches later.</p>
+<h2>Vision Team Switch Interface Software</h2>
+<p class="small muted">Choose the firmware that matches the number of switch inputs on your board.</p>
 <div class="row">
+<esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid-2port/manifest.json">
+<button slot="activate" class="primary">Install Vision Team Software- 2 Port</button>
+</esp-web-install-button>
 <esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
-<button slot="activate" class="primary">Install Vision Team Firmware</button>
+<button slot="activate" class="primary">Install Vision Team Software- 4 Port</button>
 </esp-web-install-button>
 </div>
 <p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
