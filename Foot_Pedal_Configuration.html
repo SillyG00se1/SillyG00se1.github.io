@@ -275,6 +275,38 @@ firmwareDialog.querySelectorAll("[data-firmware]").forEach(choice=>choice.addEve
  $("firmwareActivate").click();
 }));
 
+// Change the firmware-complete action to Done and close the installer.
+function enableDoneClose(installDialog){
+ if(!installDialog.shadowRoot || installDialog.__visionDoneObserver)return;
+ const applyDoneButton=()=>{
+  if(installDialog.getAttribute("state")!=="INSTALL")return;
+  const message=installDialog.shadowRoot.querySelector("ewt-page-message");
+  if(!message || message.label!=="Installation complete!")return;
+  const doneButton=[...installDialog.shadowRoot.querySelectorAll('ewt-button[slot="primaryAction"]')]
+   .find(button=>button.getAttribute("label")==="Next");
+  if(!doneButton || doneButton.dataset.visionDoneClose==="true")return;
+  doneButton.setAttribute("label","Done");
+  doneButton.dataset.visionDoneClose="true";
+  doneButton.addEventListener("click",event=>{
+   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+   if(typeof installDialog._handleClose==="function")installDialog._handleClose();
+  },true);
+ };
+ const observer=new MutationObserver(applyDoneButton);
+ observer.observe(installDialog.shadowRoot,{subtree:true,childList:true,attributes:true,characterData:true});
+ installDialog.__visionDoneObserver=observer;
+ applyDoneButton();
+}
+const installerDialogObserver=new MutationObserver(records=>{
+ for(const record of records)for(const node of record.addedNodes){
+  if(node.nodeType!==1)continue;
+  if(node.matches?.("ewt-install-dialog"))enableDoneClose(node);
+  node.querySelectorAll?.("ewt-install-dialog").forEach(enableDoneClose);
+ }
+});
+installerDialogObserver.observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll("ewt-install-dialog").forEach(enableDoneClose);
+
 let device = null, reportId = 0, reportMethod = "output", canWrite = false, modelName = "", inputQueue = [], waiters = [], busy = false, inputTestActive = false, capturedInputCount = 0;
 const IKKEGOL={vendorId:0x1A86,productId:0xE026}, INFINITY={vendorId:0x05F3,productId:0x00FF};
 function deviceType(d=device){if(!d)return "none";if(d.vendorId===IKKEGOL.vendorId&&d.productId===IKKEGOL.productId)return "ikkegol";if(d.vendorId===INFINITY.vendorId&&d.productId===INFINITY.productId)return "infinity";return "other";}
