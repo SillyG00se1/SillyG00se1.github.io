@@ -52,13 +52,15 @@
 
 <section class="card" id="miniFirmwareCard">
 <h2>Vision Team Switch Interface Software</h2>
-<p class="small muted">Choose the firmware that matches the number of switch inputs on your board.</p>
+<p class="small muted">Select the number of switch ports, then install.</p>
 <div class="row">
-<esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid-2port/manifest.json">
-<button slot="activate" class="primary">Install Vision Team Software- 2 Port</button>
-</esp-web-install-button>
-<esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
-<button slot="activate" class="primary">Install Vision Team Software- 4 Port</button>
+<label for="firmwareVersion">Firmware</label>
+<select id="firmwareVersion">
+<option value="2">2 Port</option>
+<option value="4" selected>4 Port</option>
+</select>
+<esp-web-install-button id="firmwareInstaller" manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
+<button slot="activate" class="primary">Install Vision Team Software</button>
 </esp-web-install-button>
 </div>
 <p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
@@ -258,6 +260,13 @@ $("serialSave").addEventListener("click",async()=>{
  finally{$("serialSave").disabled=!serialPort;}
 });
 window.addEventListener("beforeunload",()=>{try{serialReader?.cancel();serialWriter?.releaseLock();serialPort?.close();}catch(_){}});
+const firmwareInstaller=$("firmwareInstaller");
+$("firmwareVersion").addEventListener("change",()=>{
+ const portCount=$("firmwareVersion").value;
+ firmwareInstaller.setAttribute("manifest",portCount==="2"
+  ?"https://sillyg00se1.github.io/firmware/mini-hid-2port/manifest.json"
+  :"https://sillyg00se1.github.io/firmware/mini-hid/manifest.json");
+});
 
 let device = null, reportId = 0, reportMethod = "output", canWrite = false, modelName = "", inputQueue = [], waiters = [], busy = false, inputTestActive = false, capturedInputCount = 0;
 const IKKEGOL={vendorId:0x1A86,productId:0xE026}, INFINITY={vendorId:0x05F3,productId:0x00FF};
