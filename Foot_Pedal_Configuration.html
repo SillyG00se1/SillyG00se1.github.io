@@ -47,6 +47,17 @@
 </div>
 <p class="small muted">Settings are stored on the board and remain after it is unplugged. The switch test above checks the keyboard output; this serial connection changes the board's firmware settings.</p>
 </section>
+<section class="card" id="miniFirmwareCard">
+<h2>Mini HID firmware</h2>
+<p class="small muted">Install the two-input firmware on the LOLIN S2 Mini. This programs the board; it is different from saving key assignments below.</p>
+<div class="row">
+<esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
+<button slot="activate" class="primary">Code Mini HID</button>
+</esp-web-install-button>
+</div>
+<p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
+<div id="firmwareStatus" class="status" role="status">Firmware installer ready when the compiled image is published.</div>
+</section>
 <section class="card">
 <h2>Pedal input test</h2>
 <div class="row"><button class="primary" id="inputTest" disabled>Start pedal input test</button><button id="clearInput" disabled>Clear captured reports</button><span id="inputCount" class="muted">0 reports captured</span></div>
@@ -74,6 +85,7 @@
 </section>
 <p class="muted small"> </p>
 </main>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <script>
 (() => {
 "use strict";
