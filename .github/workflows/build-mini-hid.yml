@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "firmware/mini-hid/mini_hid.ino"
+      - "firmware/mini-hid/mini-hid.ino"
       - ".github/workflows/build-mini-hid.yml"
 permissions:
   contents: write
@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: arduino/setup-arduino-cli@v2
       - name: Install ESP32 Arduino core
         run: |
