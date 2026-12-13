@@ -1,0 +1,15 @@
+{
+  "name": "Vision Team Switch Interface - 2 Port",
+  "version": "2.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S2",
+      "parts": [
+        {
+          "path": "mini-hid-2port.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
