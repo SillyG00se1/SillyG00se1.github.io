@@ -12,19 +12,6 @@
 </head>
 <body><main>
 <header><h1>Foot Pedal Configuration</h1></header>
-<section class="card">
-<h2>Device</h2>
-<div class="row"><button class="primary" id="connect">Connect foot pedal</button><button id="disconnect" disabled>Disconnect</button><button id="refresh" disabled>Refresh device details</button></div>
-<div id="status" class="status" role="status">Not connected.</div>
-<div class="grid" style="margin-top:10px">
-<div class="info"><div class="label">Device</div><div class="value" id="name">—</div></div>
-<div class="info"><div class="label">Vendor ID</div><div class="value" id="vid">—</div></div>
-<div class="info"><div class="label">Product ID</div><div class="value" id="pid">—</div></div>
-<div class="info"><div class="label">Model reported by pedal</div><div class="value" id="model">Not read</div></div>
-</div>
-<h2 style="margin-top:16px">HID report support</h2>
-<div id="collections" class="muted">Connect to inspect the device's input, output, and feature reports.</div>
-</section>
 <section class="card" id="tinyusbCard">
 <h2 id="tinyTitle">Vision Team Switch Interface</h2>
 <div class="info" style="margin-top:12px">
@@ -49,6 +36,20 @@
 
 <p class="small muted">Settings are stored on the board and remain after it is unplugged. The switch test above checks the keyboard output; this serial connection changes the board's firmware settings.</p>
 </section>
+<section class="card">
+<h2>Device</h2>
+<div class="row"><button class="primary" id="connect">Connect foot pedal</button><button id="disconnect" disabled>Disconnect</button><button id="refresh" disabled>Refresh device details</button></div>
+<div id="status" class="status" role="status">Not connected.</div>
+<div class="grid" style="margin-top:10px">
+<div class="info"><div class="label">Device</div><div class="value" id="name">—</div></div>
+<div class="info"><div class="label">Vendor ID</div><div class="value" id="vid">—</div></div>
+<div class="info"><div class="label">Product ID</div><div class="value" id="pid">—</div></div>
+<div class="info"><div class="label">Model reported by pedal</div><div class="value" id="model">Not read</div></div>
+</div>
+<h2 style="margin-top:16px">HID report support</h2>
+<div id="collections" class="muted">Connect to inspect the device's input, output, and feature reports.</div>
+</section>
+
 <section class="card" id="miniFirmwareCard">
 <h2>Vision Team Switch Interface Firmware</h2>
 <p class="small muted">Install the four-input firmware. You can use only inputs 1 and 2 now; inputs 3 and 4 will be ready if you add switches later.</p>
