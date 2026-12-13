@@ -269,8 +269,10 @@ function enableDoneClose(installDialog){
   if(installDialog.getAttribute("state")!=="DASHBOARD")return;
   const list=installDialog.shadowRoot.querySelector("ew-list");
   if(!list || list.dataset.visionPortChoices==="true")return;
-  const installItem=[...list.querySelectorAll("ew-list-item")].find(item=>
-   item.querySelector('[slot="headline"]')?.textContent.trim()==="Install");
+  const installItem=[...list.querySelectorAll("ew-list-item")].find(item=>{
+   const headline=item.querySelector('[slot="headline"]')?.textContent.trim()||"";
+   return headline==="Install Vision Team Switch Interface" || headline.startsWith("Install Vision Team Switch Interface");
+  });
   if(!installItem)return;
   const makeChoice=(ports,url)=>{
    const choice=installItem.cloneNode(true);
