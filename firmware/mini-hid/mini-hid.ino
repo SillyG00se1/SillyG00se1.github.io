@@ -4,27 +4,29 @@
 
 #define INPUT_1 1
 #define INPUT_2 2
-#define INPUT_COUNT 2
+#define INPUT_3 3
+#define INPUT_4 4
+#define INPUT_COUNT 4
 #define DEBOUNCE_MS 25
 
 USBHIDKeyboard Keyboard;
 Preferences preferences;
 
 const uint8_t inputPins[INPUT_COUNT] = {
-  INPUT_1, INPUT_2
+  INPUT_1, INPUT_2, INPUT_3, INPUT_4
 };
 
 // USB HID usage codes:
 // 44 = Space, 40 = Enter, 76 = Delete, 43 = Tab
-uint8_t keyCodes[INPUT_COUNT] = {44, 40};
+uint8_t keyCodes[INPUT_COUNT] = {44, 40, 76, 43};
 
 // 1 = press once; 2 = hold while pressed
-uint8_t inputModes[INPUT_COUNT] = {1, 1};
+uint8_t inputModes[INPUT_COUNT] = {1, 1, 1, 1};
 
-bool lastReading[INPUT_COUNT] = {HIGH, HIGH};
-bool stableState[INPUT_COUNT] = {HIGH, HIGH};
-unsigned long lastChange[INPUT_COUNT] = {0, 0};
-bool keyIsDown[INPUT_COUNT] = {false, false};
+bool lastReading[INPUT_COUNT] = {HIGH, HIGH, HIGH, HIGH};
+bool stableState[INPUT_COUNT] = {HIGH, HIGH, HIGH, HIGH};
+unsigned long lastChange[INPUT_COUNT] = {0, 0, 0, 0};
+bool keyIsDown[INPUT_COUNT] = {false, false, false, false};
 
 void loadSettings() {
   preferences.begin("switchcfg", false);
