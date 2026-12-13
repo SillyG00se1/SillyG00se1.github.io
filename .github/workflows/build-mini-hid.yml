@@ -1,0 +1,43 @@
+name: Build Mini HID firmware
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "firmware/mini-hid/mini_hid.ino"
+      - ".github/workflows/build-mini-hid.yml"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 Arduino core
+        run: |
+          arduino-cli config init
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.0.7
+      - name: Compile Mini HID for LOLIN S2 Mini
+        run: |
+          mkdir -p build
+          arduino-cli compile --fqbn esp32:esp32:lolin_s2_mini --export-binaries --output-dir build firmware/mini-hid
+          echo "Build output:"
+          ls -lah build
+      - name: Merge ESP32-S2 flash image
+        shell: bash
+        run: |
+          set -euo pipefail
+          BOOTLOADER="$(find build -maxdepth 1 -name '*.bootloader.bin' -print -quit)"
+          PARTITIONS="$(find build -maxdepth 1 -name '*.partitions.bin' -print -quit)"
+          APP="$(find build -maxdepth 1 -name '*.ino.bin' -print -quit)"
+          BOOT_APP0="$(find "$HOME/.arduino15/packages/esp32" -name boot_app0.bin -print -quit)"
+          ESPTOOL="$(find "$HOME/.arduino15/packages/esp32/tools/esptool_py" -name esptool.py -print -quit)"
+          test -n "$BOOTLOADER" && test -n "$PARTITIONS" && test -n "$APP" && test -n "$BOOT_APP0" && test -n "$ESPTOOL"
+          python "$ESPTOOL" --chip esp32s2 merge_bin --flash_mode dio --flash_freq 80m --flash_size 4MB -o firmware/mini-hid/mini-hid.bin 0x1000 "$BOOTLOADER" 0x8000 "$PARTITIONS" 0xe000 "$BOOT_APP0" 0x10000 "$APP"
+          ls -lh firmware/mini-hid/mini-hid.bin
+      - name: Commit firmware image for browser installer
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build Mini HID firmware image"
+          file_pattern: firmware/mini-hid/mini-hid.bin
