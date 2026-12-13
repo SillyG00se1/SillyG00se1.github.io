@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f8;--fg:#17202b;--card:#fff;--line:#d4dbe5;--muted:#526174;--blue:#175fc1;--good:#167449;--warn:#8a5700;--bad:#b42318}
 @media(prefers-color-scheme:dark){:root{--bg:#11151b;--fg:#e8edf4;--card:#1b222c;--line:#354150;--muted:#aab7c7;--blue:#79aaff;--good:#6fdaa0;--warn:#ffd17b;--bad:#ff9289}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px 14px 36px}h1{font-size:clamp(1.5rem,4vw,2rem);margin:0}h2{font-size:1.1rem;margin:0 0 10px}.sub{color:var(--muted);margin:5px 0 0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}button,select,input{font:inherit}button{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:white}button:disabled{opacity:.5;cursor:not-allowed}select,input[type=text]{padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--fg)}label{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.info{border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}.label{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.value{font-weight:650;margin-top:3px}.status{padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font:12px/1.5 ui-monospace,Consolas,monospace}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.small{font-size:.9rem}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px 14px 36px}h1{font-size:clamp(1.5rem,4vw,2rem);margin:0}h2{font-size:1.1rem;margin:0 0 10px}.sub{color:var(--muted);margin:5px 0 0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}button,select,input{font:inherit}button{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:white}button:disabled{opacity:.5;cursor:not-allowed}dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);padding:20px;width:min(360px,calc(100% - 32px));box-shadow:0 12px 40px #0005}dialog::backdrop{background:#0008}.firmware-choice{display:block;width:100%;margin:10px 0;text-align:left;padding:13px 16px}.firmware-choice strong{display:block;font-size:1.05rem}.firmware-choice span{display:block;color:var(--muted);font-size:.88rem}{padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--fg)}label{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.info{border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}.label{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.value{font-weight:650;margin-top:3px}.status{padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font:12px/1.5 ui-monospace,Consolas,monospace}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.small{font-size:.9rem}
 </style>
 </head>
 <body><main>
@@ -52,17 +52,18 @@
 
 <section class="card" id="miniFirmwareCard">
 <h2>Vision Team Switch Interface Software</h2>
-<p class="small muted">Select the number of switch ports, then install.</p>
 <div class="row">
-<label for="firmwareVersion">Firmware</label>
-<select id="firmwareVersion">
-<option value="2">2 Port</option>
-<option value="4" selected>4 Port</option>
-</select>
-<esp-web-install-button id="firmwareInstaller" manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
-<button slot="activate" class="primary">Install Vision Team Software</button>
+<button class="primary" id="chooseFirmware">Install Vision Team Software</button>
+<esp-web-install-button id="firmwareInstaller" manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json" style="display:none">
+<button slot="activate" id="firmwareActivate">Install</button>
 </esp-web-install-button>
 </div>
+<dialog id="firmwareDialog" aria-labelledby="firmwareDialogTitle">
+<h2 id="firmwareDialogTitle">Choose switch ports</h2>
+<button type="button" class="firmware-choice" data-firmware="2"><strong>2 Port</strong><span>For the 2-input board</span></button>
+<button type="button" class="firmware-choice" data-firmware="4"><strong>4 Port</strong><span>For the 4-input board</span></button>
+<div class="row" style="justify-content:flex-end"><button type="button" id="cancelFirmware">Cancel</button></div>
+</dialog>
 <p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
 <div id="firmwareStatus" class="status" role="status">Ready to install.</div>
 </section>
@@ -261,12 +262,18 @@ $("serialSave").addEventListener("click",async()=>{
 });
 window.addEventListener("beforeunload",()=>{try{serialReader?.cancel();serialWriter?.releaseLock();serialPort?.close();}catch(_){}});
 const firmwareInstaller=$("firmwareInstaller");
-$("firmwareVersion").addEventListener("change",()=>{
- const portCount=$("firmwareVersion").value;
+const firmwareDialog=$("firmwareDialog");
+$("chooseFirmware").addEventListener("click",()=>firmwareDialog.showModal());
+$("cancelFirmware").addEventListener("click",()=>firmwareDialog.close());
+firmwareDialog.querySelectorAll("[data-firmware]").forEach(choice=>choice.addEventListener("click",()=>{
+ const portCount=choice.dataset.firmware;
  firmwareInstaller.setAttribute("manifest",portCount==="2"
   ?"https://sillyg00se1.github.io/firmware/mini-hid-2port/manifest.json"
   :"https://sillyg00se1.github.io/firmware/mini-hid/manifest.json");
-});
+ firmwareDialog.close();
+ $("firmwareStatus").textContent="Starting "+portCount+"-port installer…";
+ $("firmwareActivate").click();
+}));
 
 let device = null, reportId = 0, reportMethod = "output", canWrite = false, modelName = "", inputQueue = [], waiters = [], busy = false, inputTestActive = false, capturedInputCount = 0;
 const IKKEGOL={vendorId:0x1A86,productId:0xE026}, INFINITY={vendorId:0x05F3,productId:0x00FF};
