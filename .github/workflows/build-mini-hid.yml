@@ -36,6 +36,11 @@ jobs:
           test -n "$BOOTLOADER" && test -n "$PARTITIONS" && test -n "$APP" && test -n "$BOOT_APP0" && test -n "$ESPTOOL"
           python "$ESPTOOL" --chip esp32s2 merge_bin --flash_mode dio --flash_freq 80m --flash_size 4MB -o firmware/mini-hid/mini-hid.bin 0x1000 "$BOOTLOADER" 0x8000 "$PARTITIONS" 0xe000 "$BOOT_APP0" 0x10000 "$APP"
           ls -lh firmware/mini-hid/mini-hid.bin
+      - name: Sync branch before committing firmware image
+        run: |
+          git stash push -m "firmware-build" -- firmware/mini-hid/mini-hid.bin
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git stash pop
       - name: Commit firmware image for browser installer
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
