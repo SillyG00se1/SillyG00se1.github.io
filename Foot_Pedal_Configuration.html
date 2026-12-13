@@ -26,13 +26,7 @@
 <div id="collections" class="muted">Connect to inspect the device's input, output, and feature reports.</div>
 </section>
 <section class="card" id="tinyusbCard">
-<h2 id="tinyTitle">USB-C switch interface (TinyUSB / LOLIN-S2-MINI)</h2>
-<div class="row"><button class="primary" id="keyboardTest">Start keyboard switch test</button><button id="keyboardClear">Clear</button></div>
-<div id="keyboardStatus" class="status" role="status">Start the test, then press the switch connected to the TinyUSB interface. This tests keyboard output; it does not reprogram the interface.</div>
-<div class="grid" style="margin-top:10px">
-<div class="info"><div class="label">Last key detected</div><div class="value" id="keyboardKey">—</div></div>
-<div class="info"><div class="label">Switch test activity</div><div class="value" id="keyboardCount">0 presses</div></div>
-</div>
+<h2 id="tinyTitle">Vision Team Switch Interface</h2>
 <div class="info" style="margin-top:12px">
 <strong>Reprogram switch outputs</strong>
 <div class="row"><button class="primary" id="serialConnect">Connect to switch interface</button><button id="serialRead" disabled>Read saved settings</button></div>
@@ -45,14 +39,22 @@
 </div>
 <div class="row"><button class="primary" id="serialSave" disabled>Save assignments to interface</button></div>
 </div>
+
+<div class="row"><button class="primary" id="keyboardTest">Start keyboard switch test</button><button id="keyboardClear">Clear</button></div>
+<div id="keyboardStatus" class="status" role="status">Start the test, then press the switch connected to the TinyUSB interface. This tests keyboard output; it does not reprogram the interface.</div>
+<div class="grid" style="margin-top:10px">
+<div class="info"><div class="label">Last key detected</div><div class="value" id="keyboardKey">—</div></div>
+<div class="info"><div class="label">Switch test activity</div><div class="value" id="keyboardCount">0 presses</div></div>
+</div>
+
 <p class="small muted">Settings are stored on the board and remain after it is unplugged. The switch test above checks the keyboard output; this serial connection changes the board's firmware settings.</p>
 </section>
 <section class="card" id="miniFirmwareCard">
-<h2>Mini HID firmware</h2>
-<p class="small muted">Install the two-input firmware on the LOLIN S2 Mini. This programs the board; it is different from saving key assignments below.</p>
+<h2>Vision Team Switch Interface Firmware</h2>
+<p class="small muted">Install the four-input firmware. You can use only inputs 1 and 2 now; inputs 3 and 4 will be ready if you add switches later.</p>
 <div class="row">
 <esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
-<button slot="activate" class="primary">Code Mini HID</button>
+<button slot="activate" class="primary">Install Vision Team Firmware</button>
 </esp-web-install-button>
 </div>
 <p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
@@ -189,7 +191,7 @@ async function readTinySettings(){
  const detectedCount=(p.length-1)/2;
  if(!Number.isInteger(detectedCount) || ![2,4].includes(detectedCount)) throw new Error("Unrecognized switch-interface settings reply: "+line);
  serialInputCount=detectedCount;
- $("tinyTitle").textContent=detectedCount+"-input USB-C switch interface (TinyUSB / LOLIN-S2-MINI)";
+ $("tinyTitle").textContent=detectedCount+"-input Vision Team Switch Interface";
  for(let port=1;port<=4;port++){
   const visible=port<=detectedCount;
   $("tinyKey"+port).closest(".info").hidden=!visible;
