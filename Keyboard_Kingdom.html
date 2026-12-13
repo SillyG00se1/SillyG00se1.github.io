@@ -121,11 +121,13 @@ step("Open a new tab with Ctrl+T.","Press Ctrl+T. The simulated tab strip will a
 ],{line:"Byte opens a fresh portal for the crew.",portrait:"🤖",guide:"Byte the Robot",tabs:true});
 add(4,"Travel to the next portal","Open a new tab, then move to the next tab.","Ctrl + T / Ctrl + Tab","New tab and next tab","Portal 1: Workshop. Portal 2: Library.",[
 step("Open a new tab.","Press Ctrl+T.",()=>state.tabs>=2),
-step("Move to the next tab with Ctrl+Tab.","Press Ctrl+Tab. The active tab should change.",()=>state.activeTab===1)
+step("Move back to the first tab with Ctrl+Tab.","Press Ctrl+Tab. The active tab should change back to the first portal.",()=>state.activeTab===0)
 ],{line:"Move between portals without losing your place.",portrait:"🤖",guide:"Byte the Robot",tabs:true});
 add(4,"Return to the previous portal","Move forward, then back to the previous tab.","Ctrl + Tab / Ctrl + Shift + Tab","Next and previous tab","Portal 1: Workshop. Portal 2: Library. Portal 3: Command Center.",[
-step("Move to the next tab twice with Ctrl+Tab.","Press Ctrl+Tab two times.",()=>state.activeTab===2),
-step("Return one tab with Ctrl+Shift+Tab.","Press Ctrl+Shift+Tab.",()=>state.activeTab===1)
+step("Open two more tabs with Ctrl+T.","Press Ctrl+T two times.",()=>state.tabs>=3),
+step("Move to the next tab with Ctrl+Tab.","Press Ctrl+Tab to wrap to the first portal.",()=>state.activeTab===0),
+step("Move forward one tab with Ctrl+Tab again.","Press Ctrl+Tab once more.",()=>state.activeTab===1),
+step("Return to the first tab with Ctrl+Shift+Tab.","Press Ctrl+Shift+Tab.",()=>state.activeTab===0)
 ],{line:"Rin checks that every portal route is connected.",portrait:"🧭",guide:"Rin the Scout",tabs:true});
 add(4,"Portal delivery","Open a new tab, switch back, and copy the destination.","Ctrl + T / Ctrl + Shift + Tab / Ctrl + C","Review tab and copy","Destination code: BEACON-7.",[
 step("Open a new tab with Ctrl+T.","Press Ctrl+T.",()=>state.tabs>=2),
@@ -134,8 +136,8 @@ step("Select and copy the destination code.","Select all with Ctrl+A, then Ctrl+
 ],{tabs:true,line:"The portal code must reach the command center.",portrait:"🤖",guide:"Byte the Robot"});
 add(4,"The portal network","Open two portals, move between them, then paste the destination code.","Ctrl + T / Ctrl + Tab / Ctrl + V","Multi-step portal route","",[
 step("Open two new tabs with Ctrl+T twice.","Press Ctrl+T two times.",()=>state.tabs>=3),
-step("Move to the next tab twice.","Press Ctrl+Tab two times.",()=>state.activeTab===2),
-step("Return to the first tab.","Press Ctrl+Shift+Tab twice.",()=>state.activeTab===0),
+step("Move to the next tab twice.","Press Ctrl+Tab two times to cycle through the portals.",()=>state.activeTab===1),
+step("Return to the first tab.","Press Ctrl+Shift+Tab once.",()=>state.activeTab===0),
 step("Paste the portal code into the blank route card.","Click the blank document and press Ctrl+V.",()=>normalize($("editor").innerText)==="Destination code: BEACON-7.")
 ],{tabs:true,line:"The portal network is stable. Send the code.",portrait:"🤖",guide:"Byte the Robot"});
 
@@ -186,11 +188,11 @@ step("Select and copy the complete original message.","Press Ctrl+A, then Ctrl+C
 step("Find the word ORIGINAL.","Use Ctrl+F and search ORIGINAL.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="original"),
 step("Zoom in to inspect the signal.","Press Ctrl and +.",()=>state.zoom>0),
 step("Paste the copied message into the transmission box.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The Royal Beacon carries the original signal."),
-step("Use Search+D and enter BEACON RESTORED.","Press Search+D, then type BEACON RESTORED into the confirmation box.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
+step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctrl+A, type BEACON RESTORED, and start Search+D to complete the dictation step.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Transmission confirmation",dictation:true,find:true,line:"Every skill is needed for the final restoration. The Royal Beacon is waiting.",portrait:"👑",guide:"The Archivist"});
 const counts=regions.map((r,i)=>missions.filter(m=>m.region===i).length);
 const $state={};
-let student="",profileKey="",support="standard",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},localProfiles={};
+let student="",profileKey="",support="standard",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
 try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
@@ -259,8 +261,8 @@ function freshState(){
  clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;
 }
 function readState(){return JSON.stringify([$ ("editor").innerHTML,$("answerBox").innerHTML])}
-function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1]}
-function recordUndo(){undo.push(readState());if(undo.length>40)undo.shift();redo=[]}
+function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState()}
+function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}}
 function load(){
  introMode=false;$("mapBack").textContent="← Kingdom map";const m=missions[current];freshState();
  $("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];
@@ -269,7 +271,7 @@ function load(){
  $("tabTitle").textContent=regions[m.region][1]+" · Document";$("docTitle").textContent=m.answer?"Mission document":"A message for the Rescue Crew";
  $("editor").innerText=m.doc;$("editor").contentEditable=m.lockedEditor?"false":"true";$("editor").classList.toggle("no-placeholder",!m.doc);
  $("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Answer";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste your answer here.";$("answerBox").contentEditable="true";
- if(m.initialUndo){undo.push(JSON.stringify(["Delivery destination: East Gate.",""]))}
+ if(m.initialUndo){undo.push(JSON.stringify(["Delivery destination: East Gate.",""]))}lastState=readState();
  $("findWrap").hidden=!m.find;$("findInput").value="";
  $("printPreview").hidden=true;$("editor").style.fontSize="19px";$("editor").style.zoom="1";
  $("hintText").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
@@ -312,25 +314,24 @@ function handleShortcut(e){
  if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";$("feedback").textContent="Dictation practice is ready. Type the phrase below.";return}
  if(ctrl&&key==="+"||ctrl&&key==="="||ctrl&&key==="add"){e.preventDefault();updateZoom(1);return}
  if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);return}
- if(ctrl&&shift&&key==="." ){e.preventDefault();updateFont(1);return}
- if(ctrl&&shift&&key===","){e.preventDefault();updateFont(-1);return}
+ if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);return}
+ if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);return}
  if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;return}
  if(ctrl&&key==="t"){e.preventDefault();state.tabs++;state.activeTab=state.tabs-1;renderTabs();return}
- if(ctrl&&key==="tab"){e.preventDefault();state.activeTab=(state.activeTab+1)%state.tabs;renderTabs();return}
  if(ctrl&&shift&&key==="tab"){e.preventDefault();state.activeTab=(state.activeTab-1+state.tabs)%state.tabs;renderTabs();return}
+ if(ctrl&&key==="tab"){e.preventDefault();state.activeTab=(state.activeTab+1)%state.tabs;renderTabs();return}
  if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();return}
  if(ctrl&&key==="z"&&!shift){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;return}}
  if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;return}}
  if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let s=getSelection();s.removeAllRanges();s.addRange(r);state.selectAll=true;return}
  if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t}return}
- if(ctrl&&key==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();recordUndo();clipboard=t;state.cut=t;s.deleteFromDocument()}return}
- if(ctrl&&key==="v"){e.preventDefault();recordUndo();insertClipboard(target);return}
+ if(ctrl&&key==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();clipboard=t;state.cut=t;s.deleteFromDocument()}return}
+ if(ctrl&&key==="v"){e.preventDefault();insertClipboard(target);return}
 }
 function renderTabs(){$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
-function trackInput(){if(passed)return;recordUndo()}
+function trackInput(){if(passed)return;const now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}}
 $("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
-$("editor").addEventListener("input",()=>{if(!passed){undo.push(JSON.stringify([$ ("editor").innerHTML,$("answerBox").innerHTML]));if(undo.length>40)undo.shift();redo=[]}});
-$("answerBox").addEventListener("input",()=>{if(!passed){undo.push(readState());if(undo.length>40)undo.shift();redo=[]}});
+$("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);
 $("check").onclick=checkStep;$("hint").onclick=showHint;$("reset").onclick=()=>load();$("next").onclick=next;
 $("mapBack").onclick=()=>{if(introMode){introMode=false;openRegion(activeRegion)}else openRegion(activeRegion)};
 $("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};
@@ -344,4 +345,4 @@ function startAdventure(){let nextMission=missions.findIndex((m,i)=>!done.has(i)
 $("support").addEventListener("change",async()=>{if(profileKey){support=$("support").value;try{await saveProfile()}catch(e){console.error(e)}}});
 function start(){map();stats()}
 start();
-})();</body></html>
+})();</script></body></html>
