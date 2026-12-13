@@ -1,0 +1,15 @@
+{
+  "name": "Mini HID",
+  "version": "1.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S2",
+      "parts": [
+        {
+          "path": "mini-hid.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
