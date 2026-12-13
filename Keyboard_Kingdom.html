@@ -124,10 +124,9 @@ step("Click the simulated Ctrl+T key.","A second portal opens.",()=>state.tabs>=
 step("Click the simulated Ctrl+Tab key.","The first portal becomes active.",()=>state.activeTab===0)
 ],{line:"Move between portals without losing your place.",portrait:"🤖",guide:"Byte the Robot",tabs:true});
 add(4,"Return to the previous portal","Move forward, then back to the previous tab.","Ctrl + Tab / Ctrl + Shift + Tab","Next and previous tab","Portal 1: Workshop. Portal 2: Library. Portal 3: Command Center.",[
-step("Open two more tabs with Ctrl+T.","Press Ctrl+T two times.",()=>state.tabs>=3),
-step("Move to the next tab with Ctrl+Tab.","Press Ctrl+Tab to wrap to the first portal.",()=>state.activeTab===0),
-step("Move forward one tab with Ctrl+Tab again.","Press Ctrl+Tab once more.",()=>state.activeTab===1),
-step("Return to the first tab with Ctrl+Shift+Tab.","Press Ctrl+Shift+Tab.",()=>state.activeTab===0)
+step("Click the simulated Ctrl+T key twice.","Two more portals open.",()=>state.tabs>=3),
+step("Click the simulated Ctrl+Tab key twice.","Move through the portals to the second tab.",()=>state.activeTab===1),
+step("Click the simulated Ctrl+Shift+Tab key.","Return to the first portal.",()=>state.activeTab===0)
 ],{line:"Rin checks that every portal route is connected.",portrait:"🧭",guide:"Rin the Scout",tabs:true});
 add(4,"Portal delivery","Open a new tab, switch back, and copy the destination.","Ctrl + T / Ctrl + Shift + Tab / Ctrl + C","Review tab and copy","Destination code: BEACON-7.",[
 step("Click the simulated Ctrl+T key.","A second portal opens.",()=>state.tabs>=2),
