@@ -4,78 +4,344 @@
 :root{color-scheme:dark;--bg:#11172b;--panel:#202a49;--panel2:#293658;--line:#53658e;--gold:#ffd36e;--cyan:#79dce8;--text:#f5f3ff;--muted:#c1c8dd;--green:#9ce6b5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30446c,#11172b 65%);color:var(--text);font:17px/1.5 system-ui,sans-serif;min-height:100vh}header,main{max-width:1150px;margin:auto;padding:18px 22px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.crest{background:linear-gradient(145deg,#ffe18c,#b98243);color:#252442;border-radius:13px;padding:7px 13px;font-size:28px;font-weight:900}.brand h1{margin:0;font-size:clamp(23px,4vw,34px)}.brand small,.muted{color:var(--muted)}.stats{display:flex;gap:9px}.stat{background:#202b49;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800}.stat b{color:var(--gold)}.screen{display:none}.screen.active{display:block}.panel{background:linear-gradient(145deg,#293657,#1b2440);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 12px 30px #070b1980}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);font-weight:900}.hero h2{font-size:clamp(34px,5vw,55px);line-height:1.05;margin:12px 0}.hero p{font-size:19px;color:#dce1f1}.castle{min-height:260px;display:grid;place-items:center;border-radius:16px;border:1px solid #7183ad;background:linear-gradient(145deg,#415a84,#383466);font-size:clamp(100px,15vw,160px);text-shadow:0 12px 10px #1117}.field{display:grid;gap:6px;margin:12px 0;max-width:360px}.field label{font-weight:800}.field input,.field select{padding:11px;border-radius:10px;border:1px solid #7785a8;background:#121a30;color:white;font:inherit}button{font:inherit;font-weight:800;color:white;background:#344365;border:1px solid #7785a8;border-radius:11px;padding:10px 15px;cursor:pointer}button:hover{filter:brightness(1.17)}button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button.primary{background:linear-gradient(135deg,#796be8,#4d5caf)}button.gold{background:#72551e;border-color:#d5ad55}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.sectionhead{margin:24px 0 12px}.sectionhead h2{margin:3px 0;font-size:27px}.kingdom-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:28px;border:1px solid #7183ad;border-radius:22px;min-height:330px;background:radial-gradient(ellipse at 18% 22%,#577b78 0 8%,transparent 30%),radial-gradient(ellipse at 82% 75%,#687b57 0 10%,transparent 32%),linear-gradient(145deg,#344f69,#405d58 48%,#394b66);box-shadow:inset 0 0 45px #101a2c99}.chapter-card{grid-column:1/-1;display:flex;gap:13px;align-items:center;background:#17233a;border:1px solid #a5b6d0;border-radius:14px;padding:14px 17px;box-shadow:0 5px 14px #101a2c66}.chapter-card .portrait{width:54px;height:54px}.chapter-card p{margin:3px 0;color:#f2f0df}.map-node{display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-height:125px;background:transparent;border:0;padding:8px;text-align:center;text-shadow:0 2px 5px #17243b}.map-node .symbol{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f7d58a,#ae794c);border:3px solid #fff0c3;box-shadow:0 5px 12px #101a2c99;font-size:34px;text-shadow:none}.map-node strong{font-size:16px}.map-node small{color:#f2f0df;font-size:12px}.map-node:disabled{opacity:.55;filter:saturate(.5)}.map-node:disabled .symbol{background:linear-gradient(145deg,#aeb5bf,#606c80);border-color:#c7ccd5}.missionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.missionhead h2{margin:3px 0;font-size:30px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;margin-top:15px}.dialogue{display:flex;gap:12px;align-items:center;background:#141d34;border:1px solid var(--line);padding:13px;border-radius:13px;margin:15px 0}.portrait{width:60px;height:60px;flex:none;border-radius:14px;background:linear-gradient(145deg,#f0ca78,#a96f48);display:grid;place-items:center;font-size:35px}.dialogue p{margin:2px 0}.task{font-size:19px;font-weight:800;margin:12px 0}.window{background:#f5f6fb;color:#20283d;border-radius:13px;overflow:hidden;border:1px solid #9ba9c5}.windowbar{background:#dce2ed;padding:8px 12px;color:#39445e;font-weight:800}.doc{padding:18px}.doc h3{margin:0 0 10px}.edit:empty:before{content:"Paste the Royal Scroll here.";color:#8792aa;pointer-events:none}#editor.no-placeholder:empty:before{content:""}.edit{min-height:120px;padding:13px;border:2px solid #bac4d7;border-radius:8px;background:white;color:#20283d;white-space:pre-wrap;font-size:19px;line-height:1.55;outline:none}#answerBox:empty:before{content:attr(data-placeholder)}.answerWrap{margin-top:14px}.answerWrap[hidden],.hintText[hidden]{display:none}.hintText{margin-top:10px;padding:10px 12px;border-radius:9px;background:#141d34;border:1px solid var(--line);color:#f5f3ff} .feedback{min-height:30px;font-weight:800;margin:12px 0}.good{color:var(--green)}.bad{color:#ffb4a9}.side{display:flex;flex-direction:column;gap:12px}.side .panel{padding:17px}.shortcut{font-size:25px;font-weight:950;color:var(--gold);margin:5px 0}.keys{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.key{background:#11192e;border:1px solid #8190b4;border-bottom-width:4px;border-radius:8px;padding:6px 11px;font-weight:900}.hint{font-size:14px;color:var(--muted)}.meter{display:flex;justify-content:space-around;text-align:center;margin-top:10px}.meter b{display:block;color:var(--gold);font-size:23px}.bar{height:9px;background:#11182c;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#a58cff);width:0}.footer{font-size:13px;color:var(--muted);margin-top:20px}.complete{text-align:center;max-width:680px;margin:35px auto}.complete .trophy{font-size:70px}
 @media(max-width:780px){.hero{grid-template-columns:1fr}.castle{min-height:150px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}}@media(max-width:520px){header,main{padding:13px}.panel{padding:15px}.kingdom-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;min-height:0}.map-node{min-height:112px}.map-node .symbol{width:54px;height:54px;font-size:29px}.stats{font-size:13px}.side{display:flex}.dialogue{align-items:flex-start}.portrait{width:50px;height:50px;font-size:29px}}
+ .tabStrip{display:flex;gap:6px;padding:6px 10px;background:#dce2ed;color:#34415a}.tabStrip[hidden]{display:none}.tab{padding:4px 10px;border-radius:7px;background:#c4ccda}.activeTab{background:white;font-weight:900}.printPreview{padding:12px;background:#fff8dc;color:#34415a;font-weight:800}.printPreview[hidden]{display:none}
 </style></head><body>
 <header><div class="brand"><div class="crest">⌘</div><div><h1>Keyboard Kingdom</h1><small>A Chromebook shortcut adventure</small></div></div><div class="stats"><div class="stat">⭐ <b id="stars">0</b></div><div class="stat">Rank: <b id="rank">Recruit</b></div></div></header>
 <main>
-<section id="home" class="screen active"><div class="hero"><div class="panel"><div class="eyebrow">Welcome, keyboard adventurer</div><h2>The Kingdom needs your skills.</h2><p>A digital disturbance has scrambled the kingdom's information systems. Join the Rescue Crew, master Chromebook shortcuts, and restore order one mission at a time.</p><div class="field"><label for="student">Adventurer name</label><input id="student" maxlength="24" placeholder="Enter your name"></div><div class="field"><label for="support">Mission support</label><select id="support"><option value="guided">Guided — show key reminders</option><option value="standard" selected>Standard — hints fade as you learn</option><option value="challenge">Challenge — fewer reminders</option></select></div><div class="actions"><button class="primary" id="enter">Enter the Kingdom</button></div></div><div class="castle" aria-label="Still illustration of a castle">🏰</div></div><div class="sectionhead"><div class="eyebrow">Explore the world</div><h2>Kingdom map</h2></div><div id="map" class="kingdom-map" aria-label="Map of the kingdom"></div><p class="footer">Progress is saved in this browser on this device.</p></section>
+<section id="home" class="screen active"><div class="hero"><div class="panel"><div class="eyebrow">Welcome, keyboard adventurer</div><h2>The Kingdom needs your skills.</h2><p>A digital disturbance has scrambled the kingdom's information systems. Join the Rescue Crew, master Chromebook shortcuts, and restore order one mission at a time.</p><div class="field"><label for="student">Adventurer name</label><input id="student" maxlength="24" placeholder="Enter your name"></div><div class="field"><label for="support">Mission support</label><select id="support"><option value="guided">Guided — show key reminders</option><option value="standard" selected>Standard — hints fade as you learn</option><option value="challenge">Challenge — fewer reminders</option></select></div><div class="actions"><button class="primary" id="enter">Enter the Kingdom</button></div></div><div class="castle" aria-label="Still illustration of a castle">🏰</div></div><div class="sectionhead"><div class="eyebrow">Explore the world</div><h2>Kingdom map</h2></div><div id="map" class="kingdom-map" aria-label="Map of the kingdom"></div><p class="footer">Student progress is saved to the Kingdom database.</p></section>
 <section id="region" class="screen"><div class="missionhead"><div><div class="eyebrow">Kingdom region</div><h2 id="regionTitle">The Workshop</h2></div><button id="regionBack">← Kingdom map</button></div><div class="panel"><div id="missionMap" class="kingdom-map"></div></div></section>
-<section id="mission" class="screen"><div class="missionhead"><div><div class="eyebrow" id="regionLabel">Region 1 · The Workshop</div><h2 id="missionTitle">The scattered message</h2></div><button id="mapBack">← Kingdom map</button></div><div class="layout"><div class="panel"><div class="dialogue" id="dialogue"><div class="portrait" id="portrait">🧑‍🔧</div><div><strong id="guide">Tavi the Inventor</strong><p id="line">The workshop is a mess. Let's get this message organized.</p></div></div><div class="task" id="task">Mission: Select all the text in the document.</div><div class="window"><div class="windowbar" id="tabTitle">Workshop Notes · Document</div><div class="doc"><h3 id="docTitle">A message for the Rescue Crew</h3><div id="editor" class="edit" contenteditable="true" role="textbox" aria-label="Document text" spellcheck="false">The crystal key is hidden beneath the old bridge.</div><div id="answerWrap" class="answerWrap" hidden><h3 id="answerHeading">Updated warning</h3><div id="answerBox" class="edit" contenteditable="true" role="textbox" aria-label="Updated warning answer" spellcheck="false"></div></div></div></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions"><button class="primary" id="check">Check mission</button><button id="hint">Show a hint</button><button id="reset">Reset</button><button class="gold" id="next" hidden>Next mission →</button></div></div><aside class="side"><div class="panel" id="shortcutPanel"><div class="eyebrow">Shortcut tool</div><div class="shortcut" id="shortcut">Ctrl + A</div><div id="meaning">Select all</div><div id="keys" class="keys"><span class="key">Ctrl</span><span class="key">A</span></div><div id="supportText" class="hint">Press both keys together while the document is active.</div></div><div class="panel"><div class="eyebrow">Mission progress</div><div class="meter"><div><b id="missionNo">1</b><small>Mission</small></div><div><b id="earned">0</b><small>Stars</small></div><div><b id="done">0/4</b><small>Done</small></div></div><div class="bar"><i id="progress"></i></div></div><div id="hintText" class="panel hintText" hidden></div></aside></div></section>
+<section id="mission" class="screen"><div class="missionhead"><div><div class="eyebrow" id="regionLabel">Region 1 · The Workshop</div><h2 id="missionTitle">The scattered message</h2></div><button id="mapBack">← Kingdom map</button></div><div class="layout"><div class="panel"><div class="dialogue" id="dialogue"><div class="portrait" id="portrait">🧑‍🔧</div><div><strong id="guide">Tavi the Inventor</strong><p id="line">The workshop is a mess. Let's get this message organized.</p></div></div><div class="task" id="task">Mission: Select all the text in the document.</div><div class="window"><div class="windowbar" id="tabTitle">Workshop Notes · Document</div><div id="tabStrip" class="tabStrip" hidden></div><div class="doc"><h3 id="docTitle">A message for the Rescue Crew</h3><div id="editor" class="edit" contenteditable="true" role="textbox" aria-label="Document text" spellcheck="false">The crystal key is hidden beneath the old bridge.</div><div id="findWrap" class="answerWrap" hidden><h3>Find</h3><input id="findInput" aria-label="Find text" placeholder="Search this document"></div><div id="answerWrap" class="answerWrap" hidden><h3 id="answerHeading">Updated warning</h3><div id="answerBox" class="edit" contenteditable="true" role="textbox" aria-label="Updated warning answer" spellcheck="false"></div></div><div id="printPreview" class="printPreview" hidden>Print preview · Ready to print</div></div></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions"><button class="primary" id="check">Check mission</button><button id="hint">Show a hint</button><button id="reset">Reset</button><button class="gold" id="next" hidden>Next mission →</button></div></div><aside class="side"><div class="panel" id="shortcutPanel"><div class="eyebrow">Shortcut tool</div><div class="shortcut" id="shortcut">Ctrl + A</div><div id="meaning">Select all</div><div id="keys" class="keys"><span class="key">Ctrl</span><span class="key">A</span></div><div id="supportText" class="hint">Press both keys together while the document is active.</div></div><div class="panel"><div class="eyebrow">Mission progress</div><div class="meter"><div><b id="missionNo">1</b><small>Mission</small></div><div><b id="earned">0</b><small>Stars</small></div><div><b id="done">0/4</b><small>Done</small></div></div><div class="bar"><i id="progress"></i></div></div><div id="hintText" class="panel hintText" hidden></div></aside></div></section>
 <section id="complete" class="screen"><div class="panel complete"><div class="trophy">🏆</div><div class="eyebrow">Workshop restored</div><h2>A great start, <span id="winner">Adventurer</span>!</h2><p id="completeText">You've restored the Workshop.</p><div style="font-size:30px;color:var(--gold)">⭐ ⭐ ⭐</div><button class="primary" id="returnMap">Return to kingdom map</button></div></section>
 </main>
-<script>
-(function(){
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script>(function(){
 const $=id=>document.getElementById(id);
-const missions=[
-{region:0,title:"The scattered message",task:"Select all the text.",shortcut:"Ctrl + A",meaning:"Select all",doc:"The crystal key is hidden beneath the old bridge.",hint:"Click inside the document, then press Ctrl+A.",line:"Tavi found an important message in the workshop.",portrait:"🧑‍🔧",guide:"Tavi the Inventor",check:()=>getSelection().toString().trim()===$("editor").innerText.trim()},
-{region:0,title:"A copy for the Scout",task:"Copy the message. Keep the original.",shortcut:"Ctrl + C",meaning:"Copy selected text",doc:"Meet the Rescue Crew at the north gate at sunset.",hint:"Select the sentence, then press Ctrl+C.",line:"Rin needs a spare copy for the journey.",portrait:"🧭",guide:"Rin the Scout",check:()=>clipboard.trim()===$("editor").innerText.trim()},
-{region:0,title:"Deliver the Royal Scroll",task:"Paste the copied message into the delivery note.",shortcut:"Ctrl + V",meaning:"Paste",doc:"",hint:"Click the blank note and press Ctrl+V.",line:"Byte has prepared a blank delivery note.",portrait:"🤖",guide:"Byte the Robot",check:()=>$("editor").innerText.trim()==="Meet the Rescue Crew at the north gate at sunset."},
-{region:0,title:"Move the warning",task:"Move “The river bridge is closed.” into the answer box.",shortcut:"Ctrl + X",meaning:"Cut selected text",doc:"The north gate is open. The river bridge is closed.",hint:"Select the warning, press Ctrl+X, then paste it into the answer box.",line:"The Archivist needs one warning moved to the updated notice.",portrait:"📚",guide:"The Archivist",answer:true,answerTitle:"Updated warning",check:()=>normalizeText($("answerBox").innerText)==="The river bridge is closed."&&!normalizeText($("editor").innerText).includes("The river bridge is closed.")},
-{region:1,title:"Reroute the dispatch",task:"Move “West Gate” into the route box.",shortcut:"Ctrl + X",meaning:"Cut",doc:"Dispatch route: West Gate. Cargo: relay parts.",answer:true,answerTitle:"New route",answerPlaceholder:"Paste the route here.",hint:"Select only “West Gate,” cut it, then paste it into the route box.",line:"A delivery is heading to the wrong district. Rin has found the correct route.",portrait:"🧭",guide:"Rin the Scout",check:()=>normalizeText($("answerBox").innerText)==="West Gate"&&!normalizeText($("editor").innerText).includes("West Gate")},
-{region:1,title:"Duplicate the supply list",task:"Copy the supply list into the second scroll. Keep the original.",shortcut:"Ctrl + C",meaning:"Copy",doc:"Relay supplies: copper wire, glass lens, power crystal.",answer:true,answerTitle:"Spare supply list",answerPlaceholder:"Paste the copied list here.",hint:"Select the full supply list, press Ctrl+C, then paste it into the second scroll.",line:"Tavi needs a backup list before the crew leaves the district.",portrait:"🧑‍🔧",guide:"Tavi the Inventor",check:()=>normalizeText($("answerBox").innerText)==="Relay supplies: copper wire, glass lens, power crystal."&&normalizeText($("editor").innerText)==="Relay supplies: copper wire, glass lens, power crystal."},
-{region:1,title:"Undo the wrong turn",task:"The dispatch board has changed the destination to West Gate by mistake. Press Ctrl+Z to restore the previous route.",shortcut:"Ctrl + Z",meaning:"Undo the last change",doc:"Delivery destination: West Gate.",hint:"Press Ctrl+Z once. The destination should return to East Gate.",line:"Rin caught the dispatch board changing the route without permission. The incorrect change is already on the board—undo it to restore the last correct destination.",portrait:"🧭",guide:"Rin the Scout",check:()=>normalizeText($("editor").innerText)==="Delivery destination: East Gate."&&undoUsed},
-{region:2,title:"Reverse the faulty setting",task:"Change 88.5 to 91.2, then undo the change.",shortcut:"Ctrl + Z",meaning:"Undo",doc:"Relay frequency: 88.5 MHz.",hint:"Replace 88.5 with 91.2, then press Ctrl+Z to restore the original frequency.",line:"Byte found a faulty relay setting. The crew needs to reverse the last change.",portrait:"🤖",guide:"Byte the Robot",check:()=>normalizeText($("editor").innerText)==="Relay frequency: 88.5 MHz."&&undoUsed},
-{region:2,title:"Restore the relay setting",task:"Change OFF to ON, undo it, then redo the change.",shortcut:"Ctrl + Shift + Z",meaning:"Redo",doc:"Relay power: OFF.",hint:"Replace OFF with ON. Press Ctrl+Z, then Ctrl+Shift+Z to redo the change.",line:"The relay is ready. Undo the test change, then restore it with Redo.",portrait:"🤖",guide:"Byte the Robot",check:()=>normalizeText($("editor").innerText)==="Relay power: ON."&&undoUsed&&redoUsed},
-{region:2,title:"Bring the signal back",task:"Change DARK to LIT, undo it, then redo the change.",shortcut:"Ctrl + Shift + Z",meaning:"Redo",doc:"Royal Beacon: DARK.",hint:"Replace DARK with LIT, press Ctrl+Z, then Ctrl+Shift+Z.",line:"The relay is connected. One final setting will bring the Royal Beacon back to life.",portrait:"📚",guide:"The Archivist",check:()=>normalizeText($("editor").innerText)==="Royal Beacon: LIT."&&undoUsed&&redoUsed}
+const SUPABASE_URL="https://bszanoiwepiqhvzbcvnz.supabase.co";
+const SUPABASE_KEY="sb_publishable_B6A3Pp4Tsa3oDKUn3Q7zBA_lM1who2g";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const regions=[
+["🛠️","The Workshop","The First Signal","Tavi the Inventor","🧑‍🔧","The Static scattered the Kingdom’s first messages. Learn to select, copy, paste, and move information."],
+["🚚","The Moving District","The Missing Dispatches","Rin the Scout","🧭","Dispatches are arriving with missing details. Move information, make copies, and reverse mistakes."],
+["🧰","The Repair Station","The Broken Relay","Byte the Robot","🤖","The relay has unstable settings. Undo changes and redo the ones the crew needs."],
+["📚","The Knowledge Library","The Hidden Record","The Archivist","📚","A vital record is buried in the archives. Search, select, copy, and assemble the evidence."],
+["🌀","The Portal Network","The Split Transmission","Byte the Robot","🤖","The Static scrambled the portal network. Open tabs and move between them without losing your place."],
+["🔎","The Print Studio","The Final Instructions","The Archivist","📚","The final instructions are difficult to read. Adjust zoom and text size, then prepare the message."],
+["👑","The Royal Command Center","Restore the Signal","The Archivist","📚","The crew has reached the source of the Static. Combine every skill and restore the Royal Beacon."]
 ];
-const regions=[["🛠️","The Workshop","The first signal",0,4,"The Static has scattered the Kingdom’s first messages. Ctrl+A selects everything, Ctrl+C copies, Ctrl+V pastes, and Ctrl+X cuts text so it can be moved.","Tavi the Inventor","🧑‍🔧"],["🚚","The Moving District","The missing dispatches",1,3,"Dispatches are arriving with missing details. Ctrl+X cuts information to move it, Ctrl+C makes a copy, and Ctrl+Z undoes the last change.","Rin the Scout","🧭"],["🧰","The Repair Station","The broken relay",2,3,"Ctrl+Z undoes the most recent action. Ctrl+Shift+Z redoes an action that was undone. Byte will help repair the signal.","Byte the Robot","🤖"],["📚","The Knowledge Library","The hidden record",3,0,"Ctrl+F opens Find so you can search a page for a word or detail.","The Archivist","📚"],["🌀","The Portal Network","The split transmission",4,0,"Ctrl+T opens a new tab, and Ctrl+Tab moves to the next tab. Use these commands to navigate the network.","Byte the Robot","🤖"],["🔎","The Print Studio","The final instructions",5,0,"Use Ctrl+F to find the right details in the final instructions before preparing them for printing.","The Archivist","📚"],["👑","The Royal Command Center","Restore the signal",6,0,"Search+D starts Chromebook dictation, letting you speak instead of typing. Use what you have learned to restore the Royal Beacon.","The Archivist","📚"]];
-let profiles={};try{profiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
-if(!Object.keys(profiles).length){try{let old=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(old.name){let key=old.name.trim().toLowerCase().replace(/\\s+/g," ");profiles[key]={name:old.name,support:old.support||"standard",stars:Number(old.stars)||0,done:old.done||[]}}}catch(e){}}
-let student="",profileKey="",support="standard",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],hintUsed=false,passed=false,undoUsed=false,redoUsed=false,lastState="",activeRegion=0,introMode=false;
-$("student").value="";
-function persist(){if(!profileKey)return;profiles[profileKey]={name:student,support:support,stars:stars,done:Array.from(done)};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(profiles));stats()}
-function loadStudentProfile(name){student=name;profileKey=name.trim().toLowerCase().replace(/\\s+/g," ");let p=profiles[profileKey];if(!p){p={name:student,support:$("support").value||"standard",stars:0,done:[]};profiles[profileKey]=p}support=p.support||"standard";stars=Number(p.stars)||0;done=new Set(p.done||[]);$("support").value=support;persist()}
-function stats(){$("stars").textContent=stars;$("rank").textContent=stars>=18?"Keyboard Guardian":stars>=10?"Operator":"Recruit";$("done").textContent=done.size+"/"+missions.length;$("earned").textContent=stars;$("progress").style.width=(done.size/missions.length*100)+"%"}
-function screen(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
-function map(){let box=$("map");box.innerHTML="";regions.forEach((r,i)=>{let b=document.createElement("button");b.className="map-node";b.disabled=!r[4];let count=missions.filter((m,j)=>m.region===i&&done.has(j)).length;b.innerHTML="<span class='symbol'>"+r[0]+"</span><strong>"+r[1]+"</strong><small>"+(r[4]?count+"/"+r[4]+" complete":"Coming soon")+"</small>";if(r[4])b.addEventListener("click",()=>openRegion(i));box.appendChild(b)})}
-function openRegion(regionId=0){activeRegion=regionId;renderMissionMap();$("regionTitle").textContent=regions[regionId][1];screen("region")}
-function renderMissionMap(){let box=$("missionMap");box.innerHTML="";let intro=document.createElement("button");intro.className="map-node";intro.innerHTML="<span class=\"symbol\">📜</span><strong>Chapter Introduction</strong><small>Meet your guide · Learn the shortcuts</small>";intro.addEventListener("click",loadChapterIntro);box.appendChild(intro);missions.forEach((m,i)=>{if(m.region!==activeRegion)return;let b=document.createElement("button");b.className="map-node";b.innerHTML="<span class=\"symbol\">"+(done.has(i)?"⭐":"☆")+"</span><strong>"+m.title+"</strong><small>"+(done.has(i)?"Completed · Replay":"Not completed")+"</small>";b.addEventListener("click",()=>{introMode=false;current=i;screen("mission");load()});box.appendChild(b)})}
-function loadChapterIntro(){
-introMode=true;
-let r=regions[activeRegion];
-screen("mission");
-$("regionLabel").textContent="Chapter "+(activeRegion+1)+" · "+r[1];
-$("missionTitle").textContent="Chapter Introduction";
-$("portrait").textContent=r[7];$("guide").textContent=r[6];$("line").textContent=r[5];
-$("dialogue").hidden=false;
-$("task").textContent="Before the crew begins, get to know these keyboard commands:";
-$("tabTitle").textContent=r[1]+" · Field Guide";
-$("docTitle").textContent="Shortcuts to know";
-let guide=activeRegion===0?"Ctrl + A — Select all text.\nCtrl + C — Copy selected text.\nCtrl + V — Paste copied text.\nCtrl + X — Cut selected text so it can be moved.":activeRegion===1?"Ctrl + X — Cut selected text so it can be moved.\nCtrl + C — Copy selected text and keep the original.\nCtrl + Z — Undo the last change.":activeRegion===2?"Ctrl + Z — Undo the last change.\nCtrl + Shift + Z — Redo a change you just undid.":r[5];
-$("editor").innerText=guide;$("editor").setAttribute("contenteditable","false");$("editor").classList.remove("no-placeholder");
-$("answerWrap").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
-$("check").hidden=true;$("hint").hidden=true;$("reset").hidden=true;
-$("next").hidden=false;$("next").textContent="Begin first lesson →";
-$("shortcutPanel").hidden=true;$("hintText").hidden=true;
-$("missionNo").textContent="📜";$("earned").textContent=stars;
-$("done").textContent=done.size+"/"+missions.length;$("progress").style.width=(done.size/missions.length*100)+"%";
-$("mapBack").textContent="← Chapter map";
+let missions=[];
+function add(region,title,task,shortcut,meaning,doc,steps,extra={}){missions.push({region,title,task,shortcut,meaning,doc,steps,...extra})}
+const step=(task,hint,check)=>({task,hint,check});
+add(0,"The scattered message","Select all the text.","Ctrl + A","Select all","The crystal key is hidden beneath the old bridge.",[
+step("Select all of the message with Ctrl+A.","Click inside the document, then press Ctrl+A.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim())
+],{line:"Tavi found an important message in the workshop."});
+add(0,"A copy for the Scout","Copy the message. Keep the original.","Ctrl + C","Copy selected text","Meet the Rescue Crew at the north gate at sunset.",[
+step("Select the full message.","Drag across the sentence or use Ctrl+A.",()=>getSelection().toString().trim()===$("editor").innerText.trim()),
+step("Copy it with Ctrl+C.","Keep the text selected and press Ctrl+C.",()=>state.copied===$("editor").innerText.trim())
+],{line:"Rin needs a spare copy for the journey.",portrait:"🧭",guide:"Rin the Scout"});
+add(0,"Deliver the Royal Scroll","Paste the copied message into the blank delivery note.","Ctrl + V","Paste","",[
+step("Click the blank note and paste with Ctrl+V.","Click in the blank document and press Ctrl+V.",()=>$("editor").innerText.trim()==="Meet the Rescue Crew at the north gate at sunset.")
+],{line:"Byte has prepared a blank delivery note.",portrait:"🤖",guide:"Byte the Robot"});
+add(0,"Move the warning","Cut the warning and paste it into the answer box.","Ctrl + X / Ctrl + V","Cut and paste","The north gate is open. The river bridge is closed.",[
+step("Select only “The river bridge is closed.”","Select the warning sentence, not the first sentence.",()=>getSelection().toString().trim()==="The river bridge is closed."),
+step("Cut it with Ctrl+X.","Press Ctrl+X while the warning is selected.",()=>state.cut==="The river bridge is closed."&&!$("editor").innerText.includes("The river bridge is closed.")),
+step("Paste it into the answer box with Ctrl+V.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The river bridge is closed.")
+],{answer:true,answerTitle:"Updated warning",line:"The Archivist needs one warning moved to the updated notice.",portrait:"📚",guide:"The Archivist"});
+
+add(1,"Reroute the dispatch","Move “West Gate” into the route box.","Ctrl + X / Ctrl + V","Cut and paste","Dispatch route: West Gate. Cargo: relay parts.",[
+step("Select only “West Gate.”","Highlight just the destination.",()=>getSelection().toString().trim()==="West Gate"),
+step("Cut the destination.","Press Ctrl+X.",()=>state.cut==="West Gate"&&!$("editor").innerText.includes("West Gate")),
+step("Paste it into the new route box.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="West Gate")
+],{answer:true,answerTitle:"New route",answerPlaceholder:"Paste the route here.",line:"Rin found the correct route.",portrait:"🧭",guide:"Rin the Scout"});
+add(1,"Duplicate the supply list","Copy the supply list into the second scroll. Keep the original.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Relay supplies: copper wire, glass lens, power crystal.",[
+step("Select the full supply list with Ctrl+A.","Click inside the document and press Ctrl+A.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()),
+step("Copy the list with Ctrl+C.","Press Ctrl+C.",()=>state.copied==="Relay supplies: copper wire, glass lens, power crystal."),
+step("Paste it into the second scroll.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Relay supplies: copper wire, glass lens, power crystal."&&normalize($("editor").innerText)==="Relay supplies: copper wire, glass lens, power crystal.")
+],{answer:true,answerTitle:"Spare supply list",line:"Tavi needs a backup list before the crew leaves.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
+add(1,"Undo the wrong turn","The board shows the wrong destination. Undo the last change.","Ctrl + Z","Undo","Delivery destination: West Gate.",[
+step("Press Ctrl+Z to restore the previous route.","The destination was East Gate before the mistake. Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.undo>0)
+],{line:"Rin caught the dispatch board changing the route without permission.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Delivery destination: East Gate."});
+add(1,"Redo the approved route","Undo the change, then redo it so the approved route is restored.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Delivery destination: West Gate.",[
+step("Undo the incorrect destination.","Press Ctrl+Z to restore East Gate.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.undo>0),
+step("Redo the destination change with Ctrl+Shift+Z.","Press Ctrl+Shift+Z to restore West Gate.",()=>normalize($("editor").innerText)==="Delivery destination: West Gate."&&state.redo>0)
+],{line:"The crew confirms West Gate is now the correct destination.",portrait:"🧭",guide:"Rin the Scout"});
+
+add(2,"Reverse the faulty setting","Change 88.5 to 91.2, then undo the change.","Ctrl + Z","Undo","Relay frequency: 88.5 MHz.",[
+step("Change 88.5 to 91.2.","Select 88.5 and type 91.2.",()=>normalize($("editor").innerText)==="Relay frequency: 91.2 MHz."),
+step("Undo the change with Ctrl+Z.","Press Ctrl+Z to restore 88.5.",()=>normalize($("editor").innerText)==="Relay frequency: 88.5 MHz."&&state.undo>0)
+],{line:"Byte found a faulty relay setting.",portrait:"🤖",guide:"Byte the Robot"});
+add(2,"Restore the relay setting","Change OFF to ON, undo it, then redo the change.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Relay power: OFF.",[
+step("Change OFF to ON.","Select OFF and type ON.",()=>normalize($("editor").innerText)==="Relay power: ON."),
+step("Undo the change.","Press Ctrl+Z. The setting should return to OFF.",()=>normalize($("editor").innerText)==="Relay power: OFF."&&state.undo>0),
+step("Redo the change.","Press Ctrl+Shift+Z. The setting should return to ON.",()=>normalize($("editor").innerText)==="Relay power: ON."&&state.redo>0)
+],{line:"The relay is ready. Undo the test change, then restore it with Redo.",portrait:"🤖",guide:"Byte the Robot"});
+add(2,"Bring the signal back","Change DARK to LIT, undo it, then redo the change.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Royal Beacon: DARK.",[
+step("Change DARK to LIT.","Select DARK and type LIT.",()=>normalize($("editor").innerText)==="Royal Beacon: LIT."),
+step("Undo the change.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Royal Beacon: DARK."&&state.undo>0),
+step("Redo the change.","Press Ctrl+Shift+Z.",()=>normalize($("editor").innerText)==="Royal Beacon: LIT."&&state.redo>0)
+],{line:"One final setting will bring the Royal Beacon back to life.",portrait:"📚",guide:"The Archivist"});
+add(2,"Repair the relay sequence","Correct the relay name, undo it, redo it, then copy the final setting.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + C","Review undo, redo, copy","Relay label: North Beacon.",[
+step("Change North Beacon to Main Beacon.","Select “North Beacon” and type “Main Beacon.”",()=>normalize($("editor").innerText)==="Relay label: Main Beacon."),
+step("Undo the edit.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Relay label: North Beacon."&&state.undo>0),
+step("Redo the edit.","Press Ctrl+Shift+Z.",()=>normalize($("editor").innerText)==="Relay label: Main Beacon."&&state.redo>0),
+step("Select and copy the corrected setting.","Select all with Ctrl+A, then press Ctrl+C.",()=>state.copied==="Relay label: Main Beacon.")
+],{line:"Byte asks you to verify the corrected relay label.",portrait:"🤖",guide:"Byte the Robot"});
+add(2,"Send the repaired settings","Paste the copied relay setting into the repair report.","Ctrl + V","Paste","",[
+step("Paste the copied setting into the report.","Click the blank report and press Ctrl+V.",()=>normalize($("editor").innerText)==="Relay label: Main Beacon.")
+],{line:"The repair report needs the final verified setting.",portrait:"🤖",guide:"Byte the Robot"});
+
+add(3,"Find the hidden record","Find the word CRYSTAL in the archive.","Ctrl + F","Find","The archive lists a copper key, a glass lens, and a crystal beacon.",[
+step("Open Find with Ctrl+F.","Press Ctrl+F. The simulated Find panel will open.",()=>state.find>0),
+step("Search for CRYSTAL.","Type CRYSTAL into the Find field.",()=>normalize($("findInput")?.value).toLowerCase()==="crystal"&&$("editor").innerText.toLowerCase().includes("crystal"))
+],{line:"The Archivist found a clue hidden in the records.",portrait:"📚",guide:"The Archivist",find:true});
+add(3,"Copy the clue","Find BEACON, select the matching clue, and copy it.","Ctrl + F / Ctrl + C","Find and copy","The beacon is beneath the eastern tower. The crystal is in the old workshop.",[
+step("Find BEACON with Ctrl+F.","Open Find and search for BEACON.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="beacon"),
+step("Select the sentence about the beacon.","Select “The beacon is beneath the eastern tower.”",()=>getSelection().toString().trim()==="The beacon is beneath the eastern tower."),
+step("Copy the sentence.","Press Ctrl+C.",()=>state.copied==="The beacon is beneath the eastern tower.")
+],{line:"The Archivist needs the location copied into the record.",portrait:"📚",guide:"The Archivist",find:true});
+add(3,"Assemble the evidence","Find the clue, copy it, and paste it into the evidence note.","Ctrl + F / Ctrl + C / Ctrl + V","Find, copy, paste","The hidden key is beneath the eastern tower. The beacon is beneath the western tower.",[
+step("Find the word KEY.","Use Ctrl+F and search for KEY.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="key"),
+step("Select the sentence containing the hidden key.","Select “The hidden key is beneath the eastern tower.”",()=>getSelection().toString().trim()==="The hidden key is beneath the eastern tower."),
+step("Copy the sentence.","Press Ctrl+C.",()=>state.copied==="The hidden key is beneath the eastern tower."),
+step("Paste it into the evidence note.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The hidden key is beneath the eastern tower.")
+],{answer:true,answerTitle:"Evidence note",find:true,line:"The Archivist is assembling the final record.",portrait:"📚",guide:"The Archivist"});
+add(3,"Separate the false clue","Cut the false clue and keep the verified record.","Ctrl + F / Ctrl + X","Find and cut","Verified: The signal began at the Royal Beacon. False: The signal began at the harbor.",[
+step("Find the word FALSE.","Open Find and search for FALSE.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="false"),
+step("Select the false statement.","Select “False: The signal began at the harbor.”",()=>getSelection().toString().trim()==="False: The signal began at the harbor."),
+step("Cut the false statement.","Press Ctrl+X.",()=>state.cut==="False: The signal began at the harbor."&&!$("editor").innerText.includes("False:"))
+],{find:true,line:"Only the verified record can be sent to the command center.",portrait:"📚",guide:"The Archivist"});
+add(3,"Library review: the full record","Select, copy, find, and paste the verified archive entry.","Ctrl + A / Ctrl + C / Ctrl + F / Ctrl + V","Review the archive tools","Verified record: The Royal Beacon carries the original signal.",[
+step("Select the full record with Ctrl+A.","Click the record and press Ctrl+A.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()),
+step("Copy it with Ctrl+C.","Press Ctrl+C.",()=>state.copied==="Verified record: The Royal Beacon carries the original signal."),
+step("Find ROYAL with Ctrl+F.","Search for ROYAL.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="royal"),
+step("Paste the copied record into the duplicate.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Verified record: The Royal Beacon carries the original signal.")
+],{answer:true,answerTitle:"Duplicate archive record",find:true,line:"The archive is ready to travel.",portrait:"📚",guide:"The Archivist"});
+
+add(4,"Open a portal","Open a new browser tab with Ctrl+T.","Ctrl + T","New tab","Portal destination: Knowledge Library.",[
+step("Open a new tab with Ctrl+T.","Press Ctrl+T. The simulated tab strip will add a tab.",()=>state.tabs>=2)
+],{line:"Byte opens a fresh portal for the crew.",portrait:"🤖",guide:"Byte the Robot",tabs:true});
+add(4,"Travel to the next portal","Open a new tab, then move to the next tab.","Ctrl + T / Ctrl + Tab","New tab and next tab","Portal 1: Workshop. Portal 2: Library.",[
+step("Open a new tab.","Press Ctrl+T.",()=>state.tabs>=2),
+step("Move to the next tab with Ctrl+Tab.","Press Ctrl+Tab. The active tab should change.",()=>state.activeTab===1)
+],{line:"Move between portals without losing your place.",portrait:"🤖",guide:"Byte the Robot",tabs:true});
+add(4,"Return to the previous portal","Move forward, then back to the previous tab.","Ctrl + Tab / Ctrl + Shift + Tab","Next and previous tab","Portal 1: Workshop. Portal 2: Library. Portal 3: Command Center.",[
+step("Move to the next tab twice with Ctrl+Tab.","Press Ctrl+Tab two times.",()=>state.activeTab===2),
+step("Return one tab with Ctrl+Shift+Tab.","Press Ctrl+Shift+Tab.",()=>state.activeTab===1)
+],{line:"Rin checks that every portal route is connected.",portrait:"🧭",guide:"Rin the Scout",tabs:true});
+add(4,"Portal delivery","Open a new tab, switch back, and copy the destination.","Ctrl + T / Ctrl + Shift + Tab / Ctrl + C","Review tab and copy","Destination code: BEACON-7.",[
+step("Open a new tab with Ctrl+T.","Press Ctrl+T.",()=>state.tabs>=2),
+step("Return to the first tab with Ctrl+Shift+Tab.","Press Ctrl+Shift+Tab.",()=>state.activeTab===0),
+step("Select and copy the destination code.","Select all with Ctrl+A, then Ctrl+C.",()=>state.copied==="Destination code: BEACON-7.")
+],{tabs:true,line:"The portal code must reach the command center.",portrait:"🤖",guide:"Byte the Robot"});
+add(4,"The portal network","Open two portals, move between them, then paste the destination code.","Ctrl + T / Ctrl + Tab / Ctrl + V","Multi-step portal route","",[
+step("Open two new tabs with Ctrl+T twice.","Press Ctrl+T two times.",()=>state.tabs>=3),
+step("Move to the next tab twice.","Press Ctrl+Tab two times.",()=>state.activeTab===2),
+step("Return to the first tab.","Press Ctrl+Shift+Tab twice.",()=>state.activeTab===0),
+step("Paste the portal code into the blank route card.","Click the blank document and press Ctrl+V.",()=>normalize($("editor").innerText)==="Destination code: BEACON-7.")
+],{tabs:true,line:"The portal network is stable. Send the code.",portrait:"🤖",guide:"Byte the Robot"});
+
+add(5,"Make the instructions easier to read","Zoom in on the page with Ctrl and +.","Ctrl + +","Zoom in","Royal Beacon restoration instructions.",[
+step("Zoom in with Ctrl and +.","Press Ctrl and + (or Ctrl and =).",()=>state.zoom>0)
+],{line:"The Archivist needs the instructions enlarged.",portrait:"📚",guide:"The Archivist"});
+add(5,"Return to normal view","Zoom in, then zoom out with Ctrl and -.","Ctrl + + / Ctrl + -","Zoom in and out","The Royal Beacon must be checked before activation.",[
+step("Zoom in once.","Press Ctrl and +.",()=>state.zoom>0),
+step("Zoom out once with Ctrl and -.","Press Ctrl and -.",()=>state.zoom===0)
+],{line:"Set the page back to its normal view.",portrait:"📚",guide:"The Archivist"});
+add(5,"Adjust the text size","Increase the document text size, then decrease it.","Ctrl + Shift + . / Ctrl + Shift + ,","Increase and decrease font size","Signal status: READY.",[
+step("Increase the text size with Ctrl+Shift+period.","Press Ctrl+Shift+period.",()=>state.font>0)
+],{line:"The final message needs a larger type size.",portrait:"📚",guide:"The Archivist"});
+add(5,"Prepare the print copy","Increase text size, then decrease it and open the print preview.","Ctrl + Shift + . / Ctrl + Shift + , / Ctrl + P","Format and print","ROYAL BEACON — SIGNAL RESTORED.",[
+step("Increase text size.","Press Ctrl+Shift+period.",()=>state.font>0),
+step("Decrease text size.","Press Ctrl+Shift+comma.",()=>state.font===0),
+step("Open the simulated print preview with Ctrl+P.","Press Ctrl+P. The game will show a preview instead of printing.",()=>state.print>0)
+],{line:"The print preview is simulated so the game does not open the browser print dialog.",portrait:"📚",guide:"The Archivist",print:true});
+add(5,"Print Studio review","Find the signal, copy it, zoom in, then restore normal zoom.","Ctrl + F / Ctrl + C / Ctrl + + / Ctrl + -","Review search, copy, zoom","Final signal: The Royal Beacon is ready.",[
+step("Find BEACON with Ctrl+F.","Search for BEACON.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="beacon"),
+step("Select and copy the full message.","Press Ctrl+A, then Ctrl+C.",()=>state.copied==="Final signal: The Royal Beacon is ready."),
+step("Zoom in.","Press Ctrl and +.",()=>state.zoom>0),
+step("Zoom out.","Press Ctrl and -.",()=>state.zoom===0)
+],{find:true,line:"The final copy is almost ready.",portrait:"📚",guide:"The Archivist"});
+
+add(6,"Call the crew","Use Chromebook dictation to enter the activation phrase.","Search + D","Dictation","",[
+step("Start Chromebook dictation with Search+D.","Press the Chromebook Search/Launcher key and D. The simulated dictation box will open.",()=>state.dictation>0),
+step("Enter the phrase RESTORE THE BEACON in the dictation box.","Type RESTORE THE BEACON into the phrase field.",()=>normalize($("answerBox").innerText).toUpperCase()==="RESTORE THE BEACON")
+],{answer:true,answerTitle:"Dictation phrase",dictation:true,line:"The Archivist asks you to send a spoken command.",portrait:"📚",guide:"The Archivist"});
+add(6,"Find the original signal","Search for ORIGINAL, copy the source line, and paste it into the report.","Ctrl + F / Ctrl + C / Ctrl + V","Find, copy, paste","The backup signal is unstable. The ORIGINAL signal is authentic.",[
+step("Find ORIGINAL with Ctrl+F.","Search for ORIGINAL.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="original"),
+step("Select and copy the full original-signal sentence.","Select “The ORIGINAL signal is authentic.” and press Ctrl+C.",()=>state.copied==="The ORIGINAL signal is authentic."),
+step("Paste it into the report.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The ORIGINAL signal is authentic.")
+],{answer:true,answerTitle:"Signal report",find:true,line:"The crew must verify the original signal.",portrait:"📚",guide:"The Archivist"});
+add(6,"Restore the transmission","Undo the false setting, redo the verified setting, then copy it.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + C","Undo, redo, copy","Beacon status: OFF.",[
+step("Change OFF to ON.","Select OFF and type ON.",()=>normalize($("editor").innerText)==="Beacon status: ON."),
+step("Undo the change.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Beacon status: OFF."&&state.undo>0),
+step("Redo the change.","Press Ctrl+Shift+Z.",()=>normalize($("editor").innerText)==="Beacon status: ON."&&state.redo>0),
+step("Copy the restored status.","Press Ctrl+A, then Ctrl+C.",()=>state.copied==="Beacon status: ON.")
+],{line:"Byte verifies the beacon's final setting.",portrait:"🤖",guide:"Byte the Robot"});
+add(6,"Send the restoration code","Paste the restored status and use dictation to confirm it.","Ctrl + V / Search + D","Paste and dictation","",[
+step("Paste the restored beacon status.","Click the document and press Ctrl+V.",()=>normalize($("editor").innerText)==="Beacon status: ON."),
+step("Start dictation with Search+D.","Press Search+D.",()=>state.dictation>0),
+step("Type BEACON ONLINE in the confirmation box.","Enter BEACON ONLINE in the answer box.",()=>normalize($("answerBox").innerText).toUpperCase()==="BEACON ONLINE")
+],{answer:true,answerTitle:"Crew confirmation",dictation:true,line:"Send the final confirmation to the whole crew.",portrait:"🤖",guide:"Byte the Robot"});
+add(6,"The Royal Beacon","Complete the full restoration sequence using every shortcut skill.","Ctrl + A / Ctrl + C / Ctrl + V / Ctrl + F / Ctrl + + / Search + D","Final multi-skill mission","The Royal Beacon carries the original signal.",[
+step("Select and copy the complete original message.","Press Ctrl+A, then Ctrl+C.",()=>state.copied==="The Royal Beacon carries the original signal."),
+step("Find the word ORIGINAL.","Use Ctrl+F and search ORIGINAL.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="original"),
+step("Zoom in to inspect the signal.","Press Ctrl and +.",()=>state.zoom>0),
+step("Paste the copied message into the transmission box.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The Royal Beacon carries the original signal."),
+step("Use Search+D and enter BEACON RESTORED.","Press Search+D, then type BEACON RESTORED into the confirmation box.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
+],{answer:true,answerTitle:"Transmission confirmation",dictation:true,find:true,line:"Every skill is needed for the final restoration. The Royal Beacon is waiting.",portrait:"👑",guide:"The Archivist"});
+const counts=regions.map((r,i)=>missions.filter(m=>m.region===i).length);
+const $state={};
+let student="",profileKey="",support="standard",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},localProfiles={};
+try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
+function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
+function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
+function persistLocal(){if(!profileKey)return;localProfiles[profileKey]={name:student,support,stars,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}
+async function saveProfile(){if(!profileKey)return;const row={student_key:profileKey,student_name:student,support,stars,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
+async function loadProfile(name){
+ student=name;profileKey=keyFor(name);
+ const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,support,stars,completed_missions").eq("student_key",profileKey).maybeSingle();
+ if(error)throw error;
+ if(data){support=data.support||"standard";stars=Number(data.stars)||0;done=new Set(Array.isArray(data.completed_missions)?data.completed_missions:[])}
+ else{
+  let old=localProfiles[profileKey];
+  if(!old){try{const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(keyFor(legacy.name||"")===profileKey)old=legacy}catch(e){}}
+  support=old?.support||$("support").value||"standard";stars=Number(old?.stars)||0;done=new Set(old?.done||[]);
+  await saveProfile();
+ }
+ $("support").value=support;stats();persistLocal();
 }
-function start(){current=missions.findIndex((m,i)=>!done.has(i));if(current<0){openRegion(0);return}activeRegion=missions[current].region;screen("mission");load()}
-function load(){introMode=false;$("mapBack").textContent="← Kingdom map";let m=missions[current];passed=false;hintUsed=false;undo=[];redo=[];undoUsed=false;redoUsed=false;lastState="";$("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];$("portrait").textContent=m.portrait;$("guide").textContent=m.guide;$("line").textContent=m.line;$("dialogue").hidden=false;$("task").textContent=m.task;$("missionNo").textContent=current+1;$("tabTitle").textContent=regions[m.region][1]+" · Document";$("docTitle").textContent=current===2?"Delivery note":current===3?"Notice":m.region===1?"Dispatch record":m.region===2?"Relay console":"A message for the Rescue Crew";$("editor").innerText=m.doc;$("editor").classList.toggle("no-placeholder",current===3||current===4);$("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Second scroll";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste the warning here.";lastState=readState();if(current===6){undo.push(JSON.stringify(["Delivery destination: East Gate.",""]));$("editor").setAttribute("contenteditable","false");$("editor").setAttribute("tabindex","0")}else{$("editor").setAttribute("contenteditable","true");$("editor").removeAttribute("tabindex")}$("hintText").hidden=true;$("hintText").textContent="";$("answerBox").setAttribute("contenteditable","true");$("editor").setAttribute("contenteditable",current===6?"false":"true");$("editor").style.background="white";$("answerBox").style.background="white";$("feedback").textContent="";$("feedback").className="feedback";$("check").hidden=false;$("next").hidden=true;$("shortcut").textContent=m.shortcut;$("meaning").textContent=m.meaning;$("keys").innerHTML="";m.shortcut.split(" + ").forEach(k=>{let s=document.createElement("span");s.className="key";s.textContent=k;$("keys").appendChild(s)});$("shortcutPanel").hidden=support!=="guided";$("supportText").textContent="Press both keys together while the document is active.";$("supportText").style.opacity="1";stats();$("editor").focus()}
-function snapshot(){undo.push($("editor").innerHTML);if(undo.length>30)undo.shift();redo=[]}
-function selectAll(){let r=document.createRange();r.selectNodeContents($("editor"));let s=getSelection();s.removeAllRanges();s.addRange(r)}
-function check(){let m=missions[current];if(m.check()){passed=true;let firstTime=!done.has(current),n=hintUsed||support==="guided"?1:2;if(firstTime){stars+=n;done.add(current)}persist();$("feedback").textContent=firstTime?"Mission complete! You earned "+n+" star"+(n===1?"":"s")+".":"Mission complete!";$("feedback").className="feedback good";$("check").hidden=true;$("next").hidden=false;$("editor").setAttribute("contenteditable","false");$("answerBox").setAttribute("contenteditable","false");$("editor").style.background="#e8f8ed";$("answerBox").style.background="#e8f8ed"}else{$("feedback").textContent="Not quite yet. Try again, or use a hint.";$("feedback").className="feedback bad"}}
-function next(){if(introMode){introMode=false;let first=missions.findIndex(m=>m.region===activeRegion);current=first<0?0:first;$("hint").hidden=false;$("reset").hidden=false;$("next").textContent="Next mission →";load();return}if(current+1<missions.length){current++;activeRegion=missions[current].region;load()}else{openRegion(activeRegion)}}
-$("enter").onclick=()=>{let name=$("student").value.trim()||"Adventurer";loadStudentProfile(name);support=$("support").value;persist();map();start()};
-$("mapBack").onclick=()=>{if(introMode){introMode=false;openRegion(activeRegion)}else{map();screen("home")}};$("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};$("check").onclick=check;$("next").onclick=next;
-$("hint").onclick=()=>{hintUsed=true;$("hintText").textContent=missions[current].hint;$("hintText").hidden=false};
-$("reset").onclick=()=>{clipboard="";load()};
-function normalizeText(value){return String(value||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
-function handleShortcut(e){if(passed)return;let target=e.currentTarget,k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;if(ctrl&&k==="z"&&!e.shiftKey){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());undoUsed=true}}else if(ctrl&&((k==="y")||(k==="z"&&e.shiftKey))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());redoUsed=true}}else if(ctrl&&k==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let s=getSelection();s.removeAllRanges();s.addRange(r)}else if(ctrl&&k==="c"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();clipboard=t}}else if(ctrl&&k==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();clipboard=t;s.deleteFromDocument()}}else if(ctrl&&k==="v"){e.preventDefault();if(clipboard){target.focus();let s=getSelection(),r=s.rangeCount?s.getRangeAt(0):null;if(!r||!target.contains(r.commonAncestorContainer)){r=document.createRange();r.selectNodeContents(target);r.collapse(false)}r.deleteContents();let node=document.createTextNode(clipboard);r.insertNode(node);r.setStartAfter(node);r.collapse(true);s.removeAllRanges();s.addRange(r)}}else if(ctrl&&k==="f"){e.preventDefault();$("feedback").textContent="Find will be practiced in the Knowledge Library."}}
-function readState(){return JSON.stringify([$("editor").innerHTML,$("answerBox").innerHTML])}
-function restoreState(state){let v=JSON.parse(state);$("editor").innerHTML=v[0];$("answerBox").innerHTML=v[1];lastState=readState()}
-function trackInput(){let now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}}
-$("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
-map();stats();
-})();
-</script></body></html>
+function stats(){
+ $("stars").textContent=stars;$("rank").textContent=stars>=45?"Keyboard Guardian":stars>=25?"Signal Master":stars>=12?"Operator":"Recruit";
+ $("done").textContent=done.size+"/"+missions.length;$("earned").textContent=stars;
+ $("progress").style.width=(done.size/missions.length*100)+"%";
+}
+function screen(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function missionCount(region){return missions.filter(m=>m.region===region).length}
+function regionUnlocked(i){return i===0||missions.filter(m=>m.region===i-1).every(m=>done.has(missions.indexOf(m)))}
+function map(){
+ let box=$("map");box.innerHTML="";
+ regions.forEach((r,i)=>{
+  let b=document.createElement("button");b.className="map-node";b.disabled=!regionUnlocked(i);
+  const total=missionCount(i),complete=missions.filter((m,j)=>m.region===i&&done.has(j)).length;
+  b.innerHTML="<span class='symbol'>"+r[0]+"</span><strong>"+r[1]+"</strong><small>"+(complete+"/"+total+" missions")+"</small>";
+  b.addEventListener("click",()=>openRegion(i));box.appendChild(b);
+ });
+}
+function openRegion(i){activeRegion=i;renderMissionMap();$("regionTitle").textContent=regions[i][1];screen("region")}
+function renderMissionMap(){
+ let box=$("missionMap");box.innerHTML="";
+ let intro=document.createElement("button");intro.className="map-node";intro.innerHTML="<span class='symbol'>📜</span><strong>Chapter Introduction</strong><small>"+regions[activeRegion][2]+"</small>";intro.onclick=loadChapterIntro;box.appendChild(intro);
+ missions.forEach((m,i)=>{if(m.region!==activeRegion)return;let b=document.createElement("button");b.className="map-node";b.innerHTML="<span class='symbol'>"+(done.has(i)?"⭐":"☆")+"</span><strong>"+m.title+"</strong><small>"+(done.has(i)?"Completed · Replay":"Mission "+(missions.filter((x,j)=>x.region===activeRegion&&j<=i).length))+"</small>";b.onclick=()=>{current=i;introMode=false;load()};box.appendChild(b)});
+}
+function setText(id,v){$(id).textContent=v}
+function loadChapterIntro(){
+ introMode=true;let r=regions[activeRegion];screen("mission");
+ setText("regionLabel","Chapter "+(activeRegion+1)+" · "+r[1]);setText("missionTitle","Chapter Introduction");
+ $("portrait").textContent=r[4];setText("guide",r[3]);setText("line",r[5]);
+ setText("task","Get to know the keyboard commands before the crew begins:");
+ setText("tabTitle",r[1]+" · Field Guide");setText("docTitle","Shortcuts to know");
+ const guides=[
+ "Ctrl + A — Select all text.\nCtrl + C — Copy selected text.\nCtrl + V — Paste copied text.\nCtrl + X — Cut selected text so it can be moved.",
+ "Ctrl + X — Cut text to move it.\nCtrl + C — Copy text and keep the original.\nCtrl + Z — Undo the last change.",
+ "Ctrl + Z — Undo the last change.\nCtrl + Shift + Z — Redo a change you just undid.",
+ "Ctrl + F — Find a word or detail in a page.\nReview: Ctrl + A, Ctrl + C, Ctrl + X, Ctrl + V.",
+ "Ctrl + T — Open a new tab.\nCtrl + Tab — Move to the next tab.\nCtrl + Shift + Tab — Move to the previous tab.",
+ "Ctrl + + — Zoom in.\nCtrl + - — Zoom out.\nCtrl + Shift + . — Increase text size.\nCtrl + Shift + , — Decrease text size.\nCtrl + P — Open print preview.",
+ "Search + D — Start Chromebook dictation.\nReview: Ctrl + A, C, X, V, Z, Shift+Z, F, T, Tab, zoom and text size."
+ ];
+ $("editor").innerText=guides[activeRegion];$("editor").contentEditable="false";$("answerWrap").hidden=true;$("findWrap").hidden=true;
+ $("check").hidden=true;$("hint").hidden=true;$("reset").hidden=true;$("next").hidden=false;$("next").textContent="Begin first lesson →";
+ $("shortcutPanel").hidden=true;$("hintText").hidden=true;$("feedback").textContent="";
+ $("missionNo").textContent="📜";$("earned").textContent=stars;$("done").textContent=done.size+"/"+missions.length;
+ $("progress").style.width=(done.size/missions.length*100)+"%";$("mapBack").textContent="← Chapter map";
+}
+function freshState(){
+ state={selectAll:false,copied:"",cut:"",undo:0,redo:0,find:0,tabs:1,activeTab:0,zoom:0,font:0,print:0,dictation:0};
+ clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;
+}
+function readState(){return JSON.stringify([$ ("editor").innerHTML,$("answerBox").innerHTML])}
+function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1]}
+function recordUndo(){undo.push(readState());if(undo.length>40)undo.shift();redo=[]}
+function load(){
+ introMode=false;$("mapBack").textContent="← Kingdom map";const m=missions[current];freshState();
+ $("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];
+ $("portrait").textContent=m.portrait||regions[m.region][4];$("guide").textContent=m.guide||regions[m.region][3];$("line").textContent=m.line||regions[m.region][5];
+ $("task").textContent=m.steps[0].task;$("missionNo").textContent=(current+1)+"/"+missions.length;
+ $("tabTitle").textContent=regions[m.region][1]+" · Document";$("docTitle").textContent=m.answer?"Mission document":"A message for the Rescue Crew";
+ $("editor").innerText=m.doc;$("editor").contentEditable=m.lockedEditor?"false":"true";$("editor").classList.toggle("no-placeholder",!m.doc);
+ $("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Answer";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste your answer here.";$("answerBox").contentEditable="true";
+ if(m.initialUndo){undo.push(JSON.stringify(["Delivery destination: East Gate.",""]))}
+ $("findWrap").hidden=!m.find;$("findInput").value="";
+ $("printPreview").hidden=true;$("editor").style.fontSize="19px";$("editor").style.zoom="1";
+ $("hintText").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
+ $("check").hidden=false;$("hint").hidden=false;$("reset").hidden=false;$("next").hidden=true;
+ $("shortcut").textContent=m.shortcut;$("meaning").textContent=m.meaning;$("keys").innerHTML="";
+ m.shortcut.split(" / ").forEach(part=>{part.split(" + ").forEach((k,i)=>{if(i){let plus=document.createElement("span");plus.textContent="+";$("keys").appendChild(plus)}let s=document.createElement("span");s.className="key";s.textContent=k;$("keys").appendChild(s)})});
+ $("shortcutPanel").hidden=support!=="guided";$("supportText").textContent="Use the shortcut while the document is active.";
+ $("mapBack").textContent="← Kingdom map";stats();$("editor").focus();
+}
+function next(){
+ if(introMode){introMode=false;current=missions.findIndex(m=>m.region===activeRegion);if(current<0)return openRegion(activeRegion);load();return}
+ if(current+1<missions.length&&missions[current+1].region===activeRegion){current++;load()}else openRegion(activeRegion);
+}
+async function completeMission(){
+ passed=true;let first=!done.has(current),earned=first?(support==="guided"||hintUsed?1:2):0;
+ if(first){stars+=earned;done.add(current)}
+ try{await saveProfile();setText("feedback",first?"Mission complete! You earned "+earned+" star"+(earned===1?"":"s")+".":"Mission complete!");$("feedback").className="feedback good"}
+ catch(e){setText("feedback","Mission complete, but saving failed. Check the connection and try again.");$("feedback").className="feedback bad";console.error(e)}
+ $("check").hidden=true;$("next").hidden=false;$("editor").contentEditable="false";$("answerBox").contentEditable="false";stats();renderMissionMap();
+}
+function checkStep(){
+ if(passed)return;const m=missions[current],s=m.steps[stepIndex];
+ if(s.check()){
+  stepIndex++;
+  if(stepIndex>=m.steps.length){completeMission();return}
+  $("task").textContent=m.steps[stepIndex].task;$("feedback").textContent="Step complete!";$("feedback").className="feedback good";
+ }else{$("feedback").textContent="Not quite yet. Try again, or use a hint.";$("feedback").className="feedback bad"}
+}
+function showHint(){hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
+function updateZoom(delta){state.zoom+=delta;state.zoom=Math.max(-2,Math.min(4,state.zoom));$("editor").style.zoom=String(Math.pow(1.15,state.zoom));}
+function updateFont(delta){state.font=Math.max(-2,Math.min(4,state.font+delta));$("editor").style.fontSize=(19+state.font*2)+"px"}
+function insertClipboard(target){
+ if(!clipboard)return;let sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null;
+ if(!range||!target.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(target);range.collapse(false)}
+ range.deleteContents();let node=document.createTextNode(clipboard);range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);target.dispatchEvent(new Event("input",{bubbles:true}));
+}
+function handleShortcut(e){
+ if(passed)return;const target=e.currentTarget,key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
+ const search=e.metaKey&&!e.ctrlKey;
+ if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";$("feedback").textContent="Dictation practice is ready. Type the phrase below.";return}
+ if(ctrl&&key==="+"||ctrl&&key==="="||ctrl&&key==="add"){e.preventDefault();updateZoom(1);return}
+ if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);return}
+ if(ctrl&&shift&&key==="." ){e.preventDefault();updateFont(1);return}
+ if(ctrl&&shift&&key===","){e.preventDefault();updateFont(-1);return}
+ if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;return}
+ if(ctrl&&key==="t"){e.preventDefault();state.tabs++;state.activeTab=state.tabs-1;renderTabs();return}
+ if(ctrl&&key==="tab"){e.preventDefault();state.activeTab=(state.activeTab+1)%state.tabs;renderTabs();return}
+ if(ctrl&&shift&&key==="tab"){e.preventDefault();state.activeTab=(state.activeTab-1+state.tabs)%state.tabs;renderTabs();return}
+ if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();return}
+ if(ctrl&&key==="z"&&!shift){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;return}}
+ if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;return}}
+ if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let s=getSelection();s.removeAllRanges();s.addRange(r);state.selectAll=true;return}
+ if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t}return}
+ if(ctrl&&key==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();recordUndo();clipboard=t;state.cut=t;s.deleteFromDocument()}return}
+ if(ctrl&&key==="v"){e.preventDefault();recordUndo();insertClipboard(target);return}
+}
+function renderTabs(){$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
+function trackInput(){if(passed)return;recordUndo()}
+$("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
+$("editor").addEventListener("input",()=>{if(!passed){undo.push(JSON.stringify([$ ("editor").innerHTML,$("answerBox").innerHTML]));if(undo.length>40)undo.shift();redo=[]}});
+$("answerBox").addEventListener("input",()=>{if(!passed){undo.push(readState());if(undo.length>40)undo.shift();redo=[]}});
+$("check").onclick=checkStep;$("hint").onclick=showHint;$("reset").onclick=()=>load();$("next").onclick=next;
+$("mapBack").onclick=()=>{if(introMode){introMode=false;openRegion(activeRegion)}else openRegion(activeRegion)};
+$("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};
+$("enter").onclick=async()=>{
+ const name=$("student").value.trim()||"Adventurer";$("enter").disabled=true;
+ try{await loadProfile(name);map();startAdventure()}
+ catch(e){alert("Could not load this student's progress from the database. Please check the connection and try again.");console.error(e)}
+ finally{$("enter").disabled=false}
+};
+function startAdventure(){let nextMission=missions.findIndex((m,i)=>!done.has(i));if(nextMission<0){openRegion(6);return}activeRegion=missions[nextMission].region;screen("mission");current=nextMission;load()}
+$("support").addEventListener("change",async()=>{if(profileKey){support=$("support").value;try{await saveProfile()}catch(e){console.error(e)}}});
+function start(){map();stats()}
+start();
+})();</body></html>
