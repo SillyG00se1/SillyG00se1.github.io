@@ -45,7 +45,7 @@ jobs:
           merge_image build/4port firmware/mini-hid/mini-hid.bin
       - name: Sync branch before committing firmware images
         run: |
-          git stash push -m "firmware-build" -- firmware/mini-hid-2port/mini-hid-2port.bin firmware/mini-hid/mini-hid.bin
+          git stash push -u -m "firmware-build" -- firmware/mini-hid-2port/mini-hid-2port.bin firmware/mini-hid/mini-hid.bin
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git stash pop
       - name: Commit firmware images for browser installer
