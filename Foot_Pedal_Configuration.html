@@ -58,14 +58,7 @@
 <button slot="activate" id="firmwareActivate">Install</button>
 </esp-web-install-button>
 </div>
-<dialog id="firmwareDialog" aria-labelledby="firmwareDialogTitle">
-<div class="firmware-menu-head">
-<h2 id="firmwareDialogTitle">Vision Team Switch Interface</h2>
-<button type="button" class="firmware-close" id="cancelFirmware" aria-label="Close">×</button>
-</div>
-<button type="button" class="firmware-choice" data-firmware="2"><span class="firmware-icon" aria-hidden="true">⬇</span><strong>Install Vision Team Switch Interface - 2 Port</strong></button>
-<button type="button" class="firmware-choice" data-firmware="4"><span class="firmware-icon" aria-hidden="true">⬇</span><strong>Install Vision Team Switch Interface - 4 Port</strong></button>
-</dialog>
+
 <p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
 <div id="firmwareStatus" class="status" role="status">Ready to install.</div>
 </section>
@@ -264,22 +257,45 @@ $("serialSave").addEventListener("click",async()=>{
 });
 window.addEventListener("beforeunload",()=>{try{serialReader?.cancel();serialWriter?.releaseLock();serialPort?.close();}catch(_){}});
 const firmwareInstaller=$("firmwareInstaller");
-const firmwareDialog=$("firmwareDialog");
-$("chooseFirmware").addEventListener("click",()=>firmwareDialog.showModal());
-$("cancelFirmware").addEventListener("click",()=>firmwareDialog.close());
-firmwareDialog.querySelectorAll("[data-firmware]").forEach(choice=>choice.addEventListener("click",()=>{
- const portCount=choice.dataset.firmware;
- firmwareInstaller.setAttribute("manifest",portCount==="2"
-  ?"https://sillyg00se1.github.io/firmware/mini-hid-2port/manifest.json"
-  :"https://sillyg00se1.github.io/firmware/mini-hid/manifest.json");
- firmwareDialog.close();
- $("firmwareStatus").textContent="Starting "+portCount+"-port installer…";
+$("chooseFirmware").addEventListener("click",()=>{
+ $("firmwareStatus").textContent="Opening installer…";
  $("firmwareActivate").click();
-}));
+});
 
 // Change the firmware-complete action to Done and close the installer.
 function enableDoneClose(installDialog){
  if(!installDialog.shadowRoot || installDialog.__visionDoneObserver)return;
+ const applyPortChoices=()=>{
+  if(installDialog.getAttribute("state")!=="DASHBOARD")return;
+  const list=installDialog.shadowRoot.querySelector("ew-list");
+  if(!list || list.dataset.visionPortChoices==="true")return;
+  const installItem=[...list.querySelectorAll("ew-list-item")].find(item=>
+   item.querySelector('[slot="headline"]')?.textContent.trim()==="Install");
+  if(!installItem)return;
+  const makeChoice=(ports,url)=>{
+   const choice=installItem.cloneNode(true);
+   choice.dataset.visionPortChoice=ports;
+   choice.querySelector('[slot="headline"]').textContent="Install Vision Team Switch Interface - "+ports+" Port";
+   choice.addEventListener("click",async()=>{
+    if(choice.dataset.loading==="true")return;
+    choice.dataset.loading="true";
+    $("firmwareStatus").textContent="Starting "+ports+"-port installer…";
+    installDialog.manifestPath=url;
+    try{
+     await installDialog._initialize();
+     installDialog._startInstall(true);
+    }catch(error){
+     $("firmwareStatus").textContent="Could not load "+ports+"-port firmware: "+error.message;
+     choice.dataset.loading="false";
+    }
+   });
+   return choice;
+  };
+  const two=makeChoice("2","https://sillyg00se1.github.io/firmware/mini-hid-2port/manifest.json");
+  const four=makeChoice("4","https://sillyg00se1.github.io/firmware/mini-hid/manifest.json");
+  installItem.replaceWith(two,four);
+  list.dataset.visionPortChoices="true";
+ };
  const applyDoneButton=()=>{
   if(installDialog.getAttribute("state")!=="INSTALL")return;
   const message=installDialog.shadowRoot.querySelector("ewt-page-message");
@@ -294,8 +310,12 @@ function enableDoneClose(installDialog){
    if(typeof installDialog._handleClose==="function")installDialog._handleClose();
   },true);
  };
- const observer=new MutationObserver(applyDoneButton);
+ const observer=new MutationObserver(()=>{
+  applyPortChoices();
+  applyDoneButton();
+ });
  observer.observe(installDialog.shadowRoot,{subtree:true,childList:true,attributes:true,characterData:true});
+ applyPortChoices();
  installDialog.__visionDoneObserver=observer;
  applyDoneButton();
 }
