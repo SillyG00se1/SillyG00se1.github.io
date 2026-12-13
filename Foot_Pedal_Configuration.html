@@ -52,11 +52,11 @@
 <p class="small muted">Install the two-input firmware on the LOLIN S2 Mini. This programs the board; it is different from saving key assignments below.</p>
 <div class="row">
 <esp-web-install-button manifest="https://sillyg00se1.github.io/firmware/mini-hid/manifest.json">
-<button slot="activate" class="primary">Code Mini HID</button>
+<button slot="activate" class="primary" disabled>Code Mini HID</button>
 </esp-web-install-button>
 </div>
 <p class="small muted">Before installing, disconnect the serial configurator. Hold BOOT, tap RESET, then release BOOT to put the board in download mode. Choose its USB port when prompted. Keep the board connected until the installer finishes.</p>
-<div id="firmwareStatus" class="status" role="status">Firmware installer ready when the compiled image is published.</div>
+<div id="firmwareStatus" class="status" role="status">Firmware image is building. The Code button will be enabled after the image is published.</div>
 </section>
 <section class="card">
 <h2>Pedal input test</h2>
