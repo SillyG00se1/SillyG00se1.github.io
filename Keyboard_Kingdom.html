@@ -96,9 +96,10 @@ step("Undo the edit.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Re
 step("Redo the edit.","Press Ctrl+Shift+Z or Ctrl+Y.",()=>normalize($("editor").innerText)==="Relay label: Main Beacon."&&state.redo>0),
 step("Select and copy the corrected setting.","Select all with Ctrl+A, then press Ctrl+C.",()=>state.copied==="Relay label: Main Beacon.")
 ],{line:"Byte asks you to verify the corrected relay label.",portrait:"🤖",guide:"Byte the Robot"});
-add(2,"Send the repaired settings","Paste the copied relay setting into the repair report.","Ctrl + V","Paste","",[
-step("Paste the copied setting into the report.","Click the blank report and press Ctrl+V.",()=>normalize($("editor").innerText)==="Relay label: Main Beacon.")
-],{line:"The repair report needs the final verified setting.",portrait:"🤖",guide:"Byte the Robot"});
+add(2,"Send the repaired settings","Copy the verified relay setting from this page, then paste it into the repair report.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, and paste","Relay label: Main Beacon.",[
+step("Select and copy the verified relay setting.","Click the setting and press Ctrl+A, then Ctrl+C.",()=>state.copied==="Relay label: Main Beacon."),
+step("Paste the setting into the repair report.","Click the blank report and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Relay label: Main Beacon.")
+],{answer:true,answerTitle:"Repair report",answerPlaceholder:"Paste the verified relay setting here.",lockedEditor:true,line:"The repair report needs the final verified setting.",portrait:"🤖",guide:"Byte the Robot"});
 
 add(3,"Find the hidden record","Find the word CRYSTAL in the archive.","Ctrl + F","Find","The archive lists a copper key, a glass lens, and a crystal beacon.",[
 step("Open Find with Ctrl+F.","Press Ctrl+F. The simulated Find panel will open.",()=>state.find>0),
