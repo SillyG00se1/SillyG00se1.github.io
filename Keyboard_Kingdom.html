@@ -542,35 +542,53 @@ let pendingShortcutCheck=false;
 function handleShortcut(e){
  if(!$("mission").classList.contains("active")||introMode)return;
  if(passed){
-  if(e.code==="Space"||e.key===" "){
-   e.preventDefault();e.stopImmediatePropagation();
-   if(!$("levelUp").hidden)$("levelUp").hidden=true;
-   next();
-  }
+  if(e.code==="Space"||e.key===" "){e.preventDefault();e.stopImmediatePropagation();if(!$("levelUp").hidden)$("levelUp").hidden=true;next()}
   return;
  }
-  const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):$("editor"),key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
+ const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):(e.target===$("findInput")?$("findInput"):$("editor"));
+ const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey,search=e.metaKey&&!e.ctrlKey;
  if(ctrl&&!["control","shift","alt","meta"].includes(key))pendingShortcutCheck=true;
- const search=e.metaKey&&!e.ctrlKey;
- if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
+ if(search&&key==="d"&&missions[current].dictation){e.preventDefault();if(state.dictation===0){$("answerBox").innerText="";lastState=readState();inputGroupTarget=null;lastInputAt=0;state.selectAll=false;state.undo=0;state.redo=0}state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
  if(ctrl&&(key==="+"||key==="="||key==="add")){e.preventDefault();updateZoom(1);return}
  if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);return}
  if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);return}
  if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);return}
  if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;return}
  if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();return}
- if(ctrl&&key==="z"&&!shift){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++}return}
- if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++}return}
- if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let sel=getSelection();sel.removeAllRanges();sel.addRange(r);state.selectAll=true;return}
- if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t}return}
- if(ctrl&&key==="x"){let sel=getSelection(),t=sel.toString().trim(),route=routeText(t);if(t){e.preventDefault();const currentStep=missions[current].steps[stepIndex];if(currentStep&&currentStep.check())checkStep();if(missions[current].title==="Reroute the dispatch"&&route==="West Gate")t="West Gate";clipboard=t;state.cut=missions[current].title==="Reroute the dispatch"?route:t;sel.deleteFromDocument();recordUndo();pendingShortcutCheck=true}return}
- if(ctrl&&key==="v"){e.preventDefault();if(clipboard)insertClipboard(target);return}
+ if(ctrl&&key==="z"&&!shift&&target!==$("findInput")){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;state.redo=0;state.selectAll=false}return}
+ if(ctrl&&(key==="y"||(key==="z"&&shift))&&target!==$("findInput")){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;state.selectAll=false}return}
+ if(ctrl&&key==="a"){
+  e.preventDefault();
+  if(target===$("findInput"))target.select();
+  else{const r=document.createRange();r.selectNodeContents(target);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+  state.selectAll=true;return;
+ }
+ if(ctrl&&key==="c"){
+  let t="";
+  if(target===$("findInput"))t=target.value.slice(target.selectionStart,target.selectionEnd);
+  else{const sel=getSelection();if(sel.rangeCount&&target.contains(sel.getRangeAt(0).commonAncestorContainer))t=sel.toString()}
+  if(t){e.preventDefault();clipboard=t;state.copied=t}return;
+ }
+ if(ctrl&&key==="x"){
+  if(target===$("findInput")){
+   const start=target.selectionStart,end=target.selectionEnd,t=target.value.slice(start,end).trim();
+   if(t){e.preventDefault();clipboard=t;state.cut=t;target.setRangeText("",start,end,"start");target.dispatchEvent(new Event("input",{bubbles:true}));pendingShortcutCheck=true}return;
+  }
+  const sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null,t=range&&target.contains(range.commonAncestorContainer)?sel.toString().trim():"",route=routeText(t);
+  if(t){e.preventDefault();const currentStep=missions[current].steps[stepIndex];if(currentStep&&currentStep.check())checkStep();if(missions[current].title==="Reroute the dispatch"&&route==="West Gate")clipboard="West Gate";else clipboard=t;state.cut=missions[current].title==="Reroute the dispatch"?route:t;sel.deleteFromDocument();recordUndo();pendingShortcutCheck=true}return;
+ }
+ if(ctrl&&key==="v"){
+  e.preventDefault();if(!clipboard)return;
+  if(target===$("findInput")){target.setRangeText(clipboard,target.selectionStart,target.selectionEnd,"end");target.dispatchEvent(new Event("input",{bubbles:true}));shortcutPasteChecked=true}
+  else insertClipboard(target);
+  return;
+ }
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
-function trackInput(){if(passed)return;const now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}checkStep()}
+function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const t=Date.now(),typing=e.inputType==="insertText",sameGroup=typing&&inputGroupTarget===e.currentTarget&&t-lastInputAt<1400;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;lastInputAt=typing?t:0;state.undo=0;state.redo=0;state.selectAll=false}checkStep()}
 document.addEventListener("keydown",handleShortcut,true);
- let shortcutPasteChecked=false;
+
  function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck||passed)return;pendingShortcutCheck=false;checkStep(true)}
  document.addEventListener("keyup",checkReleasedShortcut,true);
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",checkStep);
