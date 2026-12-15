@@ -202,7 +202,8 @@ step("Select and copy the complete original message.","Press Ctrl+A, then Ctrl+C
 step("Find the word ORIGINAL.","Use Ctrl+F and search ORIGINAL.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="original"),
 step("Zoom in to inspect the signal.","Press Ctrl and +.",()=>state.zoom>0),
 step("Paste the copied message into the transmission box.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The Royal Beacon carries the original signal."),
-step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctrl+A, type BEACON RESTORED, and start Search+D to complete the dictation step.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
+step("Start dictation with Search+D.","Press Search+D to open the dictation field.",()=>state.dictation>0),
+step("Type BEACON RESTORED in the dictation field.","Enter the exact phrase BEACON RESTORED.",()=>normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Transmission confirmation",dictation:true,find:true,line:"Every skill is needed for the final restoration. The Royal Beacon is waiting.",portrait:"👑",guide:"The Archivist"});
 
 /* DATA SAFETY: completed_missions stores numeric positions in this array.
