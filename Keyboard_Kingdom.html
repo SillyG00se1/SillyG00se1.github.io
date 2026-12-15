@@ -45,12 +45,10 @@ add(0,"The scattered message","Select all the text.","Ctrl + A","Select all","Th
 step("Select all of the message with Ctrl+A.","Click inside the document, then press Ctrl+A.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim())
 ],{line:"Tavi found an important message in the workshop."});
 add(0,"A copy for the Scout","Copy the message. Keep the original.","Ctrl + C","Copy selected text","Meet the Rescue Crew at the north gate at sunset.",[
-step("Select the full message and copy it with Ctrl+C.","Drag across the sentence or use Ctrl+A, then press Ctrl+C.",()=>getSelection().toString().trim()===$("editor").innerText.trim()),
-step("Copy it with Ctrl+C.","Keep the text selected and press Ctrl+C.",()=>state.copied===$("editor").innerText.trim())
+step("Select the full message and copy it with Ctrl+C.","Drag across the sentence or use Ctrl+A, then press Ctrl+C.",()=>getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied===$("editor").innerText.trim()),
 ],{line:"Rin needs a spare copy for the journey.",portrait:"🧭",guide:"Rin the Scout"});
 add(0,"Deliver the Royal Scroll","Copy the message, then paste it into the delivery note.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Meet the Rescue Crew at the north gate at sunset.",[
-step("Select the full message with Ctrl+A and copy it with Ctrl+C.","Click inside the message, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()),
-step("Copy the message with Ctrl+C.","Keep the message selected and press Ctrl+C.",()=>state.copied==="Meet the Rescue Crew at the north gate at sunset."),
+step("Select the full message with Ctrl+A and copy it with Ctrl+C.","Click inside the message, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied==="Meet the Rescue Crew at the north gate at sunset."),
 step("Paste it into the delivery note with Ctrl+V.","Click the blank delivery note and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Meet the Rescue Crew at the north gate at sunset.")
 ],{answer:true,answerTitle:"Delivery note",answerPlaceholder:"Paste the message here.",line:"Byte has prepared a blank delivery note.",portrait:"🤖",guide:"Byte the Robot"});
 add(0,"Move the warning","Cut the warning and paste it into the answer box.","Ctrl + X / Ctrl + V","Cut and paste","The north gate is open. The river bridge is closed.",[
@@ -59,13 +57,11 @@ step("Paste it into the answer box with Ctrl+V.","Click the answer box and press
 ],{answer:true,answerTitle:"Updated warning",line:"The Archivist needs one warning moved to the updated notice.",portrait:"📚",guide:"The Archivist"});
 
 add(1,"Reroute the dispatch","Move “West Gate” into the route box.","Ctrl + X / Ctrl + V","Cut and paste","Dispatch route: West Gate. Cargo: relay parts.",[
-step("Select only “West Gate” and cut it with Ctrl+X.","Highlight the destination, with or without the period, then press Ctrl+X.",()=>routeText(getSelection().toString())==="West Gate"),
-step("Cut the destination.","Press Ctrl+X.",()=>state.cut==="West Gate"&&!$("editor").innerText.includes("West Gate")),
+step("Select only “West Gate” and cut it with Ctrl+X.","Highlight the destination, with or without the period, then press Ctrl+X.",()=>routeText(getSelection().toString())==="West Gate"&&state.cut==="West Gate"&&!$("editor").innerText.includes("West Gate")),
 step("Paste it into the new route box.","Click the answer box and press Ctrl+V.",()=>routeText($("answerBox").innerText)==="West Gate")
 ],{answer:true,answerTitle:"New route",answerPlaceholder:"Paste the route here.",line:"Rin found the correct route.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Duplicate the supply list","Copy the supply list into the second scroll. Keep the original.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Relay supplies: copper wire, glass lens, power crystal.",[
-step("Select the full supply list with Ctrl+A and copy it with Ctrl+C.","Click inside the document, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()),
-step("Copy the list with Ctrl+C.","Press Ctrl+C.",()=>state.copied==="Relay supplies: copper wire, glass lens, power crystal."),
+step("Select the full supply list with Ctrl+A and copy it with Ctrl+C.","Click inside the document, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied==="Relay supplies: copper wire, glass lens, power crystal."),
 step("Paste it into the second scroll.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Relay supplies: copper wire, glass lens, power crystal."&&normalize($("editor").innerText)==="Relay supplies: copper wire, glass lens, power crystal.")
 ],{answer:true,answerTitle:"Spare supply list",line:"Tavi needs a backup list before the crew leaves.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(1,"Undo the wrong turn","The board shows the wrong destination. Undo the last change.","Ctrl + Z","Undo","Delivery destination: West Gate.",[
@@ -107,23 +103,19 @@ step("Search for CRYSTAL.","Type CRYSTAL into the Find field.",()=>normalize($("
 ],{line:"The Archivist found a clue hidden in the records.",portrait:"📚",guide:"The Archivist",find:true});
 add(3,"Copy the clue","Find BEACON, select the matching clue, and copy it.","Ctrl + F / Ctrl + C","Find and copy","The beacon is beneath the eastern tower. The crystal is in the old workshop.",[
 step("Find BEACON with Ctrl+F.","Open Find and search for BEACON.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="beacon"),
-step("Select the sentence about the beacon and copy it with Ctrl+C.","Select “The beacon is beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The beacon is beneath the eastern tower."),
-step("Copy the sentence.","Press Ctrl+C.",()=>state.copied==="The beacon is beneath the eastern tower.")
+step("Select the sentence about the beacon and copy it with Ctrl+C.","Select “The beacon is beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The beacon is beneath the eastern tower."&&state.copied==="The beacon is beneath the eastern tower."),
 ],{line:"The Archivist needs the location copied into the record.",portrait:"📚",guide:"The Archivist",find:true});
 add(3,"Assemble the evidence","Find the clue, copy it, and paste it into the evidence note.","Ctrl + F / Ctrl + C / Ctrl + V","Find, copy, paste","The hidden key is beneath the eastern tower. The beacon is beneath the western tower.",[
 step("Find the word KEY.","Use Ctrl+F and search for KEY.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="key"),
-step("Select the sentence containing the hidden key and copy it with Ctrl+C.","Select “The hidden key is beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The hidden key is beneath the eastern tower."),
-step("Copy the sentence.","Press Ctrl+C.",()=>state.copied==="The hidden key is beneath the eastern tower."),
+step("Select the sentence containing the hidden key and copy it with Ctrl+C.","Select “The hidden key is beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The hidden key is beneath the eastern tower."&&state.copied==="The hidden key is beneath the eastern tower."),
 step("Paste it into the evidence note.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The hidden key is beneath the eastern tower.")
 ],{answer:true,answerTitle:"Evidence note",find:true,line:"The Archivist is assembling the final record.",portrait:"📚",guide:"The Archivist"});
 add(3,"Separate the false clue","Cut the false clue and keep the verified record.","Ctrl + F / Ctrl + X","Find and cut","Verified: The signal began at the Royal Beacon. False: The signal began at the harbor.",[
 step("Find the word FALSE.","Open Find and search for FALSE.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="false"),
-step("Select the false statement and cut it with Ctrl+X.","Select “False: The signal began at the harbor,” then press Ctrl+X.",()=>getSelection().toString().trim()==="False: The signal began at the harbor."),
-step("Cut the false statement.","Press Ctrl+X.",()=>state.cut==="False: The signal began at the harbor."&&!$("editor").innerText.includes("False:"))
+step("Select the false statement and cut it with Ctrl+X.","Select “False: The signal began at the harbor,” then press Ctrl+X.",()=>getSelection().toString().trim()==="False: The signal began at the harbor."&&state.cut==="False: The signal began at the harbor."&&!$("editor").innerText.includes("False:")),
 ],{find:true,line:"Only the verified record can be sent to the command center.",portrait:"📚",guide:"The Archivist"});
 add(3,"Library review: the full record","Select, copy, find, and paste the verified archive entry.","Ctrl + A / Ctrl + C / Ctrl + F / Ctrl + V","Review the archive tools","Verified record: The Royal Beacon carries the original signal.",[
-step("Select the full record with Ctrl+A and copy it with Ctrl+C.","Click the record, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()),
-step("Copy it with Ctrl+C.","Press Ctrl+C.",()=>state.copied==="Verified record: The Royal Beacon carries the original signal."),
+step("Select the full record with Ctrl+A and copy it with Ctrl+C.","Click the record, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied==="Verified record: The Royal Beacon carries the original signal."),
 step("Find ROYAL with Ctrl+F.","Search for ROYAL.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="royal"),
 step("Paste the copied record into the duplicate.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Verified record: The Royal Beacon carries the original signal.")
 ],{answer:true,answerTitle:"Duplicate archive record",find:true,line:"The archive is ready to travel.",portrait:"📚",guide:"The Archivist"});
@@ -210,12 +202,10 @@ step("Type BEACON RESTORED in the dictation field.","Enter the exact phrase BEAC
    Never reorder or insert lessons before existing entries; append new lessons
    only. Chapter navigation filters by region, so source order stays stable. */
 add(0,"Mark the key phrase","Select and copy the words “beneath the old bridge.”","Ctrl + C","Copy selected text","The crystal key is hidden beneath the old bridge.",[
- step("Select only “beneath the old bridge” and copy it with Ctrl+C.","Highlight only those words in the message, then press Ctrl+C. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."),
- step("Copy the selected phrase with Ctrl+C.","Keep the phrase selected and press Ctrl+C.",()=>state.copied==="beneath the old bridge.")
+ step("Select only “beneath the old bridge” and copy it with Ctrl+C.","Highlight only those words in the message, then press Ctrl+C. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."&&state.copied==="beneath the old bridge."),
 ],{line:"Tavi studies the message again. The location is hidden in just five words.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"Keep a second clue","Select the clue and copy it. Leave the original message unchanged.","Ctrl + C","Copy selected text","The silver compass points toward the eastern tower.",[
- step("Select the complete sentence and copy it with Ctrl+C.","Highlight the complete sentence, then press Ctrl+C.",()=>getSelection().toString().trim()===$( "editor").innerText.trim()),
- step("Copy the selected sentence.","Use the copy command. Keep the original in place.",()=>state.copied==="The silver compass points toward the eastern tower.")
+ step("Select the complete sentence and copy it with Ctrl+C.","Highlight the complete sentence, then press Ctrl+C.",()=>getSelection().toString().trim()===$( "editor").innerText.trim()&&state.copied==="The silver compass points toward the eastern tower."),
 ],{line:"The first clue is safe. Tavi asks you to make a duplicate for Rin.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"Place the clue in Rin's note","Select the text, copy it, and paste it into the box below.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","The eastern tower has a blue door.",[
  step("Select the text, copy it, and paste it into the box below.","Choose the complete sentence in the document. Copy it, then place the duplicate in the blank note.",()=>normalize($("answerBox").innerText)==="The eastern tower has a blue door."&&state.copied==="The eastern tower has a blue door.")
@@ -225,8 +215,7 @@ add(0,"Move the access phrase","Select “blue door” and cut it with Ctrl+X, t
  step("Paste the cut phrase into the access box with Ctrl+V.","Click the blank access box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="blue door")
 ],{answer:true,answerTitle:"Access phrase",line:"The door opens only when its phrase is delivered separately.",portrait:"🧭",guide:"Rin the Scout"});
 add(0,"Send the workshop directions","Select the directions, copy them, and place the copy in the dispatch note.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Take the eastern path. Stop at the blue door. Wait for the Scout.",[
- step("Select all three directions and copy them with Ctrl+C.","Highlight the complete message, then press Ctrl+C.",()=>getSelection().toString().trim()===$("editor").innerText.trim()),
- step("Copy the directions.","Copy the selected message without removing it.",()=>state.copied==="Take the eastern path. Stop at the blue door. Wait for the Scout."),
+ step("Select all three directions and copy them with Ctrl+C.","Highlight the complete message, then press Ctrl+C.",()=>getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied==="Take the eastern path. Stop at the blue door. Wait for the Scout."),
  step("Paste the directions into the dispatch note.","Place the copy in the blank note.",()=>normalize($("answerBox").innerText)==="Take the eastern path. Stop at the blue door. Wait for the Scout.")
 ],{answer:true,answerTitle:"Dispatch note",line:"The Rescue Crew now has a copy of Tavi's directions.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"The Workshop handoff","Copy the complete message and paste it into the crew's handoff box.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Workshop handoff: The crystal key is safe. The eastern route is clear.",[
@@ -245,8 +234,7 @@ add(1,"Send a duplicate manifest","Copy the cargo manifest and paste it into the
  step("Select the manifest, copy it, and paste it into the dispatch box.","Keep the original manifest intact and place a duplicate in the blank box.",()=>state.copied==="Cargo manifest: copper wire, signal lens, power crystal."&&normalize($("answerBox").innerText)==="Cargo manifest: copper wire, signal lens, power crystal.")
 ],{answer:true,answerTitle:"Dispatch manifest",line:"A duplicate travels with the next supply cart.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Reroute the supply cart","Move the destination into the new route box, leaving the cargo details behind.","Ctrl + X / Ctrl + V","Cut and paste","Destination: North Depot. Cargo: signal lens.",[
- step("Select only “North Depot” and cut it with Ctrl+X.","Highlight “North Depot,” then press Ctrl+X.",()=>routeText(getSelection().toString())==="North Depot"),
- step("Move the destination into the route box.","Cut it from the dispatch and paste it into the blank route box.",()=>state.cut==="North Depot"&&!$("editor").innerText.includes("North Depot")&&routeText($("answerBox").innerText)==="North Depot")
+step("Select only “North Depot,” cut it with Ctrl+X, and paste it into the route box.","Highlight “North Depot,” press Ctrl+X, then click the blank route box and press Ctrl+V.",()=>routeText(getSelection().toString())==="North Depot"&&state.cut==="North Depot"&&!$("editor").innerText.includes("North Depot")&&routeText($("answerBox").innerText)==="North Depot")
 ],{answer:true,answerTitle:"New destination",line:"A blocked road forces the supply cart to take a new route.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"The dispatch board review","Correct the route, undo the test, redo the approved route, then copy the final dispatch.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y / Ctrl + C","Review edit history","Dispatch status: HOLD.",[
  step("Change HOLD to SEND.","Select HOLD and type SEND.",()=>normalize($("editor").innerText)==="Dispatch status: SEND."),
@@ -521,15 +509,15 @@ async function completeMission(){
 }
 function checkStep(showIncorrect=false){
  if(passed)return;
- const m=missions[current];let advanced=false;
- // One shortcut may satisfy adjacent selection + copy/cut checks. The
- // lesson validators still verify the actual copied/cut/pasted result.
- while(stepIndex<m.steps.length&&m.steps[stepIndex].check()){
-  stepIndex++;advanced=true;$("hint").disabled=support==="challenge";
+ const m=missions[current],step=m.steps[stepIndex];if(!step)return;
+ if(step.check()){
+  stepIndex++;$("hint").disabled=support==="challenge";
+  if(stepIndex>=m.steps.length){completeMission();return}
+  $("task").textContent=m.steps[stepIndex].task;$("feedback").textContent="";$("feedback").className="feedback good";
+ }else{
+  $("feedback").textContent=showIncorrect?"Not quite. Try the shortcut shown.":"";$("feedback").className=showIncorrect?"feedback bad":"feedback";
+  if(support==="challenge")$("hint").disabled=false;
  }
- if(stepIndex>=m.steps.length){completeMission();return}
- if(advanced){$("task").textContent=m.steps[stepIndex].task;$("feedback").textContent="";$("feedback").className="feedback good"}
- else{$("feedback").textContent=showIncorrect?"Not quite. Try the shortcut shown.":"";$("feedback").className=showIncorrect?"feedback bad":"feedback";if(support==="challenge")$("hint").disabled=false}
 }
 function showHint(){if(passed||!missions[current]?.steps[stepIndex])return;hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
 function updateZoom(delta){state.zoom+=delta;state.zoom=Math.max(-2,Math.min(4,state.zoom));$("editor").style.zoom=String(Math.pow(1.15,state.zoom));}
