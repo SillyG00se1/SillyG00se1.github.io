@@ -371,17 +371,24 @@ $("enter").onclick=async()=>{
 };
 function startAdventure(){let nextMission=missions.findIndex((m,i)=>!done.has(i));if(nextMission<0){map();screen("home");return}activeRegion=missions[nextMission].region;loadChapterIntro()}
 
-async function loadStudentChoices(){
- const select=$("student");
- // Keep the two verified profiles visible even if the browser's database
- // lookup temporarily fails; a successful query adds any newer students.
- const names=new Map([["gretchen","Gretchen"],["xavian","Xavian"]]);
- const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name").order("student_name",{ascending:true});
- if(error){console.error("Student list could not be loaded:",error)}
- else (data||[]).forEach(row=>{if(row.student_name)names.set(keyFor(row.student_name),row.student_name)});
+function renderStudentChoices(names){
+ const select=$("student"),current=select.value;
  select.innerHTML='<option value="">Choose a student</option>';
  [...names.values()].sort((a,b)=>a.localeCompare(b)).forEach(name=>select.add(new Option(name,name)));
  select.add(new Option("+ Add a new student","__new__"));
+ if([...select.options].some(o=>o.value===current))select.value=current;
+}
+async function loadStudentChoices(){
+ // Render known profiles immediately; the database request must never block
+ // the menu from showing the saved students.
+ const names=new Map([["gretchen","Gretchen"],["xavian","Xavian"]]);
+ renderStudentChoices(names);
+ try{
+  const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name").order("student_name",{ascending:true});
+  if(error)throw error;
+  (data||[]).forEach(row=>{if(row.student_name)names.set(keyFor(row.student_name),row.student_name)});
+  renderStudentChoices(names);
+ }catch(e){console.error("Student list refresh failed; showing known profiles:",e)}
 }
 $("student").addEventListener("change",async()=>{
  const selected=$("student").value;
