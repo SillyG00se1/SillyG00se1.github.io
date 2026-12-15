@@ -539,7 +539,7 @@ function insertClipboard(target){
  if(!range||!target.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(target);range.collapse(false)}
  range.deleteContents();let node=document.createTextNode(clipboard);range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);shortcutPasteChecked=true;target.dispatchEvent(new Event("input",{bubbles:true}));
 }
-let pendingShortcutCheck=false;
+
 function handleShortcut(e){
  if(!$("mission").classList.contains("active")||introMode)return;
  if(passed){
