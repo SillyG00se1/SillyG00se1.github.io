@@ -32,6 +32,7 @@ const LEVEL_NAMES=["Letters","Words","Sentences"];
 const STUDENTS_KEY="typingUnitStudents",DATA_KEY="typingUnitData";
 let students=loadJSON(STUDENTS_KEY,[]),data=loadJSON(DATA_KEY,[]),remoteReady=false;
 let studentName="",lessonNumber=null,levelNumber=null,prompt="";
+let dataStudentFilter="";
 let currentPosition=0,correctCount=0,errorCount=0,correctedErrorCount=0,typedText="";
 let isFreePractice=false,freePracticeLocked=false,freePracticePrompt="";
 let characterStatus=[],timerStarted=false,startTime=0,submitted=false,timerId=null;
@@ -401,7 +402,8 @@ function nextFromResults(){
 function csvCell(v){return `"${String(v??"").replace(/"/g,'""')}"`}
 function downloadData(){
  let h=["Date","Time","Student","Lesson","Level","Level Name","Time Seconds","WPM","Accuracy","Correct Characters","Errors","Corrected Characters","Prompt"];
- let lines=[h.map(csvCell).join(",")].concat(data.map(r=>h.map(k=>csvCell(r[k])).join(",")));
+ let exportRows=dataStudentFilter?data.filter(r=>String(r.Student||"")===dataStudentFilter):data;
+ let lines=[h.map(csvCell).join(",")].concat(exportRows.map(r=>h.map(k=>csvCell(r[k])).join(",")));
  let blob=new Blob([lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="typing_data.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 async function viewData(refresh=true){
@@ -419,9 +421,13 @@ async function viewData(refresh=true){
   }catch(e){console.error("Could not refresh typing data.",e);alert("Could not refresh data from Supabase. Showing this browser's saved copy instead. No local records were overwritten.");}
  }
  let h=["Date","Time","Student","Lesson","Level","Level Name","Time Seconds","WPM","Accuracy","Correct Characters","Errors","Corrected Characters","Prompt"];
- let rows=data.length?data.map(r=>`<tr>${h.map(k=>`<td>${esc(r[k]??"")}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}">No typing data saved in this browser.</td></tr>`;
- screen(`<div style="height:100%;min-height:0;display:flex;flex-direction:column"><h2 style="flex:0 0 auto">Typing Data</h2><div class="bottom" style="justify-content:flex-start;flex:0 0 auto;margin:8px 0">${button("DOWNLOAD CSV","downloadData()")}${button("BACK","showStudentMenu()")}${button("RESET STUDENT DATA","resetStudentData()")}</div><div class="data-wrap" style="min-height:0;min-width:0;flex:1;overflow:auto"><table style="width:max-content;min-width:100%"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`)
+ const names=[...new Set([...students,...data.map(r=>String(r.Student||"")).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
+ if(dataStudentFilter&&!names.includes(dataStudentFilter))dataStudentFilter="";
+ const visibleRows=dataStudentFilter?data.filter(r=>String(r.Student||"")===dataStudentFilter):data;
+ let rows=visibleRows.length?visibleRows.map(r=>`<tr>${h.map(k=>`<td>${esc(r[k]??"")}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}">No typing data shown.</td></tr>`;
+ screen(`<div style="height:100%;min-height:0;display:flex;flex-direction:column"><h2 style="flex:0 0 auto">Typing Data</h2><div class="bottom" style="justify-content:flex-start;align-items:center;flex:0 0 auto;margin:8px 0"><label for="dataStudentFilter">Student </label><select id="dataStudentFilter" onchange="filterDataStudent(this.value)"><option value="">All students</option>${names.map(n=>`<option value="${esc(n)}" ${n===dataStudentFilter?"selected":""}>${esc(n)}</option>`).join("")}</select>${button("DOWNLOAD CSV","downloadData()")}${button("BACK","showStudentMenu()")}${button("RESET STUDENT DATA","resetStudentData()")}</div><div class="data-wrap" style="min-height:0;min-width:0;flex:1;overflow:auto"><table style="width:max-content;min-width:100%"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`)
 }
+function filterDataStudent(name){dataStudentFilter=name;viewData(false)}
 async function resetStudentData(){
  if(!students.length&&!data.length){alert("There are no student profiles or typing records to reset.");return}
  const names=[...new Set([...students,...data.map(r=>String(r.Student||"")).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
