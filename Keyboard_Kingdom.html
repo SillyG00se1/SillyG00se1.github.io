@@ -356,7 +356,7 @@ add(6,"Restore the Royal Beacon","Use the evidence and route to complete the res
  step("Confirm BEACON RESTORED in the dictation field.","Use Search+D, then enter BEACON RESTORED.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Royal Beacon transmission",find:true,dictation:true,line:"The Static fades. Tavi, Rin, Byte, and the Archivist watch as the Royal Beacon shines again. The Kingdom's messages are safe because you can now find, move, restore, and share information independently.",portrait:"👑",guide:"The Archivist"});
 
-let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,lastInputAt=0,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
+let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
 try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function routeText(value){return String(value||"").trim().replace(/^[“”"'‘’]+|[“”"'‘’]+$/g,"").replace(/[.,;:!?]+$/g,"").trim()}
@@ -439,7 +439,7 @@ function loadChapterIntro(){
 }
 function freshState(){
  state={selectAll:false,copied:"",cut:"",undo:0,redo:0,find:0,tabs:1,activeTab:0,zoom:0,font:0,print:0,dictation:0};
- clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;inputGroupTarget=null;lastInputAt=0;pendingShortcutCheck=false;shortcutPasteChecked=false;
+ clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;inputGroupTarget=null;pendingShortcutCheck=false;shortcutPasteChecked=false;
 }
 function readState(){return JSON.stringify([$("editor").innerHTML,$("answerBox").innerHTML])}
 function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState();inputGroupTarget=null;lastInputAt=0}
@@ -563,8 +563,16 @@ function handleShortcut(e){
    const start=target.selectionStart,end=target.selectionEnd,t=target.value.slice(start,end).trim();
    if(t){e.preventDefault();clipboard=t;state.cut=t;target.setRangeText("",start,end,"start");target.dispatchEvent(new Event("input",{bubbles:true}));pendingShortcutCheck=true}return;
   }
-  const sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null,t=range&&target.contains(range.commonAncestorContainer)?sel.toString().trim():"",route=routeText(t);
-  if(t){e.preventDefault();const currentStep=missions[current].steps[stepIndex];if(currentStep&&currentStep.check())checkStep();if(missions[current].title==="Reroute the dispatch"&&route==="West Gate")clipboard="West Gate";else clipboard=t;state.cut=missions[current].title==="Reroute the dispatch"?route:t;sel.deleteFromDocument();recordUndo();pendingShortcutCheck=true}return;
+  const sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null,t=range&&target.contains(range.commonAncestorContainer)?sel.toString().trim():"",route=routeText(t),missionTitle=missions[current].title;
+  if(t){
+   e.preventDefault();
+   const isWestGate=missionTitle==="Reroute the dispatch"&&route==="West Gate";
+   const isNorthDepot=missionTitle==="Reroute the supply cart"&&route==="North Depot";
+   clipboard=isWestGate||isNorthDepot?route:t;
+   state.cut=isWestGate||isNorthDepot?route:t;
+   sel.deleteFromDocument();recordUndo();pendingShortcutCheck=true;
+  }
+  return;
  }
  if(ctrl&&key==="v"){
   e.preventDefault();if(!clipboard)return;
@@ -575,8 +583,10 @@ function handleShortcut(e){
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
-function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const t=Date.now(),typing=e.inputType==="insertText",sameGroup=typing&&inputGroupTarget===e.currentTarget&&t-lastInputAt<1400;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;lastInputAt=typing?t:0;state.undo=0;state.redo=0;state.selectAll=false}checkStep()}
+function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const typing=["insertText","deleteContentBackward","deleteContentForward"].includes(e.inputType),sameGroup=typing&&inputGroupTarget===e.currentTarget;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;state.undo=0;state.redo=0;state.selectAll=false}checkStep()}
 document.addEventListener("keydown",handleShortcut,true);
+["editor","answerBox"].forEach(id=>{const el=$(id);el.addEventListener("mousedown",()=>{inputGroupTarget=null});el.addEventListener("blur",()=>{inputGroupTarget=null})});
+document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","Enter","Tab"].includes(e.key))inputGroupTarget=null},true);
 
  function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck||passed)return;pendingShortcutCheck=false;checkStep(true)}
  document.addEventListener("keyup",checkReleasedShortcut,true);
