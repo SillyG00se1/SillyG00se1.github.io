@@ -319,9 +319,11 @@ function insertClipboard(target){
  if(!range||!target.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(target);range.collapse(false)}
  range.deleteContents();let node=document.createTextNode(clipboard);range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);shortcutPasteChecked=true;target.dispatchEvent(new Event("input",{bubbles:true}));
 }
+let pendingShortcutCheck=false;
 function handleShortcut(e){
  if(passed)return;
  const target=e.currentTarget,key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
+ if(ctrl&&!["control","shift","alt","meta"].includes(key))pendingShortcutCheck=true;
  const search=e.metaKey&&!e.ctrlKey;
  if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
  if(ctrl&&(key==="+"||key==="="||key==="add")){e.preventDefault();updateZoom(1);return}
@@ -334,7 +336,7 @@ function handleShortcut(e){
  if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++}return}
  if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let sel=getSelection();sel.removeAllRanges();sel.addRange(r);state.selectAll=true;return}
  if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t}return}
- if(ctrl&&key==="x"){let sel=getSelection(),t=sel.toString();if(t){e.preventDefault();if(stepIndex===0&&missions[current].steps[0].check()){stepIndex++;$("task").textContent=missions[current].steps[stepIndex].task}$("feedback").textContent="";clipboard=t;state.cut=t;sel.deleteFromDocument();recordUndo()}return}
+ if(ctrl&&key==="x"){let sel=getSelection(),t=sel.toString();if(t){e.preventDefault();clipboard=t;state.cut=t;sel.deleteFromDocument();recordUndo()}return}
  if(ctrl&&key==="v"){e.preventDefault();if(clipboard)insertClipboard(target);return}
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
@@ -342,8 +344,8 @@ function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(
 function trackInput(){if(passed)return;const now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}checkStep()}
 $("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
  let shortcutPasteChecked=false;
- function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;return}if(passed)return;if(e.ctrlKey||e.metaKey)checkStep(true)}
- document.addEventListener("keyup",checkReleasedShortcut);
+ function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck||passed)return;pendingShortcutCheck=false;checkStep(true)}
+ document.addEventListener("keyup",checkReleasedShortcut,true);
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",checkStep);
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
 $("check").onclick=checkStep;$("hint").onclick=showHint;$("shortcutToggle").onclick=()=>{const panel=$("shortcutPanel");panel.hidden=!panel.hidden;$("shortcutToggle").textContent=panel.hidden?"Show shortcut tool":"Hide shortcut tool"};$("reset").onclick=()=>load();$("next").onclick=next;
