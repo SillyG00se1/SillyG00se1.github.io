@@ -192,7 +192,7 @@ step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctr
 ],{answer:true,answerTitle:"Transmission confirmation",dictation:true,find:true,line:"Every skill is needed for the final restoration. The Royal Beacon is waiting.",portrait:"👑",guide:"The Archivist"});
 const counts=regions.map((r,i)=>missions.filter(m=>m.region===i).length);
 const $state={};
-let student="",profileKey="",support="guided",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
+let student="",profileKey="",support="guided",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,stepAttempts=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
 try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
