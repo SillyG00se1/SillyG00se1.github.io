@@ -202,7 +202,7 @@ step("Type BEACON RESTORED in the dictation field.","Enter the exact phrase BEAC
    Never reorder or insert lessons before existing entries; append new lessons
    only. Chapter navigation filters by region, so source order stays stable. */
 add(0,"Mark the key phrase","Select and copy the words “beneath the old bridge.”","Ctrl + C","Copy selected text","The crystal key is hidden beneath the old bridge.",[
- step("Select only “beneath the old bridge” and copy it with Ctrl+C.","Highlight only those words in the message, then press Ctrl+C. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."&&state.copied==="beneath the old bridge."),
+ step("Select only “beneath the old bridge.” and copy it with Ctrl+C.","Highlight only those words, including the period, then press Ctrl+C. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."&&state.copied==="beneath the old bridge."),
 ],{line:"Tavi studies the message again. The location is hidden in just five words.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"Keep a second clue","Select the clue and copy it. Leave the original message unchanged.","Ctrl + C","Copy selected text","The silver compass points toward the eastern tower.",[
  step("Select the complete sentence and copy it with Ctrl+C.","Highlight the complete sentence, then press Ctrl+C.",()=>getSelection().toString().trim()===$( "editor").innerText.trim()&&state.copied==="The silver compass points toward the eastern tower."),
@@ -353,7 +353,8 @@ add(6,"Restore the Royal Beacon","Use the evidence and route to complete the res
  step("Select the complete signal and copy it.","Choose the whole message and make a copy.",()=>state.copied==="The Royal Beacon carries the original signal."),
  step("Find ORIGINAL in the message.","Search for ORIGINAL.",()=>state.find>0&&normalize($("findInput").value).toLowerCase()==="original"),
  step("Paste the copied signal into the transmission box.","Place the copy in the blank box.",()=>normalize($("answerBox").innerText)==="The Royal Beacon carries the original signal."),
- step("Confirm BEACON RESTORED in the dictation field.","Use Search+D, then enter BEACON RESTORED.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
+ step("Start dictation with Search+D.","Press Search+D to open the dictation field.",()=>state.dictation>0),
+ step("Type BEACON RESTORED in the dictation field.","Enter the exact phrase BEACON RESTORED.",()=>normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Royal Beacon transmission",find:true,dictation:true,line:"The Static fades. Tavi, Rin, Byte, and the Archivist watch as the Royal Beacon shines again. The Kingdom's messages are safe because you can now find, move, restore, and share information independently.",portrait:"👑",guide:"The Archivist"});
 
 let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
