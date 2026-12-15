@@ -275,7 +275,7 @@ function load(){
  $("findWrap").hidden=!m.find;$("findInput").value="";
  $("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=!m.tabs;$("tabStrip").innerHTML="";$("editor").style.fontSize="19px";$("editor").style.zoom="1";
  $("hintText").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
- $("check").hidden=false;$("hint").hidden=false;$("reset").hidden=false;$("next").hidden=true;
+ $("check").hidden=true;$("hint").hidden=false;$("reset").hidden=false;$("next").hidden=true;
  $("shortcut").textContent=m.shortcut;$("meaning").textContent=m.meaning;$("keys").innerHTML="";
  m.shortcut.split(" / ").forEach(part=>{part.split(" + ").forEach((k,i)=>{if(i){let plus=document.createElement("span");plus.textContent="+";$("keys").appendChild(plus)}let s=document.createElement("span");s.className="key";s.textContent=k;$("keys").appendChild(s)})});
  $("shortcutPanel").hidden=support!=="guided";$("shortcutToggle").hidden=support==="guided";$("shortcutToggle").textContent="Show shortcut tool";$("hint").textContent=support==="challenge"?"Need a hint?":"Show a hint";$("hint").disabled=support==="challenge";$("supportText").textContent="Use the shortcut while the document is active.";
@@ -312,11 +312,11 @@ function handleShortcut(e){
  if(passed)return;const target=e.currentTarget,key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
  const search=e.metaKey&&!e.ctrlKey;
  if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";checkStep();return}
- if(ctrl&&key==="+"||ctrl&&key==="="||ctrl&&key==="add"){e.preventDefault();updateZoom(1);return}
- if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);return}
- if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);return}
- if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);return}
- if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;return}
+ if(ctrl&&key==="+"||ctrl&&key==="="||ctrl&&key==="add"){e.preventDefault();updateZoom(1);checkStep();return}
+ if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);checkStep();return}
+ if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);checkStep();return}
+ if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);checkStep();return}
+ if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;checkStep();return}
   if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();checkStep();return}
  if(ctrl&&key==="z"&&!shift){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;checkStep();return}}
  if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;checkStep();return}}
@@ -325,7 +325,7 @@ function handleShortcut(e){
  if(ctrl&&key==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();clipboard=t;state.cut=t;s.deleteFromDocument()}return}
  if(ctrl&&key==="v"){e.preventDefault();insertClipboard(target);return}
 }
-function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs()}
+function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
 function trackInput(){if(passed)return;const now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}checkStep()}
 $("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
