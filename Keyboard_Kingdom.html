@@ -229,7 +229,7 @@ add(1,"Undo the mistaken label","Undo the last edit to restore the original carg
 ],{line:"The depot clerk confirms that the first correction was entered on the wrong crate.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Cargo: copper wire, glass lens, power crystal."});
 add(1,"Restore the corrected label","Redo the edit so the crate shows the approved label.","Ctrl + Shift + Z / Ctrl + Y","Redo","Cargo: copper wire, glass lens, power crystal.",[
  step("Redo the approved edit.","Restore “signal lens” as the cargo label.",()=>normalize($("editor").innerText)==="Cargo: copper wire, signal lens, power crystal."&&state.redo>0)
-],{line:"The quartermaster approves the correction. Restore it to the manifest.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Cargo: copper wire, signal lens, power crystal."});
+],{line:"The quartermaster approves the correction. Restore it to the manifest.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialRedo:"Cargo: copper wire, signal lens, power crystal."});
 add(1,"Send a duplicate manifest","Copy the cargo manifest and paste it into the dispatch box.","Ctrl + A / Ctrl + C / Ctrl + V","Copy and paste","Cargo manifest: copper wire, signal lens, power crystal.",[
  step("Select the manifest, copy it, and paste it into the dispatch box.","Keep the original manifest intact and place a duplicate in the blank box.",()=>state.copied==="Cargo manifest: copper wire, signal lens, power crystal."&&normalize($("answerBox").innerText)==="Cargo manifest: copper wire, signal lens, power crystal.")
 ],{answer:true,answerTitle:"Dispatch manifest",line:"A duplicate travels with the next supply cart.",portrait:"🧭",guide:"Rin the Scout"});
@@ -250,7 +250,7 @@ add(2,"Undo the relay test","Undo the test so the backup relay returns to BACKUP
 ],{line:"The test was only temporary. Reverse it before the next calibration.",portrait:"🤖",guide:"Byte the Robot",lockedEditor:true,initialUndo:"Backup relay: BACKUP."});
 add(2,"Redo the relay activation","Redo the approved change so the backup relay is ACTIVE.","Ctrl + Shift + Z / Ctrl + Y","Redo","Backup relay: BACKUP.",[
  step("Redo the approved activation.","Restore ACTIVE.",()=>normalize($("editor").innerText)==="Backup relay: ACTIVE."&&state.redo>0)
-],{line:"The crew confirms the backup relay must remain active.",portrait:"🤖",guide:"Byte the Robot",lockedEditor:true,initialUndo:"Backup relay: BACKUP."});
+],{line:"The crew confirms the backup relay must remain active.",portrait:"🤖",guide:"Byte the Robot",lockedEditor:true,initialRedo:"Backup relay: ACTIVE."});
 add(2,"Repair the power note","Change LOW to STABLE, then undo and redo the correction.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y","Undo and redo","Power level: LOW.",[
  step("Change LOW to STABLE.","Edit the status.",()=>normalize($("editor").innerText)==="Power level: STABLE."),
  step("Undo the change.","Return to LOW.",()=>normalize($("editor").innerText)==="Power level: LOW."&&state.undo>0),
@@ -452,7 +452,7 @@ function load(){
  $("tabTitle").textContent=regions[m.region][1]+" · Document";$("docTitle").textContent=m.answer?"Mission document":"A message for the Rescue Crew";
  $("editor").innerText=m.doc;$("editor").contentEditable=m.lockedEditor?"false":"true";$("editor").tabIndex=m.lockedEditor?0:-1;$("editor").classList.toggle("no-placeholder",!m.doc);
  $("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Answer";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste your answer here.";$("answerBox").contentEditable="true";
- if(m.initialUndo){undo.push(JSON.stringify([m.initialUndo,""]))}lastState=readState();
+ if(m.initialUndo)undo.push(JSON.stringify([m.initialUndo,""]));if(m.initialRedo)redo.push(JSON.stringify([m.initialRedo,""]));lastState=readState();
  $("findWrap").hidden=!m.find;$("findInput").value="";
  $("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=!m.tabs;$("tabStrip").innerHTML="";$("editor").style.fontSize="27px";$("editor").style.zoom="1";
  $("hintText").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
@@ -530,6 +530,7 @@ function insertClipboard(target){
 
 function handleShortcut(e){
  if(!$("mission").classList.contains("active")||introMode)return;
+ if(!$("levelUp").hidden&&e.key==="Escape"){e.preventDefault();$("levelUp").hidden=true;$("next").focus();return}
  if(passed){
   if(e.code==="Space"||e.key===" "){e.preventDefault();e.stopImmediatePropagation();if(!$("levelUp").hidden)$("levelUp").hidden=true;next()}
   return;
@@ -548,6 +549,7 @@ function handleShortcut(e){
  if(ctrl&&(key==="y"||(key==="z"&&shift))&&target!==$("findInput")){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;state.selectAll=false}return}
  if(ctrl&&key==="a"){
   e.preventDefault();
+  inputGroupTarget=null;
   if(target===$("findInput"))target.select();
   else{const r=document.createRange();r.selectNodeContents(target);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
   state.selectAll=true;return;
