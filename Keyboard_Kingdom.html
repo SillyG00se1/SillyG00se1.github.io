@@ -539,7 +539,7 @@ function handleShortcut(e){
  const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):(e.target===$("findInput")?$("findInput"):$("editor"));
  const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey,search=e.metaKey&&!e.ctrlKey;
  if(ctrl&&!["control","shift","alt","meta"].includes(key))pendingShortcutCheck=true;
- if(search&&key==="d"&&missions[current].dictation){e.preventDefault();if(state.dictation===0){$("answerBox").innerText="";lastState=readState();inputGroupTarget=null;state.selectAll=false;state.undo=0;state.redo=0}state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
+ if(search&&key==="d"&&missions[current].dictation){e.preventDefault();if(state.dictation===0){$("answerBox").innerText="";lastState=readState();inputGroupTarget=null;state.selectAll=false;state.undo=0;state.redo=0}state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";checkStep();pendingShortcutCheck=false;return}
  if(ctrl&&(key==="+"||key==="="||key==="add")){e.preventDefault();updateZoom(1);return}
  if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);return}
  if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);return}
@@ -591,7 +591,7 @@ document.addEventListener("keydown",handleShortcut,true);
 ["editor","answerBox"].forEach(id=>{const el=$(id);el.addEventListener("mousedown",()=>{inputGroupTarget=null});el.addEventListener("blur",()=>{inputGroupTarget=null})});
 document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","Enter","Tab"].includes(e.key))inputGroupTarget=null},true);
 
- function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck||passed)return;pendingShortcutCheck=false;checkStep(true)}
+ function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck)return;pendingShortcutCheck=false;if(passed)return;checkStep(true)}
  document.addEventListener("keyup",checkReleasedShortcut,true);
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",checkStep);
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
