@@ -517,7 +517,7 @@ function checkStep(showIncorrect=false){
   $("task").textContent=m.steps[stepIndex].task;$("feedback").textContent="";$("feedback").className="feedback good";
  }else{
   $("feedback").textContent=showIncorrect?"Not quite. Try the shortcut shown.":"";$("feedback").className=showIncorrect?"feedback bad":"feedback";
-  if(support==="challenge")$("hint").disabled=false;
+  if(support==="challenge"&&showIncorrect)$("hint").disabled=false;
  }
 }
 function showHint(){if(passed||!missions[current]?.steps[stepIndex])return;hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
