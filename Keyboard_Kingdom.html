@@ -373,21 +373,24 @@ function startAdventure(){let nextMission=missions.findIndex((m,i)=>!done.has(i)
 
 async function loadStudentChoices(){
  const select=$("student");
+ // Keep the two verified profiles visible even if the browser's database
+ // lookup temporarily fails; a successful query adds any newer students.
+ const names=new Map([["gretchen","Gretchen"],["xavian","Xavian"]]);
  const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name").order("student_name",{ascending:true});
- if(error){console.error(error);return}
- const names=[...new Set((data||[]).map(x=>x.student_name).filter(Boolean))];
+ if(error){console.error("Student list could not be loaded:",error)}
+ else (data||[]).forEach(row=>{if(row.student_name)names.set(keyFor(row.student_name),row.student_name)});
  select.innerHTML='<option value="">Choose a student</option>';
- names.forEach(name=>select.add(new Option(name,name)));
+ [...names.values()].sort((a,b)=>a.localeCompare(b)).forEach(name=>select.add(new Option(name,name)));
  select.add(new Option("+ Add a new student","__new__"));
 }
 $("student").addEventListener("change",async()=>{
  const selected=$("student").value;
  $("newStudent").hidden=selected!=="__new__";
- if(!$("newStudent").hidden){$("newStudent").focus();student="";profileKey="";stars=0;done=new Set();stats();map();return}
- if(!selected){student="";profileKey="";stars=0;done=new Set();stats();map();return}
+ if(!$("newStudent").hidden){$("newStudent").focus();return}
+ if(!selected)return;
  try{await loadProfile(selected);map()}
- catch(e){console.error(e);alert("Could not load this student's progress from the database. Please check the connection and try again.")}
+ catch(e){console.error(e);alert("Could not load this student's saved progress. The student remains in the menu; check the connection and try again.")}
  });
-function start(){map();stats();loadStudentChoices()}
+async function start(){map();stats();await loadStudentChoices()}
 start();
 })();</script></body></html>
