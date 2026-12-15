@@ -205,8 +205,9 @@ step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctr
 
 /* Expanded campaign: each chapter now contains ten lessons. The task wording
    deliberately moves from named shortcuts to independent multi-step directions. */
-add(0,"Mark the key phrase","Select the words “beneath the old bridge.”","Ctrl + A","Select text","The crystal key is hidden beneath the old bridge.",[
- step("Select the words “beneath the old bridge.”","Drag across only those words. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge.")
+add(0,"Mark the key phrase","Select and copy the words “beneath the old bridge.”","Ctrl + C","Copy selected text","The crystal key is hidden beneath the old bridge.",[
+ step("Select the words “beneath the old bridge.”","Highlight only those words in the message. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."),
+ step("Copy the selected phrase with Ctrl+C.","Keep the phrase selected and press Ctrl+C.",()=>state.copied==="beneath the old bridge.")
 ],{line:"Tavi studies the message again. The location is hidden in just five words.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"Keep a second clue","Select the clue and copy it. Leave the original message unchanged.","Ctrl + C","Copy selected text","The silver compass points toward the eastern tower.",[
  step("Select “The silver compass points toward the eastern tower.”","Highlight the complete sentence.",()=>getSelection().toString().trim()===$( "editor").innerText.trim()),
