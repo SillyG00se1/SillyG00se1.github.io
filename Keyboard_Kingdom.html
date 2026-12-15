@@ -7,7 +7,7 @@
  .tabStrip{display:flex;gap:6px;padding:6px 10px;background:#dce2ed;color:#34415a}.portalControls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;background:#e8edf6;color:#34415a}.portalControls[hidden]{display:none}.portalControls span{font-size:13px;font-weight:800;margin-right:4px}.portalControls button{background:#253451;color:white;border:1px solid #63789d;border-bottom-width:4px;border-radius:7px;padding:5px 10px;font-size:14px}.tabStrip[hidden]{display:none}.tab{padding:4px 10px;border-radius:7px;background:#c4ccda}.activeTab{background:white;font-weight:900}.printPreview{padding:12px;background:#fff8dc;color:#34415a;font-weight:800}.printPreview[hidden]{display:none}
 .layout{display:block;margin-top:12px}.missionContent{padding:0}.missionContent>.window{margin-top:18px}.storyline{display:block;font-size:19px;line-height:1.55;margin:18px 0 0}.storyline .portrait{display:inline;background:none;border:0;border-radius:0;width:auto;height:auto;font-size:22px;vertical-align:baseline;margin-right:5px}.storyline strong{font-weight:700}.window{background:transparent;color:var(--text);border:0;border-radius:0;overflow:visible}.windowbar{display:none}.doc{padding:0}.doc h3{display:none}.edit{min-height:95px;padding:14px;border:1px solid #9ba9c5;border-radius:5px;background:#f5f6fb;color:#20283d;font-size:19px}.side{display:block;margin-top:10px}.side .panel:not(#shortcutPanel){display:none}.side #shortcutPanel{background:transparent;border:0;box-shadow:none;padding:0}.shortcutHints{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.shortcutHint{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.shortcutHint strong{font-size:17px}.shortcutHint .keys{display:flex;align-items:center;gap:4px;margin:0}.shortcutHint .key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:3px 7px;border:1px solid #8997b2;border-radius:5px;background:#f3f5fa;color:#20283d;font-weight:700}.missionhead{display:block}.missionhead>button{float:right}.missionhead h2{font-size:32px}.eyebrow{font-size:16px;letter-spacing:.5px;text-transform:none}.feedback{margin:8px 0}.actions{margin-top:8px}.actions #check{display:none}
 /* Readability baseline: every visible text element is at least 24pt (32 CSS px). */
-:where(body *){font-size:32px}
+body :not(svg){font-size:32px}
 :where(.brand h1,.hero h2,.sectionhead h2,.missionhead h2){font-size:38px}
 :where(.crest,.map-node .symbol,.complete .trophy){font-size:40px}
 :where(.castle){font-size:clamp(110px,15vw,170px)}
@@ -33,13 +33,13 @@ const SUPABASE_URL="https://bszanoiwepiqhvzbcvnz.supabase.co";
 const SUPABASE_KEY="sb_publishable_B6A3Pp4Tsa3oDKUn3Q7zBA_lM1who2g";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const regions=[
-["🛠️","The Workshop","The First Signal","Tavi the Inventor","🧑‍🔧","The Static scattered the Kingdom’s first messages. Learn to select, copy, paste, and move information."],
-["🚚","The Moving District","The Missing Dispatches","Rin the Scout","🧭","Dispatches are arriving with missing details. Move information, make copies, and reverse mistakes."],
-["🧰","The Repair Station","The Broken Relay","Byte the Robot","🤖","The relay has unstable settings. Undo changes and redo the ones the crew needs."],
-["📚","The Knowledge Library","The Hidden Record","The Archivist","📚","A vital record is buried in the archives. Search, select, copy, and assemble the evidence."],
-["🌀","The Portal Network","The Split Transmission","Byte the Robot","🤖","The Static scrambled the portal network. Open tabs and move between them without losing your place."],
-["🔎","The Print Studio","The Final Instructions","The Archivist","📚","The final instructions are difficult to read. Adjust zoom and text size, then prepare the message."],
-["👑","The Royal Command Center","Restore the Signal","The Archivist","📚","The crew has reached the source of the Static. Combine every skill and restore the Royal Beacon."]
+["🛠️","The Workshop","The First Signal","Tavi the Inventor","🧑‍🔧","The Static has shattered the kingdom's message network. Tavi the Inventor finds the first broken scroll and recruits you to recover the crystal key. Learn to select, copy, cut, and paste the clues that will lead the Rescue Crew out of the Workshop."],
+["🚚","The Moving District","The Missing Dispatches","Rin the Scout","🧭","The crew follows the crystal key's trail to the Moving District, where dispatches and supply routes have been scrambled. Rin the Scout needs you to move the right details, duplicate important manifests, and repair mistaken changes before the supplies can reach the relay."],
+["🧰","The Repair Station","The Broken Relay","Byte the Robot","🤖","At the Repair Station, Byte discovers that the Static has corrupted the relay settings. The crew must test each repair, reverse unsafe changes, and restore only the approved settings. The repaired relay points toward a hidden record in the Knowledge Library."],
+["📚","The Knowledge Library","The Hidden Record","The Archivist","📚","The Archivist reveals that the Static forged entries in the kingdom's oldest records. Search the archive, separate false clues from verified evidence, and assemble a trustworthy copy of the original signal. The evidence identifies a route through the Portal Network."],
+["🌀","The Portal Network","The Split Transmission","Byte the Robot","🤖","Byte opens the Portal Network, but each portal leads to a different part of the kingdom. Navigate between tabs, keep the evidence intact, and deliver the beacon code to the command route. The crew can now reach the Print Studio with the correct instructions."],
+["🔎","The Print Studio","The Final Instructions","The Archivist","📚","The Archivist prepares the final route report, but the map and instructions are difficult to inspect. Adjust browser zoom and text size, check the print preview, and make a clear copy for the command center. The crew is ready for the final approach."],
+["👑","The Royal Command Center","Restore the Signal","The Archivist","📚","At the Royal Command Center, the crew discovers the Static's source: the Royal Beacon has been forced offline and its authorization hidden. Use every skill from the journey to verify the original signal, restore the approved settings, and send the final confirmation. When the beacon shines again, the kingdom's messages will be safe."]
 ];
 let missions=[];
 function add(region,title,task,shortcut,meaning,doc,steps,extra={}){missions.push({region,title,task,shortcut,meaning,doc,steps,...extra})}
@@ -450,7 +450,7 @@ function load(){
  $("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Answer";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste your answer here.";$("answerBox").contentEditable="true";
  if(m.initialUndo){undo.push(JSON.stringify([m.initialUndo,""]))}lastState=readState();
  $("findWrap").hidden=!m.find;$("findInput").value="";
- $("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=!m.tabs;$("tabStrip").innerHTML="";$("editor").style.fontSize="19px";$("editor").style.zoom="1";
+ $("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=!m.tabs;$("tabStrip").innerHTML="";$("editor").style.fontSize="32px";$("editor").style.zoom="1";
  $("hintText").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
  $("check").hidden=true;$("hint").hidden=false;$("hint").disabled=false;$("hint").textContent="Show a hint";$("reset").hidden=false;$("next").hidden=true;
  const labels={"Ctrl + A":"Select","Ctrl + C":"Copy","Ctrl + V":"Paste","Ctrl + X":"Cut","Ctrl + F":"Find","Search + D":"Dictation","Ctrl + T":"New tab","Ctrl + Tab":"Next tab","Ctrl + Shift + Tab":"Previous tab","Ctrl + +":"Zoom in","Ctrl + -":"Zoom out","Ctrl + Z":"Undo","Ctrl + Y":"Redo"};
@@ -488,7 +488,7 @@ function checkStep(showIncorrect=false){
 }
 function showHint(){hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
 function updateZoom(delta){state.zoom+=delta;state.zoom=Math.max(-2,Math.min(4,state.zoom));$("editor").style.zoom=String(Math.pow(1.15,state.zoom));}
-function updateFont(delta){state.font=Math.max(-2,Math.min(4,state.font+delta));$("editor").style.fontSize=(19+state.font*2)+"px"}
+function updateFont(delta){state.font=Math.max(-2,Math.min(4,state.font+delta));$("editor").style.fontSize=(32+state.font*2)+"px"}
 function insertClipboard(target){
  if(!clipboard)return;let sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null;
  if(!range||!target.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(target);range.collapse(false)}
