@@ -405,8 +405,11 @@ async function buyShopItem(id){const item=shopCatalog.find(x=>x.id===id);if(!ite
 function openShop(){if(!profileKey){alert("Choose a student first.");return}renderShop();screen("shop")}
 
 function screen(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function showCampaignComplete(){setText("winner",student||"Adventurer");setText("completeText","You restored the Royal Beacon and completed all "+missions.length+" missions.");screen("complete")}
 function missionCount(region){return missions.filter(m=>m.region===region).length}
-function regionUnlocked(i){return i===0||missions.filter(m=>m.region===i-1).every(m=>done.has(missions.indexOf(m)))}
+function firstUnfinishedMission(region){return missions.findIndex((m,i)=>m.region===region&&!done.has(i))}
+function firstUnfinishedRegion(){return regions.findIndex((r,i)=>firstUnfinishedMission(i)>=0)}
+function regionUnlocked(i){return i===0||missions.every((m,index)=>m.region!==i-1||done.has(index))}
 function map(){
  let box=$("map");box.innerHTML="";
  regions.forEach((r,i)=>{
@@ -435,7 +438,7 @@ const chapterGuides=[
 function loadChapterIntro(){
  introMode=true;let r=regions[activeRegion];screen("mission");
  setText("regionLabel","Chapter "+(activeRegion+1)+" · "+r[1]);setText("missionTitle","Chapter Introduction");
- $("portrait").textContent=r[4];setText("guide",r[3]);setText("line",r[5]);setText("guide","");
+ $("portrait").textContent=r[4];setText("guide",r[3]);setText("line",r[5]);
  setText("task","Get to know the keyboard commands before the crew begins.");
  setText("tabTitle",r[1]+" · Field Guide");setText("docTitle","Shortcuts to know");
 
@@ -447,11 +450,11 @@ function loadChapterIntro(){
 }
 function freshState(){
  state={selectAll:false,copied:"",cut:"",undo:0,redo:0,find:0,tabs:1,activeTab:0,zoom:0,font:0,print:0,dictation:0};
- clipboard="";undo=[];redo=[];stepIndex=0;stepAttempts=0;hintUsed=false;passed=false;
+ clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;inputGroupTarget=null;lastInputAt=0;pendingShortcutCheck=false;shortcutPasteChecked=false;
 }
-function readState(){return JSON.stringify([$ ("editor").innerHTML,$("answerBox").innerHTML])}
-function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState()}
-function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}}
+function readState(){return JSON.stringify([$("editor").innerHTML,$("answerBox").innerHTML])}
+function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState();inputGroupTarget=null;lastInputAt=0}
+function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}inputGroupTarget=null;lastInputAt=0;state.undo=0;state.redo=0;state.selectAll=false}
 function load(){
  introMode=false;screen("mission");$("mapBack").textContent="← Kingdom map";const m=missions[current];support=m.region===0?"guided":m.region<=2?"standard":"challenge";freshState();
  $("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];
@@ -484,50 +487,50 @@ function load(){
  $("shortcutPanel").hidden=support==="challenge";$("shortcutToggle").hidden=support!=="challenge";$("shortcutToggle").textContent="Show shortcut tool";$("hint").textContent="Show a hint";$("hint").disabled=false;
  $("mapBack").textContent=done.has(current)?"← Replay lessons":"← Kingdom map";stats();$("editor").focus();
 }
-function next(){
- const chapterLessons=missions.map((m,i)=>({m,i})).filter(x=>x.m.region===activeRegion);
- if(introMode){
-  introMode=false;
-  const unfinished=chapterLessons.find(x=>!done.has(x.i));
-  current=unfinished?unfinished.i:(chapterLessons[0]?.i??-1);
-  if(current<0){map();screen("home");return}
-  load();return;
+async function next(){
+ if(completionSaving||nextBusy)return;
+ if(pendingProfileSave){
+  nextBusy=true;$("next").disabled=true;
+  try{await saveProfile();pendingProfileSave=false;$("headerShop").disabled=false;$("mapBack").disabled=false;$("feedback").textContent="Progress saved.";$("feedback").className="feedback good";setCompletionNextLabel()}
+  catch(e){$("feedback").textContent="Progress is still not saved. Check the connection and press Retry save to continue.";$("feedback").className="feedback bad";console.error(e);$("next").disabled=false;nextBusy=false;return}
+  $("next").disabled=false;nextBusy=false;
+  if(pendingRankUp){const rank=pendingRankUp;pendingRankUp=null;showLevelUp(rank);return}
  }
- // Follow the complete chapter list, even when its lessons are stored
- // in separate blocks in the source file.
- const unfinished=chapterLessons.find(x=>!done.has(x.i));
- if(unfinished){current=unfinished.i;load();return}
+ if(introMode){introMode=false;let first=firstUnfinishedMission(activeRegion);if(first<0)first=missions.findIndex(m=>m.region===activeRegion);if(first<0){showCampaignComplete();return}current=first;load();return}
+ const unfinished=firstUnfinishedMission(activeRegion);
+ if(unfinished>=0){current=unfinished;load();return}
  if(activeRegion+1<regions.length){activeRegion++;loadChapterIntro();return}
- map();screen("home");
+ showCampaignComplete();
+}
+function setCompletionNextLabel(){
+ const hasMore=missions.some((m,i)=>m.region===activeRegion&&!done.has(i));
+ $("next").textContent=pendingProfileSave?"Retry save to continue":hasMore?"Next lesson →":(activeRegion+1<regions.length?"Continue to "+regions[activeRegion+1][1]+" →":"Finish adventure");
 }
 async function completeMission(){
- passed=true;let first=!done.has(current),earned=first?(hintUsed?1:2):0;const oldRank=rankFor(lifetimeStars).name;
+ if(passed)return;passed=true;const first=!done.has(current),earned=first?(hintUsed?1:2):0,oldRank=rankFor(lifetimeStars).name;
  if(first){stars+=earned;lifetimeStars+=earned;done.add(current)}
- try{await saveProfile();setText("feedback",first?"Mission complete! You earned "+earned+" star"+(earned===1?"":"s")+".":"Mission complete!");$("feedback").className="feedback good"}
- catch(e){setText("feedback","Mission complete, but saving failed. Check the connection and try again.");$("feedback").className="feedback bad";console.error(e)}
- $("check").hidden=true;$("next").hidden=false;const hasMoreInRegion=missions.some((m,i)=>m.region===activeRegion&&!done.has(i));$("next").textContent=hasMoreInRegion?"Next lesson →":(activeRegion+1<regions.length?"Continue to "+regions[activeRegion+1][1]+" →":"Finish adventure");$("editor").contentEditable="false";$("answerBox").contentEditable="false";stats();renderMissionMap();
- const newRank=rankFor(lifetimeStars);if(first&&newRank.name!==oldRank)showLevelUp(newRank);
+ $("hint").hidden=true;$("hintText").hidden=true;$("reset").hidden=true;$("shortcutToggle").hidden=true;$("shortcutPanel").hidden=true;
+ $("next").hidden=false;$("next").disabled=true;$("next").textContent="Saving progress…";$("headerShop").disabled=true;$("mapBack").disabled=true;
+ pendingProfileSave=true;completionSaving=true;
+ try{await saveProfile();pendingProfileSave=false;setText("feedback",first?"Mission complete! You earned "+earned+" star"+(earned===1?"":"s")+".":"Mission complete!");$("feedback").className="feedback good"}
+ catch(e){setText("feedback","Mission complete, but saving failed. Your progress is held here; retry the save before leaving.");$("feedback").className="feedback bad";console.error(e)}
+ finally{completionSaving=false;$("next").disabled=false;$("headerShop").disabled=pendingProfileSave;$("mapBack").disabled=pendingProfileSave}
+ $("editor").contentEditable="false";$("answerBox").contentEditable="false";stats();renderMissionMap();setCompletionNextLabel();
+ const newRank=rankFor(lifetimeStars);if(first&&newRank.name!==oldRank){if(pendingProfileSave)pendingRankUp=newRank;else showLevelUp(newRank)}
 }
 function checkStep(showIncorrect=false){
  if(passed)return;
  const m=missions[current];let advanced=false;
- // A single shortcut can complete a selection step and the following
- // copy/cut step. Check consecutive steps so the learner is not asked
- // to repeat an action they have already completed.
+ // One shortcut may satisfy adjacent selection + copy/cut checks. The
+ // lesson validators still verify the actual copied/cut/pasted result.
  while(stepIndex<m.steps.length&&m.steps[stepIndex].check()){
-  stepIndex++;stepAttempts=0;advanced=true;$("hint").disabled=support==="challenge";
+  stepIndex++;advanced=true;$("hint").disabled=support==="challenge";
  }
  if(stepIndex>=m.steps.length){completeMission();return}
- if(advanced){
-  $("task").textContent=m.steps[stepIndex].task;
-  $("feedback").textContent="";$("feedback").className="feedback good";
- }else{
-  stepAttempts++;if(support==="challenge")$("hint").disabled=false;
-  $("feedback").textContent=showIncorrect?"Not quite. Try the shortcut shown.":"";
-  $("feedback").className=showIncorrect?"feedback bad":"feedback";
- }
+ if(advanced){$("task").textContent=m.steps[stepIndex].task;$("feedback").textContent="";$("feedback").className="feedback good"}
+ else{$("feedback").textContent=showIncorrect?"Not quite. Try the shortcut shown.":"";$("feedback").className=showIncorrect?"feedback bad":"feedback";if(support==="challenge")$("hint").disabled=false}
 }
-function showHint(){hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
+function showHint(){if(passed||!missions[current]?.steps[stepIndex])return;hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
 function updateZoom(delta){state.zoom+=delta;state.zoom=Math.max(-2,Math.min(4,state.zoom));$("editor").style.zoom=String(Math.pow(1.15,state.zoom));}
 function updateFont(delta){state.font=Math.max(0,Math.min(4,state.font+delta));$("editor").style.fontSize=(27+state.font*2)+"px"}
 function insertClipboard(target){
