@@ -545,7 +545,7 @@ function handleShortcut(e){
  if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);return}
  if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);return}
  if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;return}
- if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();return}
+ if(ctrl&&key==="f"){e.preventDefault();state.find++;state.selectAll=false;inputGroupTarget=null;$("findWrap").hidden=false;$("findInput").focus();return}
  if(ctrl&&key==="z"&&!shift&&target!==$("findInput")){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;state.redo=0;state.selectAll=false}return}
  if(ctrl&&(key==="y"||(key==="z"&&shift))&&target!==$("findInput")){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;state.selectAll=false}return}
  if(ctrl&&key==="a"){
@@ -553,7 +553,7 @@ function handleShortcut(e){
   inputGroupTarget=null;
   if(target===$("findInput"))target.select();
   else{const r=document.createRange();r.selectNodeContents(target);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
-  state.selectAll=true;return;
+  state.selectAll=target!==$("findInput");return;
  }
  if(ctrl&&key==="c"){
   let t="";
