@@ -526,7 +526,7 @@ function updateFont(delta){state.font=Math.max(0,Math.min(4,state.font+delta));$
 function insertClipboard(target){
  if(!clipboard)return;let sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null;
  if(!range||!target.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(target);range.collapse(false)}
- range.deleteContents();let node=document.createTextNode(clipboard);range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);shortcutPasteChecked=true;target.dispatchEvent(new Event("input",{bubbles:true}));
+ range.deleteContents();let node=document.createTextNode(clipboard);range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);shortcutPasteChecked=true;target.dispatchEvent(new InputEvent("input",{bubbles:true,inputType:"insertFromPaste",data:clipboard}));
 }
 
 function handleShortcut(e){
@@ -556,12 +556,13 @@ function handleShortcut(e){
   state.selectAll=target!==$("findInput");return;
  }
  if(ctrl&&key==="c"){
-  let t="";
+  state.copied="";clipboard="";let t="";
   if(target===$("findInput"))t=target.value.slice(target.selectionStart,target.selectionEnd);
   else{const sel=getSelection();if(sel.rangeCount&&target.contains(sel.getRangeAt(0).commonAncestorContainer))t=sel.toString()}
   if(t){e.preventDefault();clipboard=t;state.copied=t}return;
  }
  if(ctrl&&key==="x"){
+  state.cut="";clipboard="";
   if(target===$("findInput")){
    const start=target.selectionStart,end=target.selectionEnd,t=target.value.slice(start,end).trim();
    if(t){e.preventDefault();clipboard=t;state.cut=t;target.setRangeText("",start,end,"start");target.dispatchEvent(new Event("input",{bubbles:true}));pendingShortcutCheck=true}return;
@@ -586,14 +587,14 @@ function handleShortcut(e){
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
-function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const typing=["insertText","deleteContentBackward","deleteContentForward"].includes(e.inputType),sameGroup=typing&&inputGroupTarget===e.currentTarget;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;state.undo=0;state.redo=0;state.selectAll=false}checkStep()}
+function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const typing=["insertText","deleteContentBackward","deleteContentForward"].includes(e.inputType),sameGroup=typing&&inputGroupTarget===e.currentTarget;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;state.undo=0;state.redo=0;state.selectAll=false}checkStep(e.inputType==="insertFromPaste")}
 document.addEventListener("keydown",handleShortcut,true);
 ["editor","answerBox"].forEach(id=>{const el=$(id);el.addEventListener("mousedown",()=>{inputGroupTarget=null});el.addEventListener("blur",()=>{inputGroupTarget=null})});
 document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","Enter","Tab"].includes(e.key))inputGroupTarget=null},true);
 
- function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck)return;pendingShortcutCheck=false;if(passed)return;checkStep(true)}
+ function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck)return;pendingShortcutCheck=false;if(passed)return;const task=missions[current]?.steps[stepIndex]?.task||"",partial=(k==="a"&&state.selectAll&&/\b(copy|cut)\b/i.test(task))||(k==="f"&&state.find>0&&!normalize($("findInput").value))||(k==="x"&&!!state.cut&&/\bpaste\b/i.test(task)&&!normalize($("answerBox").innerText));checkStep(!partial)}
  document.addEventListener("keyup",checkReleasedShortcut,true);
-$("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",checkStep);
+$("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",e=>checkStep(e.inputType==="insertFromPaste"));
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
 $("hint").onclick=showHint;$("shortcutToggle").onclick=()=>{const panel=$("shortcutPanel");panel.hidden=!panel.hidden;$("shortcutToggle").textContent=panel.hidden?"Show shortcut tool":"Hide shortcut tool"};$("reset").onclick=()=>load();$("next").onclick=next;
 $("mapBack").onclick=()=>{openRegion(activeRegion)};
