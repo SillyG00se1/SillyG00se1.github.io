@@ -363,7 +363,7 @@ function routeText(value){return String(value||"").trim().replace(/^[“”"'‘
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
 function persistLocal(){if(!profileKey)return;try{localProfiles[profileKey]={name:student,stars,lifetimeStars,purchases,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}catch(e){console.warn("Local profile cache could not be updated; cloud save remains authoritative.",e)}}
 async function saveProfile(){if(!profileKey)throw new Error("No active student profile.");const row={student_key:profileKey,student_name:student,support,stars,lifetime_stars:lifetimeStars,purchases,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
-function normalizeDone(values){return new Set((Array.isArray(values)?values:[]).filter(v=>typeof v==="number"||(typeof v==="string"&&/^\\d+$/.test(v))).map(Number).filter(v=>Number.isInteger(v)&&v>=0&&v<missions.length))}
+function normalizeDone(values){return new Set((Array.isArray(values)?values:[]).filter(v=>typeof v==="number"||(typeof v==="string"&&v.trim()!==""&&Number.isInteger(Number(v)))).map(Number).filter(v=>Number.isInteger(v)&&v>=0&&v<missions.length))}
 async function loadProfile(name){
  const nextKey=keyFor(name);
  const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,stars,lifetime_stars,purchases,completed_missions").eq("student_key",nextKey).maybeSingle();
