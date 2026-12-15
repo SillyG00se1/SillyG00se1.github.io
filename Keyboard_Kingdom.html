@@ -8,9 +8,9 @@
 </style></head><body>
 <header><div class="brand"><div class="crest">⌘</div><div><h1>Keyboard Kingdom</h1><small>A Chromebook shortcut adventure</small></div></div><div class="stats"><div class="stat">⭐ <b id="stars">0</b></div><div class="stat">Rank: <b id="rank">Recruit</b></div></div></header>
 <main>
-<section id="home" class="screen active"><div class="hero"><div class="panel"><div class="eyebrow">Welcome, keyboard adventurer</div><h2>The Kingdom needs your skills.</h2><p>A digital disturbance has scrambled the kingdom's information systems. Join the Rescue Crew, master Chromebook shortcuts, and restore order one mission at a time.</p><div class="field"><label for="student">Select student</label><select id="student"><option value="">Choose a student</option><option value="__new__">+ Add a new student</option></select><input id="newStudent" maxlength="24" placeholder="New student name" hidden></div><div class="field"><label for="support">Mission support</label><select id="support"><option value="guided">Guided — show key reminders</option><option value="standard" selected>Standard — hints fade as you learn</option><option value="challenge">Challenge — fewer reminders</option></select></div><div class="actions"><button class="primary" id="enter">Enter the Kingdom</button></div></div><div class="castle" aria-label="Still illustration of a castle">🏰</div></div><div class="sectionhead"><div class="eyebrow">Explore the world</div><h2>Kingdom map</h2></div><div id="map" class="kingdom-map" aria-label="Map of the kingdom"></div><p class="footer">Student progress is saved to the Kingdom database.</p></section>
+<section id="home" class="screen active"><div class="hero"><div class="panel"><div class="eyebrow">Welcome, keyboard adventurer</div><h2>The Kingdom needs your skills.</h2><p>A digital disturbance has scrambled the kingdom's information systems. Join the Rescue Crew, master Chromebook shortcuts, and restore order one mission at a time.</p><div class="field"><label for="student">Select student</label><select id="student"><option value="">Choose a student</option><option value="__new__">+ Add a new student</option></select><input id="newStudent" maxlength="24" placeholder="New student name" hidden></div><div class="actions"><button class="primary" id="enter">Enter the Kingdom</button></div></div><div class="castle" aria-label="Still illustration of a castle">🏰</div></div><div class="sectionhead"><div class="eyebrow">Explore the world</div><h2>Kingdom map</h2></div><div id="map" class="kingdom-map" aria-label="Map of the kingdom"></div><p class="footer">Student progress is saved to the Kingdom database.</p></section>
 <section id="region" class="screen"><div class="missionhead"><div><div class="eyebrow">Kingdom region</div><h2 id="regionTitle">The Workshop</h2></div><button id="regionBack">← Kingdom map</button></div><div class="panel"><div id="missionMap" class="kingdom-map"></div></div></section>
-<section id="mission" class="screen"><div class="missionhead"><div><div class="eyebrow" id="regionLabel">Region 1 · The Workshop</div><h2 id="missionTitle">The scattered message</h2></div><button id="mapBack">← Kingdom map</button></div><div class="layout"><div class="panel"><div class="dialogue" id="dialogue"><div class="portrait" id="portrait">🧑‍🔧</div><div><strong id="guide">Tavi the Inventor</strong><p id="line">The workshop is a mess. Let's get this message organized.</p></div></div><div class="task" id="task">Mission: Select all the text in the document.</div><div class="window"><div class="windowbar" id="tabTitle">Workshop Notes · Document</div><div id="tabStrip" class="tabStrip" hidden></div><div id="portalControls" class="portalControls" hidden><span>Simulated browser keys</span><button type="button" id="newTabKey">Ctrl + T</button><button type="button" id="nextTabKey">Ctrl + Tab</button><button type="button" id="previousTabKey">Ctrl + Shift + Tab</button></div><div class="doc"><h3 id="docTitle">A message for the Rescue Crew</h3><div id="editor" class="edit" contenteditable="true" role="textbox" aria-label="Document text" spellcheck="false">The crystal key is hidden beneath the old bridge.</div><div id="findWrap" class="answerWrap" hidden><h3>Find</h3><input id="findInput" aria-label="Find text" placeholder="Search this document"></div><div id="answerWrap" class="answerWrap" hidden><h3 id="answerHeading">Updated warning</h3><div id="answerBox" class="edit" contenteditable="true" role="textbox" aria-label="Updated warning answer" spellcheck="false"></div></div><div id="printPreview" class="printPreview" hidden>Print preview · Ready to print</div></div></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions"><button class="primary" id="check">Check mission</button><button id="hint">Show a hint</button><button id="reset">Reset</button><button class="gold" id="next" hidden>Next mission →</button></div></div><aside class="side"><div class="panel" id="shortcutPanel"><div class="eyebrow">Shortcut tool</div><div class="shortcut" id="shortcut">Ctrl + A</div><div id="meaning">Select all</div><div id="keys" class="keys"><span class="key">Ctrl</span><span class="key">A</span></div><div id="supportText" class="hint">Press both keys together while the document is active.</div></div><div class="panel"><div class="eyebrow">Mission progress</div><div class="meter"><div><b id="missionNo">1</b><small>Mission</small></div><div><b id="earned">0</b><small>Stars</small></div><div><b id="done">0/4</b><small>Done</small></div></div><div class="bar"><i id="progress"></i></div></div><div id="hintText" class="panel hintText" hidden></div></aside></div></section>
+<section id="mission" class="screen"><div class="missionhead"><div><div class="eyebrow" id="regionLabel">Region 1 · The Workshop</div><h2 id="missionTitle">The scattered message</h2></div><button id="mapBack">← Kingdom map</button></div><div class="layout"><div class="panel"><div class="dialogue" id="dialogue"><div class="portrait" id="portrait">🧑‍🔧</div><div><strong id="guide">Tavi the Inventor</strong><p id="line">The workshop is a mess. Let's get this message organized.</p></div></div><div class="task" id="task">Mission: Select all the text in the document.</div><div class="window"><div class="windowbar" id="tabTitle">Workshop Notes · Document</div><div id="tabStrip" class="tabStrip" hidden></div><div id="portalControls" class="portalControls" hidden><span>Simulated browser keys</span><button type="button" id="newTabKey">Ctrl + T</button><button type="button" id="nextTabKey">Ctrl + Tab</button><button type="button" id="previousTabKey">Ctrl + Shift + Tab</button></div><div class="doc"><h3 id="docTitle">A message for the Rescue Crew</h3><div id="editor" class="edit" contenteditable="true" role="textbox" aria-label="Document text" spellcheck="false">The crystal key is hidden beneath the old bridge.</div><div id="findWrap" class="answerWrap" hidden><h3>Find</h3><input id="findInput" aria-label="Find text" placeholder="Search this document"></div><div id="answerWrap" class="answerWrap" hidden><h3 id="answerHeading">Updated warning</h3><div id="answerBox" class="edit" contenteditable="true" role="textbox" aria-label="Updated warning answer" spellcheck="false"></div></div><div id="printPreview" class="printPreview" hidden>Print preview · Ready to print</div></div></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions"><button class="primary" id="check">Check mission</button><button id="hint">Show a hint</button><button id="reset">Reset</button><button class="gold" id="next" hidden>Next mission →</button></div></div><aside class="side"><button id="shortcutToggle" type="button" hidden>Show shortcut tool</button><div class="panel" id="shortcutPanel"><div class="eyebrow">Shortcut tool</div><div class="shortcut" id="shortcut">Ctrl + A</div><div id="meaning">Select all</div><div id="keys" class="keys"><span class="key">Ctrl</span><span class="key">A</span></div><div id="supportText" class="hint">Press both keys together while the document is active.</div></div><div class="panel"><div class="eyebrow">Mission progress</div><div class="meter"><div><b id="missionNo">1</b><small>Mission</small></div><div><b id="earned">0</b><small>Stars</small></div><div><b id="done">0/4</b><small>Done</small></div></div><div class="bar"><i id="progress"></i></div></div><div id="hintText" class="panel hintText" hidden></div></aside></div></section>
 <section id="complete" class="screen"><div class="panel complete"><div class="trophy">🏆</div><div class="eyebrow">Workshop restored</div><h2>A great start, <span id="winner">Adventurer</span>!</h2><p id="completeText">You've restored the Workshop.</p><div style="font-size:30px;color:var(--gold)">⭐ ⭐ ⭐</div><button class="primary" id="returnMap">Return to kingdom map</button></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
@@ -192,24 +192,24 @@ step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctr
 ],{answer:true,answerTitle:"Transmission confirmation",dictation:true,find:true,line:"Every skill is needed for the final restoration. The Royal Beacon is waiting.",portrait:"👑",guide:"The Archivist"});
 const counts=regions.map((r,i)=>missions.filter(m=>m.region===i).length);
 const $state={};
-let student="",profileKey="",support="standard",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
+let student="",profileKey="",support="guided",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
 try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
-function persistLocal(){if(!profileKey)return;localProfiles[profileKey]={name:student,support,stars,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}
+function persistLocal(){if(!profileKey)return;localProfiles[profileKey]={name:student,stars,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}
 async function saveProfile(){if(!profileKey)return;const row={student_key:profileKey,student_name:student,support,stars,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
 async function loadProfile(name){
  student=name;profileKey=keyFor(name);
- const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,support,stars,completed_missions").eq("student_key",profileKey).maybeSingle();
+ const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,stars,completed_missions").eq("student_key",profileKey).maybeSingle();
  if(error)throw error;
- if(data){support=data.support||"standard";stars=Number(data.stars)||0;done=new Set(Array.isArray(data.completed_missions)?data.completed_missions:[])}
+ if(data){stars=Number(data.stars)||0;done=new Set(Array.isArray(data.completed_missions)?data.completed_missions:[])}
  else{
   let old=localProfiles[profileKey];
   if(!old){try{const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(keyFor(legacy.name||"")===profileKey)old=legacy}catch(e){}}
-  support=old?.support||$("support").value||"standard";stars=Number(old?.stars)||0;done=new Set(old?.done||[]);
+  stars=Number(old?.stars)||0;done=new Set(old?.done||[]);
   await saveProfile();
  }
- $("support").value=support;stats();persistLocal();
+ support="guided";stats();persistLocal();
 }
 function stats(){
  $("stars").textContent=stars;$("rank").textContent=stars>=45?"Keyboard Guardian":stars>=25?"Signal Master":stars>=12?"Operator":"Recruit";
@@ -258,13 +258,13 @@ function loadChapterIntro(){
 }
 function freshState(){
  state={selectAll:false,copied:"",cut:"",undo:0,redo:0,find:0,tabs:1,activeTab:0,zoom:0,font:0,print:0,dictation:0};
- clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;
+ clipboard="";undo=[];redo=[];stepIndex=0;stepAttempts=0;hintUsed=false;passed=false;
 }
 function readState(){return JSON.stringify([$ ("editor").innerHTML,$("answerBox").innerHTML])}
 function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState()}
 function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}}
 function load(){
- introMode=false;$("mapBack").textContent="← Kingdom map";const m=missions[current];freshState();
+ introMode=false;$("mapBack").textContent="← Kingdom map";const m=missions[current];support=m.region===0?"guided":m.region<=2?"standard":"challenge";freshState();
  $("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];
  $("portrait").textContent=m.portrait||regions[m.region][4];$("guide").textContent=m.guide||regions[m.region][3];$("line").textContent=m.line||regions[m.region][5];
  $("task").textContent=m.steps[0].task;$("missionNo").textContent=(current+1)+"/"+missions.length;
@@ -278,7 +278,7 @@ function load(){
  $("check").hidden=false;$("hint").hidden=false;$("reset").hidden=false;$("next").hidden=true;
  $("shortcut").textContent=m.shortcut;$("meaning").textContent=m.meaning;$("keys").innerHTML="";
  m.shortcut.split(" / ").forEach(part=>{part.split(" + ").forEach((k,i)=>{if(i){let plus=document.createElement("span");plus.textContent="+";$("keys").appendChild(plus)}let s=document.createElement("span");s.className="key";s.textContent=k;$("keys").appendChild(s)})});
- $("shortcutPanel").hidden=support!=="guided";$("supportText").textContent="Use the shortcut while the document is active.";
+ $("shortcutPanel").hidden=support!=="guided";$("shortcutToggle").hidden=support==="guided";$("shortcutToggle").textContent="Show shortcut tool";$("hint").textContent=support==="challenge"?"Need a hint?":"Show a hint";$("hint").disabled=support==="challenge";$("supportText").textContent="Use the shortcut while the document is active.";
  $("mapBack").textContent="← Kingdom map";stats();$("editor").focus();
 }
 function next(){
@@ -286,7 +286,7 @@ function next(){
  if(current+1<missions.length&&missions[current+1].region===activeRegion){current++;load()}else openRegion(activeRegion);
 }
 async function completeMission(){
- passed=true;let first=!done.has(current),earned=first?(support==="guided"||hintUsed?1:2):0;
+ passed=true;let first=!done.has(current),earned=first?(hintUsed?1:2):0;
  if(first){stars+=earned;done.add(current)}
  try{await saveProfile();setText("feedback",first?"Mission complete! You earned "+earned+" star"+(earned===1?"":"s")+".":"Mission complete!");$("feedback").className="feedback good"}
  catch(e){setText("feedback","Mission complete, but saving failed. Check the connection and try again.");$("feedback").className="feedback bad";console.error(e)}
@@ -295,10 +295,10 @@ async function completeMission(){
 function checkStep(){
  if(passed)return;const m=missions[current],s=m.steps[stepIndex];
  if(s.check()){
-  stepIndex++;
+  stepIndex++;stepAttempts=0;$("hint").disabled=support==="challenge";
   if(stepIndex>=m.steps.length){completeMission();return}
   $("task").textContent=m.steps[stepIndex].task;$("feedback").textContent="Step complete!";$("feedback").className="feedback good";
- }else{$("feedback").textContent="Not quite yet. Try again, or use a hint.";$("feedback").className="feedback bad"}
+ }else{stepAttempts++;if(support==="challenge")$("hint").disabled=false;$("feedback").textContent="Not quite yet. Try again, or use a hint.";$("feedback").className="feedback bad"}
 }
 function showHint(){hintUsed=true;$("hintText").textContent=missions[current].steps[stepIndex].hint;$("hintText").hidden=false}
 function updateZoom(delta){state.zoom+=delta;state.zoom=Math.max(-2,Math.min(4,state.zoom));$("editor").style.zoom=String(Math.pow(1.15,state.zoom));}
@@ -331,7 +331,7 @@ function trackInput(){if(passed)return;const now=readState();if(now!==lastState)
 $("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
-$("check").onclick=checkStep;$("hint").onclick=showHint;$("reset").onclick=()=>load();$("next").onclick=next;
+$("check").onclick=checkStep;$("hint").onclick=showHint;$("shortcutToggle").onclick=()=>{const panel=$("shortcutPanel");panel.hidden=!panel.hidden;$("shortcutToggle").textContent=panel.hidden?"Show shortcut tool":"Hide shortcut tool"};$("reset").onclick=()=>load();$("next").onclick=next;
 $("mapBack").onclick=()=>{if(introMode){introMode=false;openRegion(activeRegion)}else openRegion(activeRegion)};
 $("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};
 $("enter").onclick=async()=>{
@@ -341,7 +341,7 @@ $("enter").onclick=async()=>{
  finally{$("enter").disabled=false}
 };
 function startAdventure(){let nextMission=missions.findIndex((m,i)=>!done.has(i));if(nextMission<0){openRegion(6);return}activeRegion=missions[nextMission].region;screen("mission");current=nextMission;load()}
-$("support").addEventListener("change",async()=>{if(profileKey){support=$("support").value;try{await saveProfile()}catch(e){console.error(e)}}});
+
 async function loadStudentChoices(){
  const select=$("student");
  const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name").order("student_name",{ascending:true});
