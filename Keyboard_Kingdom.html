@@ -326,6 +326,7 @@ function handleShortcut(e){
  if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t;checkStep(true)}else checkStep(true);return}
  if(ctrl&&key==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();clipboard=t;state.cut=t;s.deleteFromDocument();recordUndo();trackInput();checkStep(true)}else checkStep(true);return}
  if(ctrl&&key==="v"){e.preventDefault();if(clipboard){insertClipboard(target);checkStep(true)}else checkStep(true);return}
+ if(ctrl||search)checkStep(true);
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
