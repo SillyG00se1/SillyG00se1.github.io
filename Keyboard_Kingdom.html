@@ -465,7 +465,7 @@ function load(){
  const labels={"Ctrl + A":"Select","Ctrl + C":"Copy","Ctrl + V":"Paste","Ctrl + X":"Cut","Ctrl + F":"Find","Search + D":"Dictation","Ctrl + T":"New tab","Ctrl + Tab":"Next tab","Ctrl + Shift + Tab":"Previous tab","Ctrl + +":"Zoom in","Ctrl + -":"Zoom out","Ctrl + Z":"Undo","Ctrl + Y":"Redo"};
  $("shortcutHints").innerHTML="";
  if(support!=="challenge"){
-  chapterGuides[m.region].split("\\n").forEach(line=>{
+  chapterGuides[m.region].split("\n").forEach(line=>{
    const row=document.createElement("div");row.className="shortcutHint";
    row.textContent=line;row.style.fontWeight="800";$("shortcutHints").appendChild(row);
   });
