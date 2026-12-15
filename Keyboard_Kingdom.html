@@ -352,10 +352,22 @@ $("check").onclick=checkStep;$("hint").onclick=showHint;$("shortcutToggle").oncl
 $("mapBack").onclick=()=>{openRegion(activeRegion)};
 $("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};
 $("enter").onclick=async()=>{
- const selected=$("student").value;const name=selected==="__new__"?$("newStudent").value.trim():selected;if(!name){alert("Choose a student or enter a new name.");return}$("enter").disabled=true;
- try{await loadProfile(name);await loadStudentChoices();$("student").value=name;$("newStudent").hidden=true;map();startAdventure()}
- catch(e){alert("Could not load this student's progress from the database. Please check the connection and try again.");console.error(e)}
- finally{$("enter").disabled=false}
+ const selected=$("student").value;
+ const name=selected==="__new__"?$("newStudent").value.trim():selected;
+ if(!name){alert("Choose a student or enter a new name.");return}
+ $("enter").disabled=true;
+ try{
+  await loadProfile(name);
+  await loadStudentChoices();
+  let option=[...$("student").options].find(o=>keyFor(o.value)===keyFor(name));
+  if(!option){option=new Option(name,name);$("student").add(option)}
+  $("student").value=option.value;
+  $("newStudent").value="";$("newStudent").hidden=true;
+  map();startAdventure();
+ }catch(e){
+  alert("Could not load or create this student's profile. No existing student progress was deleted. Please check the connection and try again.");
+  console.error(e)
+ }finally{$("enter").disabled=false}
 };
 function startAdventure(){let nextMission=missions.findIndex((m,i)=>!done.has(i));if(nextMission<0){map();screen("home");return}activeRegion=missions[nextMission].region;loadChapterIntro()}
 
