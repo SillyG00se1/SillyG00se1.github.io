@@ -145,12 +145,13 @@ step("Click the simulated Ctrl+T key.","A second portal opens.",()=>state.tabs>=
 step("Click the simulated Ctrl+Shift+Tab key.","Return to the first portal.",()=>state.activeTab===0),
 step("Select and copy the destination code.","Select all with Ctrl+A, then Ctrl+C.",()=>state.copied==="Destination code: BEACON-7.")
 ],{tabs:true,line:"The portal code must reach the command center.",portrait:"🤖",guide:"Byte the Robot"});
-add(4,"The portal network","Open two portals, move between them, then paste the destination code.","Ctrl + T / Ctrl + Tab / Ctrl + V","Multi-step portal route","",[
+add(4,"The portal network","Open two portals, move between them, then copy and paste the destination code.","Ctrl + T / Ctrl + Tab / Ctrl + A / Ctrl + C / Ctrl + V","Multi-step portal route","Destination code: BEACON-7.",[
 step("Click the simulated Ctrl+T key twice.","Two more portals open.",()=>state.tabs>=3),
 step("Click the simulated Ctrl+Tab key twice.","Move to the second portal.",()=>state.activeTab===1),
 step("Click the simulated Ctrl+Shift+Tab key.","Return to the first portal.",()=>state.activeTab===0),
-step("Paste the portal code into the blank route card.","Click the blank document and press Ctrl+V.",()=>normalize($("editor").innerText)==="Destination code: BEACON-7.")
-],{tabs:true,line:"The portal network is stable. Send the code.",portrait:"🤖",guide:"Byte the Robot"});
+step("Select and copy the destination code.","Click the document, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&state.copied==="Destination code: BEACON-7."),
+step("Paste the portal code into the blank route card.","Click the route card and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Destination code: BEACON-7.")
+],{tabs:true,answer:true,answerTitle:"Command route card",answerPlaceholder:"Paste the destination code here.",line:"The portal network is stable. Send the code.",portrait:"🤖",guide:"Byte the Robot"});
 
 add(5,"Make the instructions easier to read","Zoom in on the page with Ctrl and +.","Ctrl + +","Zoom in","Royal Beacon restoration instructions.",[
 step("Zoom in with Ctrl and +.","Press Ctrl and + (or Ctrl and =).",()=>state.zoom>0)
@@ -190,10 +191,11 @@ step("Undo the change.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="
 step("Redo the change.","Press Ctrl+Shift+Z or Ctrl+Y.",()=>normalize($("editor").innerText)==="Beacon status: ON."&&state.redo>0),
 step("Copy the restored status.","Press Ctrl+A, then Ctrl+C.",()=>state.copied==="Beacon status: ON.")
 ],{line:"Byte verifies the beacon's final setting.",portrait:"🤖",guide:"Byte the Robot"});
-add(6,"Send the restoration code","Paste the restored status and use dictation to confirm it.","Ctrl + V / Search + D","Paste and dictation","",[
-step("Paste the restored beacon status.","Click the document and press Ctrl+V.",()=>normalize($("editor").innerText)==="Beacon status: ON."),
-step("Start dictation with Search+D.","Press Search+D.",()=>state.dictation>0),
-step("Type BEACON ONLINE in the confirmation box.","Enter BEACON ONLINE in the answer box.",()=>normalize($("answerBox").innerText).toUpperCase()==="BEACON ONLINE")
+add(6,"Send the restoration code","Copy the restored status, paste it into the confirmation box, then use dictation.","Ctrl + A / Ctrl + C / Ctrl + V / Search + D","Copy, paste, and dictation","Beacon status: ON.",[
+step("Select and copy the restored beacon status.","Click the status, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()==="Beacon status: ON."&&state.copied==="Beacon status: ON."),
+step("Paste the status into the confirmation box.","Click the blank confirmation box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Beacon status: ON."),
+step("Start dictation with Search+D.","Press Search+D to open the dictation field.",()=>state.dictation>0),
+step("Type BEACON ONLINE in the confirmation box.","Enter BEACON ONLINE in the dictation field.",()=>normalize($("answerBox").innerText).toUpperCase()==="BEACON ONLINE")
 ],{answer:true,answerTitle:"Crew confirmation",dictation:true,line:"Send the final confirmation to the whole crew.",portrait:"🤖",guide:"Byte the Robot"});
 add(6,"The Royal Beacon","Complete the full restoration sequence using every shortcut skill.","Ctrl + A / Ctrl + C / Ctrl + V / Ctrl + F / Ctrl + + / Search + D","Final multi-skill mission","The Royal Beacon carries the original signal.",[
 step("Select and copy the complete original message.","Press Ctrl+A, then Ctrl+C.",()=>state.copied==="The Royal Beacon carries the original signal."),
@@ -203,8 +205,9 @@ step("Paste the copied message into the transmission box.","Click the answer box
 step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctrl+A, type BEACON RESTORED, and start Search+D to complete the dictation step.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Transmission confirmation",dictation:true,find:true,line:"Every skill is needed for the final restoration. The Royal Beacon is waiting.",portrait:"👑",guide:"The Archivist"});
 
-/* Expanded campaign: each chapter now contains ten lessons. The task wording
-   deliberately moves from named shortcuts to independent multi-step directions. */
+/* DATA SAFETY: completed_missions stores numeric positions in this array.
+   Never reorder or insert lessons before existing entries; append new lessons
+   only. Chapter navigation filters by region, so source order stays stable. */
 add(0,"Mark the key phrase","Select and copy the words “beneath the old bridge.”","Ctrl + C","Copy selected text","The crystal key is hidden beneath the old bridge.",[
  step("Select only “beneath the old bridge” and copy it with Ctrl+C.","Highlight only those words in the message, then press Ctrl+C. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."),
  step("Copy the selected phrase with Ctrl+C.","Keep the phrase selected and press Ctrl+C.",()=>state.copied==="beneath the old bridge.")
@@ -278,7 +281,7 @@ add(3,"Search the archive index","Find the word EASTERN in the record.","Ctrl + 
 ],{find:true,line:"The archive is vast. The Archivist shows you how to search its index.",portrait:"📚",guide:"The Archivist"});
 add(3,"Find the matching record","Search for BEACON and select the sentence that names its location.","Ctrl + F","Find and select","The workshop stores tools. The beacon rests beneath the eastern tower.",[
  step("Find BEACON.","Search the record for BEACON.",()=>state.find>0&&normalize($("findInput").value).toLowerCase()==="beacon"),
- step("Select the sentence that gives its location and copy it with Ctrl+C.","Highlight “The beacon rests beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The beacon rests beneath the eastern tower.")
+ step("Select the sentence that gives its location and copy it with Ctrl+C.","Highlight “The beacon rests beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The beacon rests beneath the eastern tower."&&state.copied==="The beacon rests beneath the eastern tower.")
 ],{find:true,line:"A search result points to a sentence that must be copied into evidence.",portrait:"📚",guide:"The Archivist"});
 add(3,"Copy the source line","Copy the selected source line into the evidence box.","Ctrl + C / Ctrl + V","Copy and paste","Source record: The beacon rests beneath the eastern tower.",[
  step("Select the source line, copy it, and paste it into the evidence box.","Keep the original record unchanged.",()=>state.copied==="Source record: The beacon rests beneath the eastern tower."&&normalize($("answerBox").innerText)==="Source record: The beacon rests beneath the eastern tower.")
@@ -364,27 +367,27 @@ add(6,"Restore the Royal Beacon","Use the evidence and route to complete the res
  step("Confirm BEACON RESTORED in the dictation field.","Use Search+D, then enter BEACON RESTORED.",()=>state.dictation>0&&normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Royal Beacon transmission",find:true,dictation:true,line:"The Static fades. Tavi, Rin, Byte, and the Archivist watch as the Royal Beacon shines again. The Kingdom's messages are safe because you can now find, move, restore, and share information independently.",portrait:"👑",guide:"The Archivist"});
 
-const counts=regions.map((r,i)=>missions.filter(m=>m.region===i).length);
-const $state={};
-let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,stepAttempts=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
+let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,lastInputAt=0,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
 try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function routeText(value){return String(value||"").trim().replace(/^[“”"'‘’]+|[“”"'‘’]+$/g,"").replace(/[.,;:!?]+$/g,"").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
-function persistLocal(){if(!profileKey)return;localProfiles[profileKey]={name:student,stars,lifetimeStars,purchases,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}
-async function saveProfile(){if(!profileKey)return;const row={student_key:profileKey,student_name:student,support,stars,lifetime_stars:lifetimeStars,purchases,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
+function persistLocal(){if(!profileKey)return;try{localProfiles[profileKey]={name:student,stars,lifetimeStars,purchases,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}catch(e){console.warn("Local profile cache could not be updated; cloud save remains authoritative.",e)}}
+async function saveProfile(){if(!profileKey)throw new Error("No active student profile.");const row={student_key:profileKey,student_name:student,support,stars,lifetime_stars:lifetimeStars,purchases,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
+function normalizeDone(values){return new Set((Array.isArray(values)?values:[]).map(v=>Number(v)).filter(v=>Number.isInteger(v)&&v>=0&&v<missions.length))}
 async function loadProfile(name){
- student=name;profileKey=keyFor(name);
- const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,stars,lifetime_stars,purchases,completed_missions").eq("student_key",profileKey).maybeSingle();
+ const nextKey=keyFor(name);
+ const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,stars,lifetime_stars,purchases,completed_missions").eq("student_key",nextKey).maybeSingle();
  if(error)throw error;
- if(data){stars=Number(data.stars)||0;lifetimeStars=Math.max(stars,Number(data.lifetime_stars)||0);purchases=Array.isArray(data.purchases)?data.purchases:[];done=new Set(Array.isArray(data.completed_missions)?data.completed_missions:[])}
- else{
-  let old=localProfiles[profileKey];
-  if(!old){try{const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(keyFor(legacy.name||"")===profileKey)old=legacy}catch(e){}}
-  stars=Number(old?.stars)||0;lifetimeStars=Math.max(stars,Number(old?.lifetimeStars)||0);purchases=Array.isArray(old?.purchases)?old.purchases:[];done=new Set(old?.done||[]);
-  await saveProfile();
- }
- support="guided";stats();persistLocal();
+ let old=localProfiles[nextKey];
+ if(!old){try{const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(keyFor(legacy.name||"")===nextKey)old=legacy}catch(e){}}
+ const previous={student,profileKey,support,stars,lifetimeStars,purchases,done};
+ student=data?.student_name||name;profileKey=nextKey;
+ if(data){stars=Number(data.stars)||0;lifetimeStars=Math.max(stars,Number(data.lifetime_stars)||0);purchases=Array.isArray(data.purchases)?data.purchases:[];done=normalizeDone(data.completed_missions)}
+ else{stars=Number(old?.stars)||0;lifetimeStars=Math.max(stars,Number(old?.lifetimeStars)||0);purchases=Array.isArray(old?.purchases)?old.purchases:[];done=normalizeDone(old?.done)}
+ support="guided";pendingProfileSave=false;pendingRankUp=null;
+ if(!data){try{await saveProfile()}catch(e){student=previous.student;profileKey=previous.profileKey;support=previous.support;stars=previous.stars;lifetimeStars=previous.lifetimeStars;purchases=previous.purchases;done=previous.done;stats();throw e}}
+ stats();persistLocal();
 }
 const ranks=[{name:"Recruit",threshold:0,icon:"🛡️"},{name:"Operator",threshold:12,icon:"⌨️"},{name:"Signal Master",threshold:25,icon:"📡"},{name:"Keyboard Guardian",threshold:45,icon:"👑"}];
 function rankFor(total){return [...ranks].reverse().find(r=>total>=r.threshold)||ranks[0]}
