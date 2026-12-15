@@ -39,6 +39,14 @@ const regions=[
 ["👑","The Royal Command Center","Restore the Signal","The Archivist","📚","At the Royal Command Center, the crew discovers the Static's source: the Royal Beacon has been forced offline and its authorization hidden. Use every skill from the journey to verify the original signal, restore the approved settings, and send the final confirmation. When the beacon shines again, the kingdom's messages will be safe."]
 ];
 let missions=[];
+/* FUTURE LESSON-AUTHORING GUARDRAILS
+   - completed_missions stores array indexes: never reorder existing add() calls; append only.
+   - A task must name the real action (e.g. select AND cut/copy); mouse selection alone does not advance.
+   - Its check must verify the resulting state (copied text, cut text/source removal, pasted destination, etc.).
+   - Do not split one action into duplicate selection/copy or selection/cut steps.
+   - checkStep advances exactly one validated step per action; do not restore auto-skip loops.
+   - Undo-only lessons seed initialUndo; redo-only lessons seed initialRedo.
+*/
 function add(region,title,task,shortcut,meaning,doc,steps,extra={}){missions.push({region,title,task,shortcut,meaning,doc,steps,...extra})}
 const step=(task,hint,check)=>({task,hint,check});
 add(0,"The scattered message","Select all the text.","Ctrl + A","Select all","The crystal key is hidden beneath the old bridge.",[
@@ -453,6 +461,7 @@ function load(){
  
  $("editor").innerText=m.doc;$("editor").contentEditable=m.lockedEditor?"false":"true";$("editor").tabIndex=m.lockedEditor?0:-1;$("editor").classList.toggle("no-placeholder",!m.doc);
  $("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Answer";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste your answer here.";$("answerBox").contentEditable="true";
+ // Seed the correct history stack for lessons that begin mid-edit.
  if(m.initialUndo)undo.push(JSON.stringify([m.initialUndo,""]));if(m.initialRedo)redo.push(JSON.stringify([m.initialRedo,""]));lastState=readState();
  $("findWrap").hidden=!m.find;$("findInput").value="";
  $("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=!m.tabs;$("tabStrip").innerHTML="";$("editor").style.fontSize="27px";$("editor").style.zoom="1";
@@ -587,6 +596,7 @@ function handleShortcut(e){
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
+// Group continuous typing/deletion until a click, navigation key, paste, or shortcut boundary; no short timeout, so switch users can pause.
 function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const typing=["insertText","deleteContentBackward","deleteContentForward"].includes(e.inputType),sameGroup=typing&&inputGroupTarget===e.currentTarget;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;state.undo=0;state.redo=0;state.selectAll=false}checkStep(e.inputType==="insertFromPaste")}
 document.addEventListener("keydown",handleShortcut,true);
 ["editor","answerBox"].forEach(id=>{const el=$(id);el.addEventListener("mousedown",()=>{inputGroupTarget=null});el.addEventListener("blur",()=>{inputGroupTarget=null})});
