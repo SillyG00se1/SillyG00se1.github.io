@@ -234,7 +234,7 @@ function openRegion(i){activeRegion=i;renderMissionMap();$("regionTitle").textCo
 function renderMissionMap(){
  let box=$("missionMap");box.innerHTML="";
  let intro=document.createElement("button");intro.className="map-node";intro.innerHTML="<span class='symbol'>📜</span><strong>Chapter Introduction</strong><small>"+regions[activeRegion][2]+"</small>";intro.onclick=loadChapterIntro;box.appendChild(intro);
- missions.forEach((m,i)=>{if(m.region!==activeRegion)return;let b=document.createElement("button");b.className="map-node";b.innerHTML="<span class='symbol'>"+(done.has(i)?"⭐":"☆")+"</span><strong>"+m.title+"</strong><small>"+(done.has(i)?"Completed · Replay":"Mission "+(missions.filter((x,j)=>x.region===activeRegion&&j<=i).length))+"</small>";b.onclick=()=>{current=i;introMode=false;load()};box.appendChild(b)});
+ missions.forEach((m,i)=>{if(m.region!==activeRegion)return;let b=document.createElement("button");b.type="button";b.className="map-node lesson-node";b.setAttribute("aria-label",(done.has(i)?"Replay ":"Start ")+m.title);b.innerHTML="<span class='symbol'>"+(done.has(i)?"⭐":"☆")+"</span><strong>"+m.title+"</strong><small>"+(done.has(i)?"Replay lesson":"Mission "+(missions.filter((x,j)=>x.region===activeRegion&&j<=i).length))+"</small>";b.addEventListener("click",()=>{current=i;introMode=false;load()});box.appendChild(b)});
 }
 function setText(id,v){$(id).textContent=v}
 function loadChapterIntro(){
@@ -288,7 +288,7 @@ function load(){
   row.appendChild(keys);$("shortcutHints").appendChild(row);
  });
  $("shortcutPanel").hidden=support!=="guided";$("shortcutToggle").hidden=support==="guided";$("shortcutToggle").textContent="Show shortcut tool";$("hint").textContent="Show a hint";$("hint").disabled=false;
- $("mapBack").textContent="← Kingdom map";stats();$("editor").focus();
+ $("mapBack").textContent=done.has(current)?"← Replay lessons":"← Kingdom map";stats();$("editor").focus();
 }
 function next(){
  if(introMode){introMode=false;current=missions.findIndex((m,i)=>m.region===activeRegion&&!done.has(i));if(current<0){if(activeRegion+1<regions.length){activeRegion++;loadChapterIntro()}else{map();screen("home")}return}load();return}
@@ -349,7 +349,7 @@ $("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventLi
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",checkStep);
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
 $("check").onclick=checkStep;$("hint").onclick=showHint;$("shortcutToggle").onclick=()=>{const panel=$("shortcutPanel");panel.hidden=!panel.hidden;$("shortcutToggle").textContent=panel.hidden?"Show shortcut tool":"Hide shortcut tool"};$("reset").onclick=()=>load();$("next").onclick=next;
-$("mapBack").onclick=()=>{if(introMode){introMode=false;openRegion(activeRegion)}else openRegion(activeRegion)};
+$("mapBack").onclick=()=>{openRegion(activeRegion)};
 $("regionBack").onclick=()=>{map();screen("home")};$("returnMap").onclick=()=>{map();screen("home")};
 $("enter").onclick=async()=>{
  const selected=$("student").value;const name=selected==="__new__"?$("newStudent").value.trim():selected;if(!name){alert("Choose a student or enter a new name.");return}$("enter").disabled=true;
