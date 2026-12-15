@@ -273,7 +273,7 @@ function load(){
  $("tabTitle").textContent=regions[m.region][1]+" · Document";$("docTitle").textContent=m.answer?"Mission document":"A message for the Rescue Crew";
  $("editor").innerText=m.doc;$("editor").contentEditable=m.lockedEditor?"false":"true";$("editor").tabIndex=m.lockedEditor?0:-1;$("editor").classList.toggle("no-placeholder",!m.doc);
  $("answerWrap").hidden=!m.answer;$("answerHeading").textContent=m.answerTitle||"Answer";$("answerBox").innerText="";$("answerBox").dataset.placeholder=m.answerPlaceholder||"Paste your answer here.";$("answerBox").contentEditable="true";
- if(m.initialUndo){undo.push(JSON.stringify(["Delivery destination: East Gate.",""]))}lastState=readState();
+ if(m.initialUndo){undo.push(JSON.stringify([m.initialUndo,""]))}lastState=readState();
  $("findWrap").hidden=!m.find;$("findInput").value="";
  $("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=!m.tabs;$("tabStrip").innerHTML="";$("editor").style.fontSize="19px";$("editor").style.zoom="1";
  $("hintText").hidden=true;$("feedback").textContent="";$("feedback").className="feedback";
@@ -322,7 +322,7 @@ function insertClipboard(target){
 let pendingShortcutCheck=false;
 function handleShortcut(e){
  if(passed)return;
- const target=e.currentTarget,key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
+ if(!$("mission").classList.contains("active")||introMode)return;\n  const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):$("editor"),key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
  if(ctrl&&!["control","shift","alt","meta"].includes(key))pendingShortcutCheck=true;
  const search=e.metaKey&&!e.ctrlKey;
  if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
@@ -342,7 +342,7 @@ function handleShortcut(e){
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
 function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(let i=0;i<state.tabs;i++){let b=document.createElement("span");b.className="tab"+(i===state.activeTab?" activeTab":"");b.textContent="Portal "+(i+1);$("tabStrip").appendChild(b)}}
 function trackInput(){if(passed)return;const now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}checkStep()}
-$("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
+document.addEventListener("keydown",handleShortcut,true);
  let shortcutPasteChecked=false;
  function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck||passed)return;pendingShortcutCheck=false;checkStep(true)}
  document.addEventListener("keyup",checkReleasedShortcut,true);
