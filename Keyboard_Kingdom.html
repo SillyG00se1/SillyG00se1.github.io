@@ -314,15 +314,15 @@ function handleShortcut(e){
  if(passed)return;const target=e.currentTarget,key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
  const search=e.metaKey&&!e.ctrlKey;
  if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";checkStep(true);return}
- if(ctrl&&key==="+"||ctrl&&key==="="||ctrl&&key==="add"){e.preventDefault();updateZoom(1);checkStep();return}
- if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);checkStep();return}
- if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);checkStep();return}
- if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);checkStep();return}
- if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;checkStep();return}
-  if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();checkStep();return}
- if(ctrl&&key==="z"&&!shift){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;checkStep();return}}
- if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;checkStep();return}}
- if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let s=getSelection();s.removeAllRanges();s.addRange(r);state.selectAll=true;checkStep();return}
+ if(ctrl&&key==="+"||ctrl&&key==="="||ctrl&&key==="add"){e.preventDefault();updateZoom(1);checkStep(true);return}
+ if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);checkStep(true);return}
+ if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);checkStep(true);return}
+ if(ctrl&&shift&&(key===","||key==="<"||e.code==="Comma")){e.preventDefault();updateFont(-1);checkStep(true);return}
+ if(ctrl&&key==="p"){e.preventDefault();state.print++;$("printPreview").hidden=false;checkStep(true);return}
+  if(ctrl&&key==="f"){e.preventDefault();state.find++;$("findWrap").hidden=false;$("findInput").focus();checkStep(true);return}
+ if(ctrl&&key==="z"&&!shift){e.preventDefault();if(undo.length){redo.push(readState());restoreState(undo.pop());state.undo++;checkStep(true);return}}
+ if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++;checkStep(true);return}}
+ if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let s=getSelection();s.removeAllRanges();s.addRange(r);state.selectAll=true;checkStep(true);return}
  if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t;checkStep(true)}else checkStep(true);return}
  if(ctrl&&key==="x"){let s=getSelection(),t=s.toString();if(t){e.preventDefault();clipboard=t;state.cut=t;s.deleteFromDocument();recordUndo();trackInput();checkStep(true)}else checkStep(true);return}
  if(ctrl&&key==="v"){e.preventDefault();if(clipboard){insertClipboard(target);checkStep(true)}else checkStep(true);return}
