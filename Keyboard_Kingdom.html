@@ -44,8 +44,7 @@ step("Copy the message with Ctrl+C.","Keep the message selected and press Ctrl+C
 step("Paste it into the delivery note with Ctrl+V.","Click the blank delivery note and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Meet the Rescue Crew at the north gate at sunset.")
 ],{answer:true,answerTitle:"Delivery note",answerPlaceholder:"Paste the message here.",line:"Byte has prepared a blank delivery note.",portrait:"🤖",guide:"Byte the Robot"});
 add(0,"Move the warning","Cut the warning and paste it into the answer box.","Ctrl + X / Ctrl + V","Cut and paste","The north gate is open. The river bridge is closed.",[
-step("Select only “The river bridge is closed.”","Select the warning sentence, not the first sentence.",()=>getSelection().toString().trim()==="The river bridge is closed."),
-step("Cut it with Ctrl+X.","Press Ctrl+X while the warning is selected.",()=>state.cut==="The river bridge is closed."&&!$("editor").innerText.includes("The river bridge is closed.")),
+step("Select only “The river bridge is closed.” and use Ctrl+X to cut it.","Highlight the warning sentence, not the first sentence, then press Ctrl+X.",()=>state.cut==="The river bridge is closed."&&!$("editor").innerText.includes("The river bridge is closed.")),
 step("Paste it into the answer box with Ctrl+V.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The river bridge is closed.")
 ],{answer:true,answerTitle:"Updated warning",line:"The Archivist needs one warning moved to the updated notice.",portrait:"📚",guide:"The Archivist"});
 
