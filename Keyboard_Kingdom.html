@@ -342,7 +342,7 @@ function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(
 function trackInput(){if(passed)return;const now=readState();if(now!==lastState){undo.push(lastState);if(undo.length>40)undo.shift();redo=[];lastState=now}checkStep()}
 $("editor").addEventListener("keydown",handleShortcut);$("answerBox").addEventListener("keydown",handleShortcut);
  let shortcutPasteChecked=false;
- function checkReleasedShortcut(e){if(passed)return;const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(e.ctrlKey||e.metaKey){if(shortcutPasteChecked){shortcutPasteChecked=false;return}checkStep(true)}}
+ function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;return}if(passed)return;if(e.ctrlKey||e.metaKey)checkStep(true)}
  document.addEventListener("keyup",checkReleasedShortcut);
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",checkStep);
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
