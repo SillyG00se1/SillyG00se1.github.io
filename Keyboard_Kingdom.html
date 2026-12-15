@@ -61,10 +61,10 @@ step("Paste it into the second scroll.","Click the answer box and press Ctrl+V."
 add(1,"Undo the wrong turn","The board shows the wrong destination. Undo the last change.","Ctrl + Z","Undo","Delivery destination: West Gate.",[
 step("Press Ctrl+Z to restore the previous route.","The destination was East Gate before the mistake. Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.undo>0)
 ],{line:"Rin caught the dispatch board changing the route without permission.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Delivery destination: East Gate."});
-add(1,"Redo the approved route","Undo the change, then redo it so the approved route is restored.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Delivery destination: West Gate.",[
-step("Undo the incorrect destination.","Press Ctrl+Z to restore East Gate.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.undo>0),
-step("Redo the destination change with Ctrl+Shift+Z.","Press Ctrl+Shift+Z to restore West Gate.",()=>normalize($("editor").innerText)==="Delivery destination: West Gate."&&state.redo>0)
-],{line:"The crew confirms West Gate is now the correct destination.",portrait:"🧭",guide:"Rin the Scout"});
+add(1,"Redo the approved route","Undo the last change, then redo it so the approved route is restored.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Delivery destination: East Gate.",[
+step("Undo the last change with Ctrl+Z.","Press Ctrl+Z to change the destination back to West Gate.",()=>normalize($("editor").innerText)==="Delivery destination: West Gate."&&state.undo>0),
+step("Redo the route change with Ctrl+Shift+Z.","Press Ctrl+Shift+Z to restore East Gate.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.redo>0)
+],{line:"The crew confirms East Gate is the approved destination.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Delivery destination: West Gate."});
 
 add(2,"Reverse the faulty setting","Change 88.5 to 91.2, then undo the change.","Ctrl + Z","Undo","Relay frequency: 88.5 MHz.",[
 step("Change 88.5 to 91.2.","Select 88.5 and type 91.2.",()=>normalize($("editor").innerText)==="Relay frequency: 91.2 MHz."),
