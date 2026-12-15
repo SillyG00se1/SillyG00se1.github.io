@@ -565,7 +565,7 @@ function handleShortcut(e){
   state.cut="";clipboard="";
   if(target===$("findInput")){
    const start=target.selectionStart,end=target.selectionEnd,t=target.value.slice(start,end).trim();
-   if(t){e.preventDefault();clipboard=t;state.cut=t;target.setRangeText("",start,end,"start");target.dispatchEvent(new Event("input",{bubbles:true}));pendingShortcutCheck=true}return;
+   if(t){e.preventDefault();clipboard=t;state.cut=t;target.setRangeText("",start,end,"start");target.dispatchEvent(new InputEvent("input",{bubbles:true,inputType:"deleteByCut",data:null}));pendingShortcutCheck=true}return;
   }
   const sel=getSelection(),range=sel.rangeCount?sel.getRangeAt(0):null,t=range&&target.contains(range.commonAncestorContainer)?sel.toString().trim():"",route=routeText(t),missionTitle=missions[current].title;
   if(t){
@@ -580,7 +580,7 @@ function handleShortcut(e){
  }
  if(ctrl&&key==="v"){
   e.preventDefault();if(!clipboard)return;
-  if(target===$("findInput")){target.setRangeText(clipboard,target.selectionStart,target.selectionEnd,"end");target.dispatchEvent(new Event("input",{bubbles:true}));shortcutPasteChecked=true}
+  if(target===$("findInput")){target.setRangeText(clipboard,target.selectionStart,target.selectionEnd,"end");target.dispatchEvent(new InputEvent("input",{bubbles:true,inputType:"insertFromPaste",data:clipboard}));shortcutPasteChecked=true}
   else insertClipboard(target);
   return;
  }
@@ -595,6 +595,7 @@ document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","
  function checkReleasedShortcut(e){const k=e.key.toLowerCase();if(["control","shift","alt","meta"].includes(k))return;if(shortcutPasteChecked){shortcutPasteChecked=false;pendingShortcutCheck=false;return}if(!pendingShortcutCheck)return;pendingShortcutCheck=false;if(passed)return;const task=missions[current]?.steps[stepIndex]?.task||"",partial=(k==="a"&&state.selectAll&&/\b(copy|cut)\b/i.test(task))||(k==="f"&&state.find>0&&!normalize($("findInput").value))||(k==="x"&&!!state.cut&&/\bpaste\b/i.test(task)&&!normalize($("answerBox").innerText));checkStep(!partial)}
  document.addEventListener("keyup",checkReleasedShortcut,true);
 $("editor").addEventListener("input",trackInput);$("answerBox").addEventListener("input",trackInput);$("findInput").addEventListener("input",e=>checkStep(e.inputType==="insertFromPaste"));
+$("findInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&/find/i.test(missions[current]?.steps[stepIndex]?.task||"")){e.preventDefault();checkStep(true)}});
 $("newTabKey").onclick=()=>portalAction("new");$("nextTabKey").onclick=()=>portalAction("next");$("previousTabKey").onclick=()=>portalAction("previous");
 $("hint").onclick=showHint;$("shortcutToggle").onclick=()=>{const panel=$("shortcutPanel");panel.hidden=!panel.hidden;$("shortcutToggle").textContent=panel.hidden?"Show shortcut tool":"Hide shortcut tool"};$("reset").onclick=()=>load();$("next").onclick=next;
 $("mapBack").onclick=()=>{openRegion(activeRegion)};
