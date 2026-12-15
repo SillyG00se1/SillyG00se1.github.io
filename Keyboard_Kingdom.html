@@ -206,7 +206,7 @@ step("Replace the answer with BEACON RESTORED.","Select the answer text with Ctr
 /* Expanded campaign: each chapter now contains ten lessons. The task wording
    deliberately moves from named shortcuts to independent multi-step directions. */
 add(0,"Mark the key phrase","Select and copy the words “beneath the old bridge.”","Ctrl + C","Copy selected text","The crystal key is hidden beneath the old bridge.",[
- step("Select the words “beneath the old bridge.”","Highlight only those words in the message. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."),
+ step("Select only “beneath the old bridge” and copy it with Ctrl+C.","Highlight only those words in the message, then press Ctrl+C. Do not select the whole message.",()=>getSelection().toString().trim()==="beneath the old bridge."),
  step("Copy the selected phrase with Ctrl+C.","Keep the phrase selected and press Ctrl+C.",()=>state.copied==="beneath the old bridge.")
 ],{line:"Tavi studies the message again. The location is hidden in just five words.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"Keep a second clue","Select the clue and copy it. Leave the original message unchanged.","Ctrl + C","Copy selected text","The silver compass points toward the eastern tower.",[
@@ -221,7 +221,7 @@ add(0,"Move the access phrase","Select “blue door” and cut it with Ctrl+X, t
  step("Paste the cut phrase into the access box with Ctrl+V.","Click the blank access box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="blue door")
 ],{answer:true,answerTitle:"Access phrase",line:"The door opens only when its phrase is delivered separately.",portrait:"🧭",guide:"Rin the Scout"});
 add(0,"Send the workshop directions","Select the directions, copy them, and place the copy in the dispatch note.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Take the eastern path. Stop at the blue door. Wait for the Scout.",[
- step("Select the three directions.","Highlight the complete message.",()=>getSelection().toString().trim()===$("editor").innerText.trim()),
+ step("Select all three directions and copy them with Ctrl+C.","Highlight the complete message, then press Ctrl+C.",()=>getSelection().toString().trim()===$("editor").innerText.trim()),
  step("Copy the directions.","Copy the selected message without removing it.",()=>state.copied==="Take the eastern path. Stop at the blue door. Wait for the Scout."),
  step("Paste the directions into the dispatch note.","Place the copy in the blank note.",()=>normalize($("answerBox").innerText)==="Take the eastern path. Stop at the blue door. Wait for the Scout.")
 ],{answer:true,answerTitle:"Dispatch note",line:"The Rescue Crew now has a copy of Tavi's directions.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
