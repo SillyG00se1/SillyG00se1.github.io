@@ -322,7 +322,8 @@ function insertClipboard(target){
 let pendingShortcutCheck=false;
 function handleShortcut(e){
  if(passed)return;
- if(!$("mission").classList.contains("active")||introMode)return;\n  const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):$("editor"),key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
+ if(!$("mission").classList.contains("active")||introMode)return;
+  const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):$("editor"),key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey;
  if(ctrl&&!["control","shift","alt","meta"].includes(key))pendingShortcutCheck=true;
  const search=e.metaKey&&!e.ctrlKey;
  if(search&&key==="d"&&missions[current].dictation){e.preventDefault();state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
@@ -398,6 +399,12 @@ $("student").addEventListener("change",async()=>{
  try{await loadProfile(selected);map()}
  catch(e){console.error(e);alert("Could not load this student's saved progress. The student remains in the menu; check the connection and try again.")}
  });
-async function start(){map();stats();await loadStudentChoices()}
+function start(){
+ // Populate the student menu before any map rendering or network request.
+ renderStudentChoices(new Map([["gretchen","Gretchen"],["xavian","Xavian"]]));
+ stats();
+ try{map()}catch(e){console.error("Kingdom map startup failed:",e)}
+ loadStudentChoices().catch(e=>console.error("Student menu startup failed:",e));
+}
 start();
 })();</script></body></html>
