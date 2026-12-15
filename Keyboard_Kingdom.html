@@ -50,9 +50,9 @@ step("Paste it into the answer box with Ctrl+V.","Click the answer box and press
 ],{answer:true,answerTitle:"Updated warning",line:"The Archivist needs one warning moved to the updated notice.",portrait:"📚",guide:"The Archivist"});
 
 add(1,"Reroute the dispatch","Move “West Gate” into the route box.","Ctrl + X / Ctrl + V","Cut and paste","Dispatch route: West Gate. Cargo: relay parts.",[
-step("Select only “West Gate.”","Highlight just the destination.",()=>getSelection().toString().trim()==="West Gate"),
+step("Select only “West Gate.”","Highlight the destination, with or without the period.",()=>routeText(getSelection().toString())==="West Gate"),
 step("Cut the destination.","Press Ctrl+X.",()=>state.cut==="West Gate"&&!$("editor").innerText.includes("West Gate")),
-step("Paste it into the new route box.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="West Gate")
+step("Paste it into the new route box.","Click the answer box and press Ctrl+V.",()=>routeText($("answerBox").innerText)==="West Gate")
 ],{answer:true,answerTitle:"New route",answerPlaceholder:"Paste the route here.",line:"Rin found the correct route.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Duplicate the supply list","Copy the supply list into the second scroll. Keep the original.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Relay supplies: copper wire, glass lens, power crystal.",[
 step("Select the full supply list with Ctrl+A.","Click inside the document and press Ctrl+A.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()),
@@ -197,6 +197,7 @@ const $state={};
 let student="",profileKey="",support="guided",stars=0,done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,stepAttempts=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={};
 try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
+function routeText(value){return String(value||"").trim().replace(/^[“”"'‘’]+|[“”"'‘’]+$/g,"").replace(/[.,;:!?]+$/g,"").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
 function persistLocal(){if(!profileKey)return;localProfiles[profileKey]={name:student,stars,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}
 async function saveProfile(){if(!profileKey)return;const row={student_key:profileKey,student_name:student,support,stars,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
@@ -336,7 +337,7 @@ function handleShortcut(e){
  if(ctrl&&(key==="y"||(key==="z"&&shift))){e.preventDefault();if(redo.length){undo.push(readState());restoreState(redo.pop());state.redo++}return}
  if(ctrl&&key==="a"){e.preventDefault();let r=document.createRange();r.selectNodeContents(target);let sel=getSelection();sel.removeAllRanges();sel.addRange(r);state.selectAll=true;return}
  if(ctrl&&key==="c"){let t=getSelection().toString();if(t){e.preventDefault();clipboard=t;state.copied=t}return}
- if(ctrl&&key==="x"){let sel=getSelection(),t=sel.toString().trim();if(t){e.preventDefault();const currentStep=missions[current].steps[stepIndex];if(currentStep&&currentStep.check())checkStep();clipboard=t;state.cut=t;sel.deleteFromDocument();recordUndo();pendingShortcutCheck=true}return}
+ if(ctrl&&key==="x"){let sel=getSelection(),t=sel.toString().trim(),route=routeText(t);if(t){e.preventDefault();const currentStep=missions[current].steps[stepIndex];if(currentStep&&currentStep.check())checkStep();if(missions[current].title==="Reroute the dispatch"&&route==="West Gate")t="West Gate";clipboard=t;state.cut=missions[current].title==="Reroute the dispatch"?route:t;sel.deleteFromDocument();recordUndo();pendingShortcutCheck=true}return}
  if(ctrl&&key==="v"){e.preventDefault();if(clipboard)insertClipboard(target);return}
 }
 function portalAction(action){if(action==="new"){state.tabs++;state.activeTab=state.tabs-1}else if(action==="next"){state.activeTab=(state.activeTab+1)%state.tabs}else{state.activeTab=(state.activeTab-1+state.tabs)%state.tabs}renderTabs();checkStep()}
