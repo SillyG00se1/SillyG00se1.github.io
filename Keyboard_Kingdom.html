@@ -57,7 +57,7 @@ step("Paste it into the answer box with Ctrl+V.","Click the answer box and press
 ],{answer:true,answerTitle:"Updated warning",line:"The Archivist needs one warning moved to the updated notice.",portrait:"📚",guide:"The Archivist"});
 
 add(1,"Reroute the dispatch","Move “West Gate” into the route box.","Ctrl + X / Ctrl + V","Cut and paste","Dispatch route: West Gate. Cargo: relay parts.",[
-step("Select only “West Gate” and cut it with Ctrl+X.","Highlight the destination, with or without the period, then press Ctrl+X.",()=>routeText(getSelection().toString())==="West Gate"&&state.cut==="West Gate"&&!$("editor").innerText.includes("West Gate")),
+step("Select only “West Gate” and cut it with Ctrl+X.","Highlight the destination, with or without the period, then press Ctrl+X.",()=>state.cut==="West Gate"&&!$("editor").innerText.includes("West Gate")),
 step("Paste it into the new route box.","Click the answer box and press Ctrl+V.",()=>routeText($("answerBox").innerText)==="West Gate")
 ],{answer:true,answerTitle:"New route",answerPlaceholder:"Paste the route here.",line:"Rin found the correct route.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Duplicate the supply list","Copy the supply list into the second scroll. Keep the original.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Relay supplies: copper wire, glass lens, power crystal.",[
@@ -112,7 +112,7 @@ step("Paste it into the evidence note.","Click the answer box and press Ctrl+V."
 ],{answer:true,answerTitle:"Evidence note",find:true,line:"The Archivist is assembling the final record.",portrait:"📚",guide:"The Archivist"});
 add(3,"Separate the false clue","Cut the false clue and keep the verified record.","Ctrl + F / Ctrl + X","Find and cut","Verified: The signal began at the Royal Beacon. False: The signal began at the harbor.",[
 step("Find the word FALSE.","Open Find and search for FALSE.",()=>state.find>0&&normalize($("findInput")?.value).toLowerCase()==="false"),
-step("Select the false statement and cut it with Ctrl+X.","Select “False: The signal began at the harbor,” then press Ctrl+X.",()=>getSelection().toString().trim()==="False: The signal began at the harbor."&&state.cut==="False: The signal began at the harbor."&&!$("editor").innerText.includes("False:")),
+step("Select the false statement and cut it with Ctrl+X.","Select “False: The signal began at the harbor,” then press Ctrl+X.",()=>state.cut==="False: The signal began at the harbor."&&!$("editor").innerText.includes("False:")),
 ],{find:true,line:"Only the verified record can be sent to the command center.",portrait:"📚",guide:"The Archivist"});
 add(3,"Library review: the full record","Select, copy, find, and paste the verified archive entry.","Ctrl + A / Ctrl + C / Ctrl + F / Ctrl + V","Review the archive tools","Verified record: The Royal Beacon carries the original signal.",[
 step("Select the full record with Ctrl+A and copy it with Ctrl+C.","Click the record, press Ctrl+A, then Ctrl+C.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied==="Verified record: The Royal Beacon carries the original signal."),
@@ -234,7 +234,7 @@ add(1,"Send a duplicate manifest","Copy the cargo manifest and paste it into the
  step("Select the manifest, copy it, and paste it into the dispatch box.","Keep the original manifest intact and place a duplicate in the blank box.",()=>state.copied==="Cargo manifest: copper wire, signal lens, power crystal."&&normalize($("answerBox").innerText)==="Cargo manifest: copper wire, signal lens, power crystal.")
 ],{answer:true,answerTitle:"Dispatch manifest",line:"A duplicate travels with the next supply cart.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Reroute the supply cart","Move the destination into the new route box, leaving the cargo details behind.","Ctrl + X / Ctrl + V","Cut and paste","Destination: North Depot. Cargo: signal lens.",[
-step("Select only “North Depot,” cut it with Ctrl+X, and paste it into the route box.","Highlight “North Depot,” press Ctrl+X, then click the blank route box and press Ctrl+V.",()=>routeText(getSelection().toString())==="North Depot"&&state.cut==="North Depot"&&!$("editor").innerText.includes("North Depot")&&routeText($("answerBox").innerText)==="North Depot")
+step("Select only “North Depot,” cut it with Ctrl+X, and paste it into the route box.","Highlight “North Depot,” press Ctrl+X, then click the blank route box and press Ctrl+V.",()=>state.cut==="North Depot"&&!$("editor").innerText.includes("North Depot")&&routeText($("answerBox").innerText)==="North Depot")
 ],{answer:true,answerTitle:"New destination",line:"A blocked road forces the supply cart to take a new route.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"The dispatch board review","Correct the route, undo the test, redo the approved route, then copy the final dispatch.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y / Ctrl + C","Review edit history","Dispatch status: HOLD.",[
  step("Change HOLD to SEND.","Select HOLD and type SEND.",()=>normalize($("editor").innerText)==="Dispatch status: SEND."),
@@ -442,8 +442,8 @@ function freshState(){
  clipboard="";undo=[];redo=[];stepIndex=0;hintUsed=false;passed=false;inputGroupTarget=null;pendingShortcutCheck=false;shortcutPasteChecked=false;
 }
 function readState(){return JSON.stringify([$("editor").innerHTML,$("answerBox").innerHTML])}
-function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState();inputGroupTarget=null;lastInputAt=0}
-function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}inputGroupTarget=null;lastInputAt=0;state.undo=0;state.redo=0;state.selectAll=false}
+function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState();inputGroupTarget=null}
+function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}inputGroupTarget=null;state.undo=0;state.redo=0;state.selectAll=false}
 function load(){
  introMode=false;screen("mission");$("mapBack").textContent="← Kingdom map";const m=missions[current];support=m.region===0?"guided":m.region<=2?"standard":"challenge";freshState();
  $("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];
@@ -538,7 +538,7 @@ function handleShortcut(e){
  const target=(e.target===$("answerBox")||$("answerBox").contains(e.target))?$("answerBox"):(e.target===$("findInput")?$("findInput"):$("editor"));
  const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey,shift=e.shiftKey,search=e.metaKey&&!e.ctrlKey;
  if(ctrl&&!["control","shift","alt","meta"].includes(key))pendingShortcutCheck=true;
- if(search&&key==="d"&&missions[current].dictation){e.preventDefault();if(state.dictation===0){$("answerBox").innerText="";lastState=readState();inputGroupTarget=null;lastInputAt=0;state.selectAll=false;state.undo=0;state.redo=0}state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
+ if(search&&key==="d"&&missions[current].dictation){e.preventDefault();if(state.dictation===0){$("answerBox").innerText="";lastState=readState();inputGroupTarget=null;state.selectAll=false;state.undo=0;state.redo=0}state.dictation++;$("answerWrap").hidden=false;$("answerBox").focus();$("answerHeading").textContent="Dictation phrase";return}
  if(ctrl&&(key==="+"||key==="="||key==="add")){e.preventDefault();updateZoom(1);return}
  if(ctrl&&key==="-"){e.preventDefault();updateZoom(-1);return}
  if(ctrl&&shift&&(key==="."||key===">"||e.code==="Period")){e.preventDefault();updateFont(1);return}
