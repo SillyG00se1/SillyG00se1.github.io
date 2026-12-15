@@ -28,7 +28,7 @@ body, body :not(svg):not(path){font-size:24px !important}
 const $=id=>document.getElementById(id);
 const SUPABASE_URL="https://bszanoiwepiqhvzbcvnz.supabase.co";
 const SUPABASE_KEY="sb_publishable_B6A3Pp4Tsa3oDKUn3Q7zBA_lM1who2g";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const regions=[
 ["🛠️","The Workshop","The First Signal","Tavi the Inventor","🧑‍🔧","The Static has shattered the kingdom's message network. Tavi the Inventor finds the first broken scroll and recruits you to recover the crystal key. Learn to select, copy, cut, and paste the clues that will lead the Rescue Crew out of the Workshop."],
 ["🚚","The Moving District","The Missing Dispatches","Rin the Scout","🧭","The crew follows the crystal key's trail to the Moving District, where dispatches and supply routes have been scrambled. Rin the Scout needs you to move the right details, duplicate important manifests, and repair mistaken changes before the supplies can reach the relay."],
@@ -358,7 +358,7 @@ add(6,"Restore the Royal Beacon","Use the evidence and route to complete the res
 ],{answer:true,answerTitle:"Royal Beacon transmission",find:true,dictation:true,line:"The Static fades. Tavi, Rin, Byte, and the Archivist watch as the Royal Beacon shines again. The Kingdom's messages are safe because you can now find, move, restore, and share information independently.",portrait:"👑",guide:"The Archivist"});
 
 let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
-try{localProfiles=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}")}catch(e){}
+try{const cached=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}");if(cached&&typeof cached==="object"&&!Array.isArray(cached))localProfiles=cached}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function routeText(value){return String(value||"").trim().replace(/^[“”"'‘’]+|[“”"'‘’]+$/g,"").replace(/[.,;:!?]+$/g,"").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
@@ -373,7 +373,7 @@ async function loadProfile(name){
  if(!old){try{const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(keyFor(legacy.name||"")===nextKey)old=legacy}catch(e){}}
  const previous={student,profileKey,support,stars,lifetimeStars,purchases,done};
  student=data?.student_name||name;profileKey=nextKey;
- if(data){stars=Number.isFinite(Number(data.stars))?Number(data.stars):(Number(old?.stars)||0);lifetimeStars=Math.max(stars,Number(data.lifetime_stars)||Number(old?.lifetimeStars)||0);purchases=Array.isArray(data.purchases)?data.purchases:(Array.isArray(old?.purchases)?old.purchases:[]);done=normalizeDone(Array.isArray(data.completed_missions)?data.completed_missions:old?.done)}
+ if(data){stars=data.stars!==null&&data.stars!==undefined&&Number.isFinite(Number(data.stars))?Number(data.stars):(Number(old?.stars)||0);const savedLifetime=data.lifetime_stars!==null&&data.lifetime_stars!==undefined&&Number.isFinite(Number(data.lifetime_stars))?Number(data.lifetime_stars):(Number(old?.lifetimeStars)||0);lifetimeStars=Math.max(stars,savedLifetime);purchases=Array.isArray(data.purchases)?data.purchases:(Array.isArray(old?.purchases)?old.purchases:[]);done=normalizeDone(Array.isArray(data.completed_missions)?data.completed_missions:old?.done)}
  else{stars=Number(old?.stars)||0;lifetimeStars=Math.max(stars,Number(old?.lifetimeStars)||0);purchases=Array.isArray(old?.purchases)?old.purchases:[];done=normalizeDone(old?.done)}
  support="guided";pendingProfileSave=false;pendingRankUp=null;
  if(!data){try{await saveProfile()}catch(e){student=previous.student;profileKey=previous.profileKey;support=previous.support;stars=previous.stars;lifetimeStars=previous.lifetimeStars;purchases=previous.purchases;done=previous.done;stats();throw e}}
