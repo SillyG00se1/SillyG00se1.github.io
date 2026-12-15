@@ -502,7 +502,7 @@ async function completeMission(){
  if(first){stars+=earned;lifetimeStars+=earned;done.add(current)}
  try{await saveProfile();setText("feedback",first?"Mission complete! You earned "+earned+" star"+(earned===1?"":"s")+".":"Mission complete!");$("feedback").className="feedback good"}
  catch(e){setText("feedback","Mission complete, but saving failed. Check the connection and try again.");$("feedback").className="feedback bad";console.error(e)}
- $("check").hidden=true;$("next").hidden=false;$("next").textContent=(current+1<missions.length&&missions[current+1].region===activeRegion)?"Next lesson →":(activeRegion+1<regions.length?"Continue to "+regions[activeRegion+1][1]+" →":"Finish adventure");$("editor").contentEditable="false";$("answerBox").contentEditable="false";stats();renderMissionMap();
+ $("check").hidden=true;$("next").hidden=false;const hasMoreInRegion=missions.some((m,i)=>m.region===activeRegion&&!done.has(i));$("next").textContent=hasMoreInRegion?"Next lesson →":(activeRegion+1<regions.length?"Continue to "+regions[activeRegion+1][1]+" →":"Finish adventure");$("editor").contentEditable="false";$("answerBox").contentEditable="false";stats();renderMissionMap();
  const newRank=rankFor(lifetimeStars);if(first&&newRank.name!==oldRank)showLevelUp(newRank);
 }
 function checkStep(showIncorrect=false){
