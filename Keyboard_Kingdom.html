@@ -252,7 +252,7 @@ function loadChapterIntro(){
  ];
  $("editor").innerText=guides[activeRegion];$("editor").contentEditable="false";$("answerWrap").hidden=true;$("findWrap").hidden=true;$("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=true;$("tabStrip").innerHTML="";
  $("check").hidden=true;$("hint").hidden=true;$("reset").hidden=true;$("next").hidden=false;$("next").textContent="Begin first lesson →";
- $("shortcutPanel").hidden=true;$("hintText").hidden=true;$("feedback").textContent="";
+ $("shortcutPanel").hidden=true;$("shortcutToggle").hidden=true;$("hintText").hidden=true;$("feedback").textContent="";
  $("missionNo").textContent="📜";$("earned").textContent=stars;$("done").textContent=done.size+"/"+missions.length;
  $("progress").style.width=(done.size/missions.length*100)+"%";$("mapBack").textContent="← Chapter map";
 }
