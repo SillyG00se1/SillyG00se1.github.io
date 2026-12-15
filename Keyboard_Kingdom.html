@@ -61,29 +61,29 @@ step("Paste it into the second scroll.","Click the answer box and press Ctrl+V."
 add(1,"Undo the wrong turn","The board shows the wrong destination. Undo the last change.","Ctrl + Z","Undo","Delivery destination: West Gate.",[
 step("Press Ctrl+Z to restore the previous route.","The destination was East Gate before the mistake. Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.undo>0)
 ],{line:"Rin caught the dispatch board changing the route without permission.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Delivery destination: East Gate."});
-add(1,"Redo the approved route","Undo the last change, then redo it so the approved route is restored.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Delivery destination: East Gate.",[
+add(1,"Redo the approved route","Undo the last change, then redo it so the approved route is restored.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y","Undo and redo","Delivery destination: East Gate.",[
 step("Undo the last change with Ctrl+Z.","Press Ctrl+Z to change the destination back to West Gate.",()=>normalize($("editor").innerText)==="Delivery destination: West Gate."&&state.undo>0),
-step("Redo the route change with Ctrl+Shift+Z.","Press Ctrl+Shift+Z to restore East Gate.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.redo>0)
+step("Redo the route change with Ctrl+Shift+Z or Ctrl+Y.","Press Ctrl+Shift+Z or Ctrl+Y to restore East Gate.",()=>normalize($("editor").innerText)==="Delivery destination: East Gate."&&state.redo>0)
 ],{line:"The crew confirms East Gate is the approved destination.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialUndo:"Delivery destination: West Gate."});
 
 add(2,"Reverse the faulty setting","Change 88.5 to 91.2, then undo the change.","Ctrl + Z","Undo","Relay frequency: 88.5 MHz.",[
 step("Change 88.5 to 91.2.","Select 88.5 and type 91.2.",()=>normalize($("editor").innerText)==="Relay frequency: 91.2 MHz."),
 step("Undo the change with Ctrl+Z.","Press Ctrl+Z to restore 88.5.",()=>normalize($("editor").innerText)==="Relay frequency: 88.5 MHz."&&state.undo>0)
 ],{line:"Byte found a faulty relay setting.",portrait:"🤖",guide:"Byte the Robot"});
-add(2,"Restore the relay setting","Change OFF to ON, undo it, then redo the change.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Relay power: OFF.",[
+add(2,"Restore the relay setting","Change OFF to ON, undo it, then redo the change.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y","Undo and redo","Relay power: OFF.",[
 step("Change OFF to ON.","Select OFF and type ON.",()=>normalize($("editor").innerText)==="Relay power: ON."),
 step("Undo the change.","Press Ctrl+Z. The setting should return to OFF.",()=>normalize($("editor").innerText)==="Relay power: OFF."&&state.undo>0),
-step("Redo the change.","Press Ctrl+Shift+Z. The setting should return to ON.",()=>normalize($("editor").innerText)==="Relay power: ON."&&state.redo>0)
+step("Redo the change.","Press Ctrl+Shift+Z or Ctrl+Y. The setting should return to ON.",()=>normalize($("editor").innerText)==="Relay power: ON."&&state.redo>0)
 ],{line:"The relay is ready. Undo the test change, then restore it with Redo.",portrait:"🤖",guide:"Byte the Robot"});
-add(2,"Bring the signal back","Change DARK to LIT, undo it, then redo the change.","Ctrl + Z / Ctrl + Shift + Z","Undo and redo","Royal Beacon: DARK.",[
+add(2,"Bring the signal back","Change DARK to LIT, undo it, then redo the change.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y","Undo and redo","Royal Beacon: DARK.",[
 step("Change DARK to LIT.","Select DARK and type LIT.",()=>normalize($("editor").innerText)==="Royal Beacon: LIT."),
 step("Undo the change.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Royal Beacon: DARK."&&state.undo>0),
-step("Redo the change.","Press Ctrl+Shift+Z.",()=>normalize($("editor").innerText)==="Royal Beacon: LIT."&&state.redo>0)
+step("Redo the change.","Press Ctrl+Shift+Z or Ctrl+Y.",()=>normalize($("editor").innerText)==="Royal Beacon: LIT."&&state.redo>0)
 ],{line:"One final setting will bring the Royal Beacon back to life.",portrait:"📚",guide:"The Archivist"});
-add(2,"Repair the relay sequence","Correct the relay name, undo it, redo it, then copy the final setting.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + C","Review undo, redo, copy","Relay label: North Beacon.",[
+add(2,"Repair the relay sequence","Correct the relay name, undo it, redo it, then copy the final setting.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y / Ctrl + C","Review undo, redo, copy","Relay label: North Beacon.",[
 step("Change North Beacon to Main Beacon.","Select “North Beacon” and type “Main Beacon.”",()=>normalize($("editor").innerText)==="Relay label: Main Beacon."),
 step("Undo the edit.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Relay label: North Beacon."&&state.undo>0),
-step("Redo the edit.","Press Ctrl+Shift+Z.",()=>normalize($("editor").innerText)==="Relay label: Main Beacon."&&state.redo>0),
+step("Redo the edit.","Press Ctrl+Shift+Z or Ctrl+Y.",()=>normalize($("editor").innerText)==="Relay label: Main Beacon."&&state.redo>0),
 step("Select and copy the corrected setting.","Select all with Ctrl+A, then press Ctrl+C.",()=>state.copied==="Relay label: Main Beacon.")
 ],{line:"Byte asks you to verify the corrected relay label.",portrait:"🤖",guide:"Byte the Robot"});
 add(2,"Send the repaired settings","Paste the copied relay setting into the repair report.","Ctrl + V","Paste","",[
@@ -173,10 +173,10 @@ step("Find ORIGINAL with Ctrl+F.","Search for ORIGINAL.",()=>state.find>0&&norma
 step("Select and copy the full original-signal sentence.","Select “The ORIGINAL signal is authentic.” and press Ctrl+C.",()=>state.copied==="The ORIGINAL signal is authentic."),
 step("Paste it into the report.","Click the answer box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The ORIGINAL signal is authentic.")
 ],{answer:true,answerTitle:"Signal report",find:true,line:"The crew must verify the original signal.",portrait:"📚",guide:"The Archivist"});
-add(6,"Restore the transmission","Undo the false setting, redo the verified setting, then copy it.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + C","Undo, redo, copy","Beacon status: OFF.",[
+add(6,"Restore the transmission","Undo the false setting, redo the verified setting, then copy it.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y / Ctrl + C","Undo, redo, copy","Beacon status: OFF.",[
 step("Change OFF to ON.","Select OFF and type ON.",()=>normalize($("editor").innerText)==="Beacon status: ON."),
 step("Undo the change.","Press Ctrl+Z.",()=>normalize($("editor").innerText)==="Beacon status: OFF."&&state.undo>0),
-step("Redo the change.","Press Ctrl+Shift+Z.",()=>normalize($("editor").innerText)==="Beacon status: ON."&&state.redo>0),
+step("Redo the change.","Press Ctrl+Shift+Z or Ctrl+Y.",()=>normalize($("editor").innerText)==="Beacon status: ON."&&state.redo>0),
 step("Copy the restored status.","Press Ctrl+A, then Ctrl+C.",()=>state.copied==="Beacon status: ON.")
 ],{line:"Byte verifies the beacon's final setting.",portrait:"🤖",guide:"Byte the Robot"});
 add(6,"Send the restoration code","Paste the restored status and use dictation to confirm it.","Ctrl + V / Search + D","Paste and dictation","",[
@@ -246,7 +246,7 @@ function loadChapterIntro(){
  const guides=[
  "Ctrl + A — Select all text.\nCtrl + C — Copy selected text.\nCtrl + V — Paste copied text.\nCtrl + X — Cut selected text so it can be moved.",
  "Ctrl + X — Cut text to move it.\nCtrl + C — Copy text and keep the original.\nCtrl + Z — Undo the last change.",
- "Ctrl + Z — Undo the last change.\nCtrl + Shift + Z — Redo a change you just undid.",
+ "Ctrl + Z — Undo the last change.\nCtrl + Shift + Z / Ctrl + Y — Redo a change you just undid.",
  "Ctrl + F — Find a word or detail in a page.\nReview: Ctrl + A, Ctrl + C, Ctrl + X, Ctrl + V.",
  "Ctrl + T — Open a new tab.\nCtrl + Tab — Move to the next tab.\nCtrl + Shift + Tab — Move to the previous tab.",
  "Ctrl + + — Zoom in.\nCtrl + - — Zoom out.\nCtrl + Shift + . — Increase text size.\nCtrl + Shift + , — Decrease text size.\nCtrl + P — Open print preview.",
@@ -368,7 +368,14 @@ async function loadStudentChoices(){
  names.forEach(name=>select.add(new Option(name,name)));
  select.add(new Option("+ Add a new student","__new__"));
 }
-$("student").addEventListener("change",()=>{$("newStudent").hidden=$("student").value!=="__new__";if(!$("newStudent").hidden)$("newStudent").focus()});
+$("student").addEventListener("change",async()=>{
+ const selected=$("student").value;
+ $("newStudent").hidden=selected!=="__new__";
+ if(!$("newStudent").hidden){$("newStudent").focus();student="";profileKey="";stars=0;done=new Set();stats();map();return}
+ if(!selected){student="";profileKey="";stars=0;done=new Set();stats();map();return}
+ try{await loadProfile(selected);map()}
+ catch(e){console.error(e);alert("Could not load this student's progress from the database. Please check the connection and try again.")}
+ });
 function start(){map();stats();loadStudentChoices()}
 start();
 })();</script></body></html>
