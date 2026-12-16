@@ -653,7 +653,7 @@ function renderStudentChoices(names){
  updateDeleteStudentButton();
 }
 async function loadStudentChoices(){
- const names=new Map([["gretchen","Gretchen"],["xavian","Xavian"]]);
+ const names=new Map();
  Object.values(localProfiles).forEach(p=>{if(p?.name)names.set(keyFor(p.name),p.name)});
  renderStudentChoices(names);
  try{
@@ -713,7 +713,7 @@ $("student").addEventListener("change",()=>{
 });
 function start(){
  // Populate the student menu before any map rendering or network request.
- renderStudentChoices(new Map([["gretchen","Gretchen"],["xavian","Xavian"]]));
+ renderStudentChoices(new Map(Object.values(localProfiles).filter(p=>p?.name).map(p=>[keyFor(p.name),p.name])));
  stats();
  try{map()}catch(e){console.error("Kingdom map startup failed:",e)}
  loadStudentChoices().catch(e=>console.error("Student menu startup failed:",e));
