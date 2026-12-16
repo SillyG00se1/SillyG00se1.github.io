@@ -216,11 +216,12 @@ add(0,"Keep a second clue","Select the clue and copy it. Leave the original mess
  step("Select the complete sentence and copy it with Ctrl+C.","Highlight the complete sentence, then press Ctrl+C.",()=>getSelection().toString().trim()===$( "editor").innerText.trim()&&state.copied==="The silver compass points toward the eastern tower."),
 ],{line:"The first clue is safe. Tavi asks you to make a duplicate for Rin.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"Place the clue in Rin's note","Select the text, copy it, and paste it into the box below.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","The eastern tower has a blue door.",[
- step("Select the text, copy it, and paste it into the box below.","Choose the complete sentence in the document. Copy it, then place the duplicate in the blank note.",()=>normalize($("answerBox").innerText)==="The eastern tower has a blue door."&&state.copied==="The eastern tower has a blue door.")
+ step("Select the complete sentence and copy it with Ctrl+C.","Choose the complete sentence in the document, then press Ctrl+C.",()=>state.copied==="The eastern tower has a blue door."),
+ step("Paste the copied sentence into the box below with Ctrl+V.","Click the blank note and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="The eastern tower has a blue door.")
 ],{answer:true,answerTitle:"Rin's clue note",answerPlaceholder:"Paste the clue here.",line:"Rin receives the duplicate and spots a blue door on the eastern tower.",portrait:"🧭",guide:"Rin the Scout"});
 add(0,"Move the access phrase","Select “blue door” and cut it with Ctrl+X, then paste it into the access box.","Ctrl + X / Ctrl + V","Cut and paste","The eastern tower has a blue door.",[
- step("Select “blue door” and press Ctrl+X to cut it.","Highlight only the two words “blue door,” then press Ctrl+X.",()=>state.cut==="blue door"&&!$("editor").innerText.includes("blue door")),
- step("Paste the phrase into the access box with Ctrl+V.","Click the blank access box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="blue door")
+ step("Select “blue door” and press Ctrl+X to cut it.","Highlight “blue door” with or without the period, then press Ctrl+X.",()=>routeText(state.cut)==="blue door"&&!$("editor").innerText.includes("blue door")),
+ step("Paste the phrase into the access box with Ctrl+V.","Click the blank access box and press Ctrl+V.",()=>routeText(normalize($("answerBox").innerText))==="blue door")
 ],{answer:true,answerTitle:"Access phrase",line:"The door opens only when its phrase is delivered separately.",portrait:"🧭",guide:"Rin the Scout"});
 add(0,"Send the workshop directions","Select the directions, copy them, and place the copy in the dispatch note.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Take the eastern path. Stop at the blue door. Wait for the Scout.",[
  step("Select all three directions and copy them with Ctrl+C.","Highlight the complete message, then press Ctrl+C.",()=>getSelection().toString().trim()===$("editor").innerText.trim()&&state.copied==="Take the eastern path. Stop at the blue door. Wait for the Scout."),
