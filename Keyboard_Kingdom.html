@@ -438,7 +438,7 @@ function loadChapterIntro(){
  setText("regionLabel","Chapter "+(activeRegion+1)+" · "+r[1]);setText("missionTitle","Chapter Introduction");
  $("portrait").textContent=r[4];setText("guide",r[3]);setText("line",r[5]);
  setText("task","Get to know the keyboard commands before the crew begins.");
- setText("tabTitle",r[1]+" · Field Guide");setText("docTitle","Shortcuts to know");
+ 
 
  $("editor").innerText=chapterGuides[activeRegion];$("editor").contentEditable="false";$("answerWrap").hidden=true;$("findWrap").hidden=true;$("printPreview").hidden=true;$("tabStrip").hidden=true;$("portalControls").hidden=true;$("tabStrip").innerHTML="";
  $("hint").hidden=true;$("reset").hidden=true;$("next").hidden=false;$("next").textContent="Begin first lesson →";
@@ -616,7 +616,15 @@ $("enter").onclick=async()=>{
  if(!name){alert("Choose a student or enter a new name.");return}
  $("enter").disabled=true;
  try{
+  // Keep profile/network failures separate from later screen-rendering errors.
   await loadProfile(name);
+ }catch(e){
+  alert("Could not load or create this student's profile. No existing student progress was deleted. Please check the connection and try again.");
+  console.error("Student profile load/create failed:",e);
+  $("enter").disabled=false;
+  return;
+ }
+ try{
   await loadStudentChoices();
   let option=[...$("student").options].find(o=>keyFor(o.value)===keyFor(name));
   if(!option){option=new Option(name,name);$("student").add(option)}
@@ -624,8 +632,8 @@ $("enter").onclick=async()=>{
   $("newStudent").value="";$("newStudent").hidden=true;
   map();startAdventure();
  }catch(e){
-  alert("Could not load or create this student's profile. No existing student progress was deleted. Please check the connection and try again.");
-  console.error(e)
+  console.error("Student profile loaded, but the kingdom screen could not be opened:",e);
+  alert("The student profile loaded, but the kingdom screen could not be opened. Please try again.");
  }finally{$("enter").disabled=false}
 };
 function startAdventure(){const nextRegion=firstUnfinishedRegion();if(nextRegion<0){showCampaignComplete();return}activeRegion=nextRegion;loadChapterIntro()}
