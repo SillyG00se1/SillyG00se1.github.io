@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static Visual Field Screening</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#5b6475;--line:#d8deea;--panel:#fff;--bg:#f3f6fb;--blue:#2457c5;--red:#b42318;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:22px}h1{font-size:clamp(1.55rem,3vw,2.2rem);margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 12px}p{margin:7px 0}.subtle{color:var(--muted);font-size:.93rem}
+.notice{border:1px solid #e8c46c;background:#fff8e5;border-radius:12px;padding:13px 15px;margin:16px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 2px 8px #16233b0a}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+label{display:block;font-weight:650;font-size:.9rem;margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;padding:10px;border:1px solid #aeb8ca;border-radius:8px;background:white;color:var(--ink)}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#e9eef8;color:#20304e}button.danger{background:#a42620}button:disabled{opacity:.45;cursor:not-allowed}.buttonrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.status{font-weight:700;margin:10px 0}.test-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:18px;align-items:start}
+#testCanvas{width:100%;height:auto;display:block;background:#777;border-radius:10px;touch-action:manipulation;border:1px solid #555}
+.response{font-size:1.1rem;min-height:48px}.response button{min-width:145px;min-height:50px}
+.progress{height:10px;background:#e5eaf2;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{background:#f4f6fa;border-radius:9px;padding:10px}.kpi strong{display:block;font-size:1.3rem}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.mapcard{border:1px solid var(--line);border-radius:10px;padding:10px}.mapcard canvas{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{background:#f4f6fa}
+.hidden{display:none!important}.tiny{font-size:.83rem;color:var(--muted)}.fixation{font-size:3rem;line-height:1}.key{display:inline-block;border:1px solid #b8c2d2;background:#f7f9fc;border-radius:5px;padding:1px 7px;font-weight:700}
+@media(max-width:760px){main{padding:12px}.test-layout{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}.noprint,#setup,#testPanel,#instructions{display:none!important}#report{display:block!important}.panel{box-shadow:none;break-inside:avoid;margin:8px 0;padding:10px}.notice{background:white}.mapgrid{grid-template-columns:1fr 1fr}h1{font-size:20pt}button{display:none}table{font-size:9pt}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Static Visual Field Screening</h1>
+<p class="subtle">Standalone browser-based screening exercise · No account or internet connection required</p>
+</header>
+<div class="notice"><strong>Important medical limitation:</strong> This is an unvalidated educational screening tool, not a clinical perimetry instrument. Screen brightness, contrast, viewing distance, room lighting, fixation, and timing are not medically calibrated. Results cannot diagnose or rule out glaucoma, retinal disease, neurological conditions, or any other disorder. Do not use this tool to make treatment or driving decisions. New or sudden vision loss, a curtain/shadow, or sudden flashes/floaters warrants urgent medical evaluation.</div>
+
+<section id="setup" class="panel">
+<h2>Set up a screening session</h2>
+<div class="controls">
+<div><label for="patient">Participant label (optional)</label><input id="patient" maxlength="80" placeholder="e.g. Session 1"></div>
+<div><label for="eye">Eye being tested</label><select id="eye"><option value="Right">Right eye</option><option value="Left">Left eye</option></select></div>
+<div><label for="pattern">Test pattern</label><select id="pattern"><option value="24">Central field (24 locations)</option><option value="40">Expanded field (40 locations)</option></select></div>
+<div><label for="pace">Target presentation</label><select id="pace"><option value="900">Comfortable (0.9 sec)</option><option value="650">Brisk (0.65 sec)</option></select></div>
+</div>
+<div class="buttonrow"><button id="start">Start test</button><button id="practice" class="secondary">Try practice first</button></div>
+<p class="tiny">Test one eye at a time. Cover the untested eye gently without pressing on it, and keep looking at the central fixation mark. Use a steady, comfortable viewing distance. Avoid testing while driving or walking.</p>
+</section>
+
+<section id="instructions" class="panel hidden">
+<h2 id="instructionTitle">Instructions</h2>
+<p>Keep looking at the small <strong>+</strong> in the center. Small pale dots may appear briefly in different places. Press <span class="key">Space</span> or tap <strong>I saw it</strong> whenever you notice a dot. Do not look toward the dots. Some intervals intentionally have no dot.</p>
+<p>Keep your head still, blink normally, and take a break if your eyes feel tired. This test is not calibrated to a clinical standard.</p>
+<div class="buttonrow"><button id="begin">Begin</button><button id="cancel" class="secondary">Cancel</button></div>
+</section>
+
+<section id="testPanel" class="panel hidden">
+<div class="test-layout">
+<div>
+<canvas id="testCanvas" width="720" height="600" aria-label="Visual field screening stimulus area"></canvas>
+<p class="tiny">Keep your gaze on the center +. Targets are brief and may be subtle. For best results, use a mouse/keyboard and avoid changing browser zoom during the test.</p>
+</div>
+<div>
+<h2 id="testHeading">Screening in progress</h2>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText" class="subtle">Preparing…</p>
+<div class="kpis">
+<div class="kpi"><span class="tiny">Targets</span><strong id="seenCount">0</strong></div>
+<div class="kpi"><span class="tiny">Responses</span><strong id="responseCount">0</strong></div>
+<div class="kpi"><span class="tiny">Blank hits</span><strong id="falseCount">0</strong></div>
+</div>
+<p id="liveStatus" class="status" aria-live="polite">Keep looking at the center.</p>
+<div class="response"><button id="seen" class="hidden">I saw it</button></div>
+<div class="buttonrow"><button id="pause" class="secondary">Pause</button><button id="stop" class="danger">End test</button></div>
+<p class="tiny">Keyboard shortcut: <span class="key">Space</span> = I saw it. Responses are recorded locally in this page only.</p>
+</div>
+</div>
+</section>
+
+<section id="report" class="hidden">
+<div class="panel">
+<h2>Screening session report</h2>
+<p id="reportDisclaimer" class="subtle"></p>
+<div id="summary"></div>
+<div class="mapgrid" id="maps"></div>
+</div>
+<div class="panel">
+<h2>Location-by-location record</h2>
+<p class="tiny">“Seen” means a response occurred during that target interval. “Not detected” means no response was recorded; it does not prove a visual field defect. This is not a threshold sensitivity map.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Location (relative)</th><th>Stimulus</th><th>Response</th><th>Response time</th></tr></thead><tbody id="detailRows"></tbody></table></div>
+<div class="buttonrow noprint"><button id="print">Print / Save as PDF</button><button id="csv" class="secondary">Export CSV</button><button id="again" class="secondary">New test</button></div>
+</div>
+</section>
+<footer class="subtle tiny" style="padding:10px 0 24px">Privacy: data stays in this open page unless you export or print it. Refreshing or closing the page clears the session.</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const sections=['setup','instructions','testPanel','report'];
+let trials=[],idx=0,active=false,paused=false,practice=false,trialStart=0,timer=null,phaseTimer=null,trialDuration=900,sessionStart=null,sessionMeta={},currentTarget=null,answered=false,seen=0,responses=0,falseHits=0,canvasCtx=$('testCanvas').getContext('2d');
+function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));}
+function clearTimers(){if(timer)clearTimeout(timer);if(phaseTimer)clearTimeout(phaseTimer);timer=phaseTimer=null;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeLocations(n){
+ const points=[];
+ // Degrees here are labels for the test pattern, not calibrated visual angles.
+ const rings=n===24?[5,10,15,20]:[5,10,15,20,25,30];
+ const maxN=n===24?24:40;
+ rings.forEach((r,ri)=>{
+   const count=n===24?[4,8,8,4][ri]:[4,8,8,8,8,4][ri];
+   for(let j=0;j<count;j++){
+    const a=(Math.PI*2*j/count)+(ri%2?Math.PI/count:0);
+    // Normalize for an oval canvas; preserve approximate left/right and upper/lower symmetry.
+    points.push({x:Math.cos(a)*(r/30)*0.39,y:Math.sin(a)*(r/30)*0.39,angle:Math.round((Math.atan2(-Math.sin(a),Math.cos(a))*180/Math.PI+360)%360),ecc:r});
+   }
+ });
+ return points.slice(0,maxN);
+}
+function drawBase(){
+ const c=$('testCanvas'),w=c.width,h=c.height,ctx=canvasCtx;
+ ctx.fillStyle='#777';ctx.fillRect(0,0,w,h);
+ // Background rings are orientation aids only; they do not indicate calibrated angles.
+ ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;
+ [0.13,0.26,0.39].forEach(r=>{ctx.beginPath();ctx.ellipse(w/2,h/2,w*r,h*r,0,0,Math.PI*2);ctx.stroke();});
+ ctx.beginPath();ctx.moveTo(w/2-15,h/2);ctx.lineTo(w/2+15,h/2);ctx.moveTo(w/2,h/2-15);ctx.lineTo(w/2,h/2+15);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+}
+function drawStimulus(p){
+ drawBase();if(!p)return;
+ const c=$('testCanvas'),ctx=canvasCtx;
+ const x=c.width/2+p.x*c.width,y=c.height/2+p.y*c.height;
+ // The stimulus is intentionally simple and screen-dependent; no calibrated luminance is claimed.
+ ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle='#f3f3f3';ctx.fill();
+}
+function drawBlank(){drawBase();}
+function createTrials(){
+ const n=Number($('pattern').value),loc=makeLocations(n);
+ let t=loc.map((p,i)=>({type:'target',p,order:i,result:'not detected',rt:null}));
+ // Add 20% blank catch trials to make indiscriminate responses visible.
+ const blanks=Math.max(4,Math.round(t.length*.2));
+ for(let i=0;i<blanks;i++)t.push({type:'blank',p:null,order:null,result:'blank',rt:null});
+ return shuffle(t);
+}
+function startSetup(isPractice=false){
+ practice=isPractice;sessionMeta={participant:$('patient').value.trim()||'Not provided',eye:$('eye').value,pattern:practice?'Practice':$('pattern').value+' locations',pace:trialDuration};
+ $('instructionTitle').textContent=practice?'Practice round':'Before you begin';
+ $('begin').textContent=practice?'Start practice':'Begin screening';
+ show('instructions');
+}
+function beginTest(){
+ clearTimers();trials=[];
+ if(practice){
+  trials=shuffle([{type:'target',p:{x:-.18,y:-.1,ecc:10,angle:150},result:'not detected',rt:null},{type:'blank',p:null,result:'blank',rt:null},{type:'target',p:{x:.18,y:.1,ecc:10,angle:330},result:'not detected',rt:null},{type:'target',p:{x:0,y:-.2,ecc:15,angle:90},result:'not detected',rt:null}]);
+ }else trials=createTrials();
+ idx=0;seen=0;responses=0;falseHits=0;active=true;paused=false;sessionStart=new Date();show('testPanel');$('seen').classList.remove('hidden');$('pause').textContent='Pause';updateCounters();nextTrial();
+}
+function updateCounters(){
+ $('seenCount').textContent=seen;$('responseCount').textContent=responses;$('falseCount').textContent=falseHits;
+ const total=trials.length;$('progressBar').style.width=(total?idx/total*100:0)+'%';
+ $('progressText').textContent=`Trial ${Math.min(idx+1,total)} of ${total}`;
+}
+function nextTrial(){
+ clearTimers();if(!active)return;
+ if(idx>=trials.length){finishTest();return;}
+ currentTarget=trials[idx];answered=false;
+ $('liveStatus').textContent=currentTarget.type==='target'?'Watch the center; a dot may appear briefly.':'Blank interval — keep watching the center.';
+ drawBlank();
+ const delay=300+Math.random()*350;
+ timer=setTimeout(()=>{
+  if(!active||paused)return;
+  trialStart=performance.now();
+  if(currentTarget.type==='target')drawStimulus(currentTarget.p);else drawBlank();
+  phaseTimer=setTimeout(()=>{
+   if(!active)return;
+   drawBlank();
+   if(!answered&&currentTarget.type==='target')currentTarget.result='not detected';
+   if(!answered&&currentTarget.type==='blank')currentTarget.result='blank';
+   idx++;updateCounters();
+   // Short gap helps distinguish trials and discourages rapid repeated key presses.
+   timer=setTimeout(nextTrial,220);
+  },trialDuration);
+ },delay);
+}
+function registerSeen(){
+ if(!active||paused||answered)return;
+ answered=true;responses++;
+ const rt=Math.max(0,Math.round(performance.now()-trialStart));
+ currentTarget.rt=rt;
+ if(currentTarget.type==='target'){currentTarget.result='seen';seen++;$('liveStatus').textContent='Response recorded.';}
+ else{currentTarget.result='false hit';falseHits++;$('liveStatus').textContent='Response recorded during a blank interval.';}
+ updateCounters();
+}
+function pauseTest(){
+ if(!active)return;
+ paused=!paused;
+ if(paused){clearTimers();drawBase();$('liveStatus').textContent='Paused. Resume when ready.';$('pause').textContent='Resume';}
+ else{$('pause').textContent='Pause';$('liveStatus').textContent='Resuming…';nextTrial();}
+}
+function finishTest(){
+ clearTimers();active=false;paused=false;drawBase();$('seen').classList.add('hidden');
+ if(practice){show('setup');$('liveStatus').textContent='';alert('Practice complete. Start the screening when you are ready.');return;}
+ buildReport();show('report');
+}
+function mapCanvas(title,eye,rows){
+ const card=document.createElement('div');card.className='mapcard';
+ const h=document.createElement('h3');h.textContent=title;h.style.margin='4px 0 8px';h.style.fontSize='1rem';card.appendChild(h);
+ const c=document.createElement('canvas');c.width=440;c.height=360;card.appendChild(c);
+ const ctx=c.getContext('2d');ctx.fillStyle='#777';ctx.fillRect(0,0,c.width,c.height);
+ ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;
+ [0.15,0.3,0.45].forEach(r=>{ctx.beginPath();ctx.ellipse(220,180,440*r,360*r,0,0,Math.PI*2);ctx.stroke();});
+ ctx.beginPath();ctx.moveTo(198,180);ctx.lineTo(242,180);ctx.moveTo(220,158);ctx.lineTo(220,202);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+ rows.filter(t=>t.type==='target').forEach(t=>{
+  const x=220+t.p.x*440,y=180+t.p.y*360;
+  ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);
+  ctx.fillStyle=t.result==='seen'?'#f5f5f5':'#202020';ctx.fill();
+  ctx.strokeStyle=t.result==='seen'?'#fff':'#f5a623';ctx.lineWidth=2;ctx.stroke();
+ });
+ const legend=document.createElement('p');legend.className='tiny';legend.textContent='White dot = response recorded · Dark dot with amber outline = no response recorded. Schematic only; not a clinical sensitivity map.';card.appendChild(legend);
+ return card;
+}
+function buildReport(){
+ const targets=trials.filter(t=>t.type==='target'),detected=targets.filter(t=>t.result==='seen').length,not=targets.length-detected;
+ const pct=targets.length?Math.round(detected/targets.length*100):0;
+ const date=sessionStart?sessionStart.toLocaleString():'Unknown';
+ $('reportDisclaimer').textContent='UNVALIDATED SCREENING ONLY — not a diagnosis, not calibrated, and not comparable with clinical perimetry. Session date: '+date+'.';
+ $('summary').innerHTML='';
+ const box=document.createElement('div');box.className='kpis';
+ const items=[['Participant',sessionMeta.participant],['Eye tested',sessionMeta.eye],['Targets detected',`${detected} / ${targets.length} (${pct}%)`],['Not detected',String(not)],['Blank-interval responses',String(falseHits)],['Pattern',sessionMeta.pattern]];
+ items.forEach(([k,v])=>{const d=document.createElement('div');d.className='kpi';const s=document.createElement('span');s.className='tiny';s.textContent=k;const b=document.createElement('strong');b.style.fontSize='1.05rem';b.textContent=v;d.append(s,b);box.appendChild(d);});
+ $('summary').appendChild(box);
+ $('maps').replaceChildren(mapCanvas('Schematic response map — '+sessionMeta.eye+' eye',sessionMeta.eye,trials));
+ const body=$('detailRows');body.replaceChildren();
+ trials.forEach((t,i)=>{
+  const tr=document.createElement('tr'),vals=[String(i+1),t.type==='blank'?'Blank interval':`Eccentricity label ${t.p.ecc} (schematic)`,t.type==='blank'?'No target':'Brief dot',t.result,t.rt===null?'—':t.rt+' ms'];
+  vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});body.appendChild(tr);
+ });
+}
+function exportCsv(){
+ const rows=[['Participant',sessionMeta.participant],['Eye',sessionMeta.eye],['Pattern',sessionMeta.pattern],['Session date',sessionStart?sessionStart.toISOString():''],[],['Trial','Type','X normalized','Y normalized','Eccentricity label (not calibrated)','Result','Response time ms']];
+ trials.forEach((t,i)=>rows.push([i+1,t.type,t.p?t.p.x:'',t.p?t.p.y:'',t.p?t.p.ecc:'',t.result,t.rt===null?'':t.rt]));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='visual-field-screening.csv';a.click();URL.revokeObjectURL(url);
+}
+$('start').addEventListener('click',()=>{trialDuration=Number($('pace').value);startSetup(false);});
+$('practice').addEventListener('click',()=>{trialDuration=900;startSetup(true);});
+$('begin').addEventListener('click',beginTest);
+$('cancel').addEventListener('click',()=>{clearTimers();show('setup');});
+$('seen').addEventListener('click',registerSeen);
+$('pause').addEventListener('click',pauseTest);
+$('stop').addEventListener('click',()=>{if(confirm('End this screening and create a report from the trials completed so far?')){trials=trials.slice(0,idx+1);finishTest();}});
+$('print').addEventListener('click',()=>window.print());
+$('csv').addEventListener('click',exportCsv);
+$('again').addEventListener('click',()=>{clearTimers();active=false;show('setup');});
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&active){e.preventDefault();registerSeen();}});
+window.addEventListener('blur',()=>{if(active&&!paused){pauseTest();$('liveStatus').textContent='Paused because the browser lost focus. Resume when ready.';}});
+drawBase();
+})();
+</script>
+</body>
+</html>
