@@ -464,13 +464,13 @@ function renderMissionMap(){
 }
 function setText(id,v){$(id).textContent=v}
 const chapterGuides=[
- "Ctrl + A — Select all text.\nCtrl + C — Copy selected text.\nCtrl + V — Paste copied text.\nCtrl + X — Cut selected text so it can be moved.",
- "Ctrl + X — Cut text to move it.\nCtrl + C — Copy text and keep the original.\nCtrl + Z — Undo the last change.",
- "Ctrl + Z — Undo the last change.\nCtrl + Shift + Z / Ctrl + Y — Redo a change you just undid.",
- "Ctrl + F — Find a word or detail in a page.\nReview: Ctrl + A, Ctrl + C, Ctrl + X, Ctrl + V.",
- "Ctrl + T — Open a new tab.\nCtrl + Tab — Move to the next tab.\nCtrl + Shift + Tab — Move to the previous tab.",
- "Ctrl + + — Zoom in.\nCtrl + - — Zoom out.\nCtrl + Shift + . — Increase text size.\nCtrl + Shift + , — Decrease text size.\nCtrl + P — Open print preview.",
- "Search + D — Start Chromebook dictation.\nReview: Ctrl + A, C, X, V, Z, Shift+Z, F, T, Tab, zoom and text size."
+ "NEW COMMANDS\nCtrl + A — Select all text.\nCtrl + C — Copy selected text.\nCtrl + V — Paste copied text.\nCtrl + X — Cut selected text so it can be moved.",
+ "NEW COMMANDS\nCtrl + Z — Undo the last change.\nCtrl + Shift + Z / Ctrl + Y — Redo a change you just undid.\n\nREVIEW\nCtrl + A — Select all.\nCtrl + C — Copy.\nCtrl + X — Cut.\nCtrl + V — Paste.",
+ "REVIEW — NO NEW SHORTCUTS\nCtrl + Z — Undo a change.\nCtrl + Shift + Z / Ctrl + Y — Redo a change.\nCtrl + A — Select all.\nCtrl + C — Copy.\nCtrl + V — Paste.\nUse these tools to test, reverse, and restore relay settings.",
+ "NEW COMMANDS\nCtrl + F — Find a word or detail in a page.\n\nREVIEW\nCtrl + A — Select all.\nCtrl + C — Copy.\nCtrl + X — Cut.\nCtrl + V — Paste.",
+ "NEW COMMANDS\nCtrl + T — Open a new tab.\nCtrl + Tab — Move to the next tab.\nCtrl + Shift + Tab — Move to the previous tab.\n\nREVIEW\nCtrl + A — Select all.\nCtrl + C — Copy.\nCtrl + V — Paste.",
+ "NEW COMMANDS\nCtrl + + — Zoom in.\nCtrl + - — Zoom out.\nCtrl + Shift + . — Increase text size.\nCtrl + Shift + , — Decrease text size.\nCtrl + P — Open print preview.\n\nREVIEW\nCtrl + F — Find.\nCtrl + A — Select all.\nCtrl + C — Copy.\nCtrl + V — Paste.",
+ "NEW COMMANDS\nSearch + D — Start Chromebook dictation.\n\nREVIEW\nCtrl + A — Select all.\nCtrl + C — Copy.\nCtrl + V — Paste.\nCtrl + F — Find.\nCtrl + Z — Undo.\nCtrl + Shift + Z / Ctrl + Y — Redo.\nCtrl + + — Zoom in."
 ];
 function loadChapterIntro(){
  introMode=true;let r=regions[activeRegion];screen("mission");
