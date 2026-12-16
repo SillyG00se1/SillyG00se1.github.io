@@ -17,7 +17,7 @@ body, body :not(svg):not(path){font-size:24px !important}
 <header><div class="brand"><div class="crest">⌘</div><div><h1>Keyboard Kingdom</h1><small>A Chromebook shortcut adventure</small></div></div><div class="stats"><div class="stat">⭐ <b id="stars">0</b></div><div class="stat">Rank: <b id="rank">Recruit</b></div><button id="headerShop" type="button">⭐ Shop</button></div></header>
 <div id="levelUp" hidden role="dialog" aria-modal="true" aria-labelledby="levelTitle"><div class="levelCard"><div class="eyebrow">Rank up!</div><h2 id="levelTitle">New rank unlocked!</h2><div id="levelBadge" class="rankBadge"><span class="badgeIcon">⌨️</span><span id="levelBadgeName">Operator</span></div><p id="levelMessage">Your lifetime stars unlocked a new rank.</p><button class="gold" id="closeLevelUp">Continue</button></div></div><div id="confettiLayer" hidden aria-hidden="true"></div>
 <main>
-<section id="home" class="screen active"><div class="hero"><div class="panel"><div class="eyebrow">Welcome, keyboard adventurer</div><h2>The Kingdom needs your skills.</h2><p>A digital disturbance has scrambled the kingdom's information systems. Join the Rescue Crew, master Chromebook shortcuts, and restore order one mission at a time.</p><div class="field"><label for="student">Select student</label><select id="student"><option value="">Choose a student</option><option value="__new__">+ Add a new student</option></select><input id="newStudent" maxlength="24" placeholder="New student name" aria-label="New student name" hidden></div><div class="actions"><button class="primary" id="enter">Enter the Kingdom</button></div></div><div class="castle" aria-label="Still illustration of a castle">🏰</div></div><div class="sectionhead"><div class="eyebrow">Explore the world</div><h2>Kingdom map</h2></div><div id="map" class="kingdom-map" aria-label="Map of the kingdom"></div><p class="footer">Student progress is saved to the Kingdom database.</p></section>
+<section id="home" class="screen active"><div class="hero"><div class="panel"><div class="eyebrow">Welcome, keyboard adventurer</div><h2>The Kingdom needs your skills.</h2><p>A digital disturbance has scrambled the kingdom's information systems. Join the Rescue Crew, master Chromebook shortcuts, and restore order one mission at a time.</p><div class="field"><label for="student">Select student</label><select id="student"><option value="">Choose a student</option><option value="__new__">+ Add a new student</option></select><input id="newStudent" maxlength="24" placeholder="New student name" aria-label="New student name" hidden></div><div class="actions"><button id="deleteStudent" type="button" disabled>Delete selected student</button></div><div class="actions"><button class="primary" id="enter">Enter the Kingdom</button></div></div><div class="castle" aria-label="Still illustration of a castle">🏰</div></div><div class="sectionhead"><div class="eyebrow">Explore the world</div><h2>Kingdom map</h2></div><div id="map" class="kingdom-map" aria-label="Map of the kingdom"></div><p class="footer">Student progress is saved to the Kingdom database.</p></section>
 <section id="shop" class="screen"><div class="shopTop"><div><div class="eyebrow">Kingdom rewards</div><h2>Star Shop</h2></div><button id="shopBack">← Back</button></div><p>Spend stars on companions, badges, and themes. Your rank is based on lifetime stars, so shopping never lowers it.</p><div class="stat">Available stars: ⭐ <b id="shopBalance">0</b> <span style="margin-left:18px">Lifetime earned: <b id="lifetimeDisplay">0</b></span></div><div id="shopItems" class="shopGrid"></div></section>
 <section id="region" class="screen"><div class="missionhead"><div><div class="eyebrow">Kingdom region</div><h2 id="regionTitle">The Workshop</h2></div><button id="regionBack">← Kingdom map</button></div><div class="panel"><div id="missionMap" class="kingdom-map"></div></div></section>
 <section id="mission" class="screen"><div class="missionhead"><div><div class="eyebrow" id="regionLabel">Region 1 · The Workshop</div><h2 id="missionTitle">The scattered message</h2></div></div><div class="layout"><div class="missionContent"><p class="storyline"><span class="portrait" id="portrait">🧑‍🔧</span><strong id="guide">Tavi the Inventor</strong> <span id="line">found an important message in the workshop for the rescue crew.</span> <span id="task" role="status" aria-live="polite" aria-atomic="true">Select all of the message with Ctrl+A.</span></p><div class="window"><div id="tabStrip" class="tabStrip" hidden></div><div id="portalControls" class="portalControls" hidden><span>Simulated browser keys</span><button type="button" id="newTabKey">Ctrl + T</button><button type="button" id="nextTabKey">Ctrl + Tab</button><button type="button" id="previousTabKey">Ctrl + Shift + Tab</button></div><div class="doc"><div id="editor" class="edit" contenteditable="true" role="textbox" aria-label="Document text" spellcheck="false">The crystal key is hidden beneath the old bridge.</div><div id="findWrap" class="answerWrap" hidden><h3>Find</h3><input id="findInput" aria-label="Find text" placeholder="Search this document"></div><div id="answerWrap" class="answerWrap" hidden><h3 id="answerHeading">Updated warning</h3><div id="answerBox" class="edit" contenteditable="true" role="textbox" aria-label="Updated warning answer" spellcheck="false"></div></div><div id="printPreview" class="printPreview" hidden>Print preview · Ready to print</div></div></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions"><button id="hint">Show a hint</button><button id="reset">Reset</button><button class="gold" id="next" hidden>Next mission →</button><button id="mapBack">← Kingdom map</button></div></div><aside class="side"><button id="shortcutToggle" type="button" hidden>Show shortcut tool</button><div class="panel" id="shortcutPanel"><div id="shortcutHints" class="shortcutHints"><div class="shortcutHint"><strong>Select</strong><div class="keys"><span class="key">Ctrl</span><span class="key">A</span></div></div></div></div><div class="panel"><div class="eyebrow">Mission progress</div><div class="meter"><div><b id="missionNo">1</b><small>Mission</small></div><div><b id="earned">0</b><small>Stars</small></div><div><b id="done">0/4</b><small>Done</small></div></div><div class="bar"><i id="progress"></i></div></div><div id="hintText" class="panel hintText" hidden></div></aside></div></section>
@@ -650,6 +650,7 @@ function renderStudentChoices(names){
  [...names.values()].sort((a,b)=>a.localeCompare(b)).forEach(name=>select.add(new Option(name,name)));
  select.add(new Option("+ Add a new student","__new__"));
  if([...select.options].some(o=>o.value===current))select.value=current;
+ updateDeleteStudentButton();
 }
 async function loadStudentChoices(){
  const names=new Map([["gretchen","Gretchen"],["xavian","Xavian"]]);
@@ -662,10 +663,53 @@ async function loadStudentChoices(){
   renderStudentChoices(names);
  }catch(e){console.error("Student list refresh failed; showing known and cached profiles:",e)}
 }
+function updateDeleteStudentButton(){
+ const selected=$("student").value;
+ $("deleteStudent").disabled=!selected||selected==="__new__";
+}
+async function deleteSelectedStudent(){
+ const selected=$("student").value;
+ if(!selected||selected==="__new__")return;
+ const name=selected,key=keyFor(name);
+ const confirmed=confirm("Permanently delete "+name+" and all of this student's Keyboard Kingdom progress, stars, purchases, and saved lesson position? This cannot be undone.");
+ if(!confirmed)return;
+ const button=$("deleteStudent");
+ button.disabled=true;button.textContent="Deleting…";
+ try{
+  if(!db)throw new Error("The Kingdom database is unavailable.");
+  const {data,error}=await db.from("keyboard_kingdom_progress").delete().eq("student_key",key).select("student_key");
+  if(error)throw error;
+  const hadLocal=Object.prototype.hasOwnProperty.call(localProfiles,key);
+  if(!(data||[]).length&&!hadLocal)throw new Error("No saved profile was found. Nothing was deleted.");
+  delete localProfiles[key];
+  try{localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}catch(e){console.warn("Local profile cache could not be updated after deletion:",e)}
+  try{
+   const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");
+   if(keyFor(legacy.name||"")===key)localStorage.removeItem("keyboardKingdomV1");
+  }catch(e){}
+  if(profileKey===key){
+   student="";profileKey="";support="guided";stars=0;lifetimeStars=0;purchases=[];done=new Set();lastMission=-1;
+   pendingProfileSave=false;pendingRankUp=null;stats();
+  }
+  await loadStudentChoices();
+  $("student").value="";
+  $("newStudent").value="";$("newStudent").hidden=true;
+  updateDeleteStudentButton();
+  alert(name+" and the saved Keyboard Kingdom progress have been deleted.");
+ }catch(e){
+  console.error("Student deletion failed:",e);
+  alert("The student could not be deleted. No local profile data was removed. Please check the connection and try again.");
+ }finally{
+  button.textContent="Delete selected student";
+  updateDeleteStudentButton();
+ }
+}
+$("deleteStudent").addEventListener("click",deleteSelectedStudent);
 $("student").addEventListener("change",()=>{
  const selected=$("student").value;
  $("newStudent").hidden=selected!=="__new__";
  if(!$("newStudent").hidden)$("newStudent").focus();
+ updateDeleteStudentButton();
 });
 function start(){
  // Populate the student menu before any map rendering or network request.
