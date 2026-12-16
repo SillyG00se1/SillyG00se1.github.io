@@ -47,7 +47,8 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 
 <section id="instructions" class="panel hidden">
 <h2 id="instructionTitle">Instructions</h2>
-<p>Keep looking at the small <strong>+</strong> in the center. Small pale dots may appear briefly in different places. Press <span class="key">Space</span> or tap <strong>I saw it</strong> whenever you notice a dot. Do not look toward the dots. Some intervals intentionally have no dot.</p>
+<p id="instructionEye" class="status" aria-live="polite"></p>
+<p>Keep looking at the small <strong>+</strong> in the center. Small pale dots may appear briefly in different places. Press <span class="key">Space</span> or tap <strong>I saw it</strong> whenever you notice a dot. Do not look toward the dots.</p>
 <p>Keep your head still, blink normally, and take a break if your eyes feel tired. This test is not calibrated to a clinical standard.</p>
 <div class="buttonrow"><button id="begin">Begin</button><button id="cancel" class="secondary">Cancel</button></div>
 </section>
@@ -59,7 +60,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 <p class="tiny">Keep your gaze on the center +. Targets are brief and may be subtle. For best results, use a mouse/keyboard and avoid changing browser zoom during the test.</p>
 </div>
 <div>
-<h2 id="testHeading">Screening in progress</h2>
+<h2 id="testHeading">Right eye screening</h2>
 <div class="progress"><div id="progressBar"></div></div>
 <p id="progressText" class="subtle">Preparing…</p>
 <div class="kpis">
@@ -142,6 +143,7 @@ function createTrials(){
 function startSetup(isPractice=false){
  practice=isPractice;sessionMeta={participant:$('patient').value.trim()||'Not provided',eye:$('eye').value,pattern:practice?'Practice':$('pattern').value+' locations',pace:trialDuration};
  $('instructionTitle').textContent=practice?'Practice round':'Before you begin';
+ $('instructionEye').textContent='Eye being tested: '+sessionMeta.eye+' eye. Cover the other eye gently.';
  $('begin').textContent=practice?'Start practice':'Begin screening';
  show('instructions');
 }
@@ -161,7 +163,8 @@ function nextTrial(){
  clearTimers();if(!active)return;
  if(idx>=trials.length){finishTest();return;}
  currentTarget=trials[idx];answered=false;
- $('liveStatus').textContent=currentTarget.type==='target'?'Watch the center; a dot may appear briefly.':'Blank interval — keep watching the center.';
+ $('liveStatus').textContent='Keep looking at the center.';
+ $('testHeading').textContent=(practice?'Practice — ':'')+sessionMeta.eye+' eye';
  drawBlank();
  const delay=300+Math.random()*350;
  timer=setTimeout(()=>{
@@ -184,8 +187,9 @@ function registerSeen(){
  answered=true;responses++;
  const rt=Math.max(0,Math.round(performance.now()-trialStart));
  currentTarget.rt=rt;
- if(currentTarget.type==='target'){currentTarget.result='seen';seen++;$('liveStatus').textContent='Response recorded.';}
- else{currentTarget.result='false hit';falseHits++;$('liveStatus').textContent='Response recorded during a blank interval.';}
+ if(currentTarget.type==='target'){currentTarget.result='seen';seen++;}
+ else{currentTarget.result='false hit';falseHits++;}
+ $('liveStatus').textContent='Response recorded.';
  updateCounters();
 }
 function pauseTest(){
