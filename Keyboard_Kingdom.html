@@ -228,7 +228,8 @@ add(0,"Send the workshop directions","Select the directions, copy them, and plac
  step("Paste the directions into the dispatch note.","Place the copy in the blank note.",()=>normalize($("answerBox").innerText)==="Take the eastern path. Stop at the blue door. Wait for the Scout.")
 ],{answer:true,answerTitle:"Dispatch note",line:"The Rescue Crew now has a copy of Tavi's directions.",portrait:"🧑‍🔧",guide:"Tavi the Inventor"});
 add(0,"The Workshop handoff","Copy the complete message and paste it into the crew's handoff box.","Ctrl + A / Ctrl + C / Ctrl + V","Select, copy, paste","Workshop handoff: The crystal key is safe. The eastern route is clear.",[
- step("Copy the complete handoff message and paste it into the box below.","Select the whole message, make a copy, and put the copy in the handoff box.",()=>state.copied==="Workshop handoff: The crystal key is safe. The eastern route is clear."&&normalize($("answerBox").innerText)==="Workshop handoff: The crystal key is safe. The eastern route is clear.")
+ step("Select the complete handoff message and copy it with Ctrl+C.","Highlight the whole message, then press Ctrl+C.",()=>state.copied==="Workshop handoff: The crystal key is safe. The eastern route is clear."),
+ step("Paste the copied message into the crew's handoff box with Ctrl+V.","Click the blank handoff box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Workshop handoff: The crystal key is safe. The eastern route is clear.")
 ],{answer:true,answerTitle:"Crew handoff",line:"The Workshop's clues are gathered. The crew leaves for the Moving District.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Correct the cargo label","Replace “glass lens” with “signal lens.”","Ctrl + Z","Edit text","Cargo: copper wire, glass lens, power crystal.",[
  step("Change “glass lens” to “signal lens.”","Select only the two words and type the corrected label.",()=>normalize($("editor").innerText)==="Cargo: copper wire, signal lens, power crystal.")
@@ -240,7 +241,8 @@ add(1,"Restore the corrected label","Redo the edit so the crate shows the approv
  step("Redo the approved edit.","Restore “signal lens” as the cargo label.",()=>normalize($("editor").innerText)==="Cargo: copper wire, signal lens, power crystal."&&state.redo>0)
 ],{line:"The quartermaster approves the correction. Restore it to the manifest.",portrait:"🧭",guide:"Rin the Scout",lockedEditor:true,initialRedo:"Cargo: copper wire, signal lens, power crystal."});
 add(1,"Send a duplicate manifest","Copy the cargo manifest and paste it into the dispatch box.","Ctrl + A / Ctrl + C / Ctrl + V","Copy and paste","Cargo manifest: copper wire, signal lens, power crystal.",[
- step("Select the manifest, copy it, and paste it into the dispatch box.","Keep the original manifest intact and place a duplicate in the blank box.",()=>state.copied==="Cargo manifest: copper wire, signal lens, power crystal."&&normalize($("answerBox").innerText)==="Cargo manifest: copper wire, signal lens, power crystal.")
+ step("Select the complete manifest and copy it with Ctrl+C.","Keep the original manifest intact and copy the complete line.",()=>state.copied==="Cargo manifest: copper wire, signal lens, power crystal."),
+ step("Paste the copied manifest into the dispatch box with Ctrl+V.","Click the blank dispatch box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Cargo manifest: copper wire, signal lens, power crystal.")
 ],{answer:true,answerTitle:"Dispatch manifest",line:"A duplicate travels with the next supply cart.",portrait:"🧭",guide:"Rin the Scout"});
 add(1,"Reroute the supply cart","Move the destination into the new route box, leaving the cargo details behind.","Ctrl + X / Ctrl + V","Cut and paste","Destination: North Depot. Cargo: signal lens.",[
 step("Select only “North Depot,” cut it with Ctrl+X, and paste it into the route box.","Highlight “North Depot,” press Ctrl+X, then click the blank route box and press Ctrl+V.",()=>state.cut==="North Depot"&&!$("editor").innerText.includes("North Depot")&&routeText($("answerBox").innerText)==="North Depot")
@@ -266,7 +268,8 @@ add(2,"Repair the power note","Change LOW to STABLE, then undo and redo the corr
  step("Redo the correction.","Restore STABLE.",()=>normalize($("editor").innerText)==="Power level: STABLE."&&state.redo>0)
 ],{line:"Byte has isolated a second fault in the power supply.",portrait:"🤖",guide:"Byte the Robot"});
 add(2,"Copy the stable settings","Copy the final power setting into the repair report.","Ctrl + A / Ctrl + C / Ctrl + V","Copy and paste","Power level: STABLE.",[
- step("Copy the setting and paste it into the report.","Select the line, copy it, and paste the duplicate below.",()=>state.copied==="Power level: STABLE."&&normalize($("answerBox").innerText)==="Power level: STABLE.")
+ step("Select the complete power setting and copy it with Ctrl+C.","Copy the full line while leaving the original unchanged.",()=>state.copied==="Power level: STABLE."),
+ step("Paste the copied setting into the repair report with Ctrl+V.","Click the blank report and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Power level: STABLE.")
 ],{answer:true,answerTitle:"Repair report",line:"The Archivist needs a permanent record of the repair.",portrait:"📚",guide:"The Archivist"});
 add(2,"Confirm the relay sequence","Set the relay to READY, undo the test, redo it, and copy the final status.","Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y / Ctrl + C","Combined repair sequence","Relay sequence: WAIT.",[
  step("Change WAIT to READY.","Edit the status.",()=>normalize($("editor").innerText)==="Relay sequence: READY."),
@@ -282,7 +285,8 @@ add(3,"Find the matching record","Search for BEACON and select the sentence that
  step("Select the sentence that gives its location and copy it with Ctrl+C.","Highlight “The beacon rests beneath the eastern tower,” then press Ctrl+C.",()=>getSelection().toString().trim()==="The beacon rests beneath the eastern tower."&&state.copied==="The beacon rests beneath the eastern tower.")
 ],{find:true,line:"A search result points to a sentence that must be copied into evidence.",portrait:"📚",guide:"The Archivist"});
 add(3,"Copy the source line","Copy the selected source line into the evidence box.","Ctrl + C / Ctrl + V","Copy and paste","Source record: The beacon rests beneath the eastern tower.",[
- step("Select the source line, copy it, and paste it into the evidence box.","Keep the original record unchanged.",()=>state.copied==="Source record: The beacon rests beneath the eastern tower."&&normalize($("answerBox").innerText)==="Source record: The beacon rests beneath the eastern tower.")
+ step("Select the complete source line and copy it with Ctrl+C.","Keep the original record unchanged and copy the full line.",()=>state.copied==="Source record: The beacon rests beneath the eastern tower."),
+ step("Paste the copied source line into the evidence box with Ctrl+V.","Click the blank evidence box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Source record: The beacon rests beneath the eastern tower.")
 ],{answer:true,answerTitle:"Evidence copy",line:"The original source is preserved while a copy goes to the crew.",portrait:"📚",guide:"The Archivist"});
 add(3,"Remove the misleading entry","Find the false entry and remove it from the archive copy.","Ctrl + F / Ctrl + X","Find and cut","Verified: The beacon carries the kingdom signal. False entry: The beacon is a decoy.",[
  step("Find FALSE ENTRY.","Search for FALSE ENTRY.",()=>state.find>0&&normalize($("findInput").value).toLowerCase()==="false entry"),
@@ -314,7 +318,8 @@ add(4,"Open the command portal","Create another portal and travel forward until 
 ],{tabs:true,line:"The crew creates a direct route to the command center.",portrait:"🤖",guide:"Byte the Robot"});
 add(4,"Carry the beacon code","Return to the first portal, copy the code, and paste it into the command route.","Ctrl + Shift + Tab / Ctrl + A / Ctrl + C / Ctrl + V","Independent portal task","Beacon route code: ROYAL-7.",[
  step("Return to the first portal.","Use previous-tab until the first portal is active.",()=>state.activeTab===0),
- step("Copy the complete route code and paste it into the route card.","Select the code, copy it, and place the duplicate in the blank card.",()=>state.copied==="Beacon route code: ROYAL-7."&&normalize($("answerBox").innerText)==="Beacon route code: ROYAL-7.")
+ step("Select the complete route code and copy it with Ctrl+C.","Keep the original code in place and copy the full line.",()=>state.copied==="Beacon route code: ROYAL-7."),
+ step("Paste the copied route code into the route card with Ctrl+V.","Click the blank route card and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Beacon route code: ROYAL-7.")
 ],{tabs:true,answer:true,answerTitle:"Command route card",line:"The route code reaches the command portal without losing the archive.",portrait:"🤖",guide:"Byte the Robot"});
 add(5,"Enlarge the map","Zoom in so the route map is easier to inspect.","Ctrl + +","Zoom in","Royal Beacon route map: eastern tower to command center.",[
  step("Zoom in on the route map.","Use the browser zoom-in shortcut.",()=>state.zoom>0)
@@ -332,7 +337,8 @@ add(5,"Prepare a print preview","Open the print preview for the final route repo
 ],{print:true,line:"The Archivist prepares a paper copy for the command center.",portrait:"📚",guide:"The Archivist"});
 add(5,"Review and format the report","Find the route, copy the report, enlarge it for inspection, then return to normal zoom.","Ctrl + F / Ctrl + A / Ctrl + C / Ctrl + + / Ctrl + -","Combined review","Command route: Eastern Tower. Beacon code: ROYAL-7.",[
  step("Find ROYAL.","Search for ROYAL.",()=>state.find>0&&normalize($("findInput").value).toLowerCase()==="royal"),
- step("Copy the complete report into the report box.","Select all, copy, and paste the report.",()=>state.copied==="Command route: Eastern Tower. Beacon code: ROYAL-7."&&normalize($("answerBox").innerText)==="Command route: Eastern Tower. Beacon code: ROYAL-7."),
+ step("Select the complete report and copy it with Ctrl+C.","Keep the original report unchanged and copy the full line.",()=>state.copied==="Command route: Eastern Tower. Beacon code: ROYAL-7."),
+ step("Paste the copied report into the report box with Ctrl+V.","Click the blank report box and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Command route: Eastern Tower. Beacon code: ROYAL-7."),
  step("Zoom in to inspect the report.","Increase browser zoom.",()=>state.zoom>0),
  step("Return to normal zoom.","Decrease browser zoom.",()=>state.zoom===0)
 ],{find:true,answer:true,answerTitle:"Formatted report",line:"The report is ready for the final journey.",portrait:"📚",guide:"The Archivist"});
@@ -351,7 +357,8 @@ add(6,"Reverse the false signal","Change FALSE to TRUE, undo the test, and redo 
  step("Redo the approved authorization.","Restore TRUE.",()=>normalize($("editor").innerText)==="Beacon authorization: TRUE."&&state.redo>0)
 ],{line:"The first activation test was reversed. The verified authorization must now be restored.",portrait:"🤖",guide:"Byte the Robot"});
 add(6,"Deliver the final signal","Copy the authorization and paste it into the final signal record.","Ctrl + A / Ctrl + C / Ctrl + V","Copy and paste","Beacon authorization: TRUE.",[
- step("Copy the authorization and paste it into the final signal record.","Select the complete line, copy it, and paste it into the blank record.",()=>state.copied==="Beacon authorization: TRUE."&&normalize($("answerBox").innerText)==="Beacon authorization: TRUE.")
+ step("Select the complete authorization and copy it with Ctrl+C.","Copy the full line while leaving the original unchanged.",()=>state.copied==="Beacon authorization: TRUE."),
+ step("Paste the copied authorization into the final signal record with Ctrl+V.","Click the blank record and press Ctrl+V.",()=>normalize($("answerBox").innerText)==="Beacon authorization: TRUE.")
 ],{answer:true,answerTitle:"Final signal record",line:"The Archivist records the restored authorization for the kingdom.",portrait:"📚",guide:"The Archivist"});
 add(6,"The crew's final review","Find the source, duplicate the message, and prepare the confirmation.","Ctrl + F / Ctrl + A / Ctrl + C / Ctrl + V","Independent multi-step review","Source: The Royal Beacon carries the original signal.",[
  step("Find ORIGINAL in the source.","Search for ORIGINAL.",()=>state.find>0&&normalize($("findInput").value).toLowerCase()==="original"),
@@ -470,12 +477,14 @@ function load(){
  $("hint").hidden=false;$("hint").disabled=false;$("hint").textContent="Show a hint";$("reset").hidden=false;$("next").hidden=true;
  const labels={"Ctrl + A":"Select","Ctrl + C":"Copy","Ctrl + V":"Paste","Ctrl + X":"Cut","Ctrl + F":"Find","Search + D":"Dictation","Ctrl + T":"New tab","Ctrl + Tab":"Next tab","Ctrl + Shift + Tab":"Previous tab","Ctrl + +":"Zoom in","Ctrl + -":"Zoom out","Ctrl + Z":"Undo","Ctrl + Y":"Redo"};
  $("shortcutHints").innerHTML="";
- if(support!=="challenge"){
+ const lessonNumber=missions.filter((x,i)=>x.region===m.region&&i<=current).length;
+ const showChapterGuide=support!=="challenge"&&lessonNumber<=3;
+ if(showChapterGuide){
   chapterGuides[m.region].split("\n").forEach(line=>{
    const row=document.createElement("div");row.className="shortcutHint";
    row.textContent=line;row.style.fontWeight="800";$("shortcutHints").appendChild(row);
   });
- }else{
+ }else if(support==="challenge"){
   m.shortcut.split(" / ").forEach(part=>{
    const row=document.createElement("div");row.className="shortcutHint";
    const label=document.createElement("strong");label.textContent=labels[part]||m.meaning;row.appendChild(label);
@@ -484,7 +493,7 @@ function load(){
    row.appendChild(keys);$("shortcutHints").appendChild(row);
   });
  }
- $("shortcutPanel").hidden=support==="challenge";$("shortcutToggle").hidden=support!=="challenge";$("shortcutToggle").textContent="Show shortcut tool";$("hint").textContent="Show a hint";$("hint").disabled=false;
+ $("shortcutPanel").hidden=!showChapterGuide;$("shortcutToggle").hidden=support!=="challenge";$("shortcutToggle").textContent="Show shortcut tool";$("hint").textContent="Show a hint";$("hint").disabled=false;
  $("mapBack").textContent=done.has(current)?"← Replay lessons":"← Kingdom map";stats();$("editor").focus();
 }
 async function next(){
