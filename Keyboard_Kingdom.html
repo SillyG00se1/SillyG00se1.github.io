@@ -626,8 +626,8 @@ $("enter").onclick=async()=>{
  if(!name){alert("Choose a student or enter a new name.");return}
  $("enter").disabled=true;
  try{
-  // Keep profile/network failures separate from later screen-rendering errors.
-  await loadProfile(name);
+  // A profile selected from the menu is already loaded; only fetch/create when entering a new name.
+  if(profileKey!==keyFor(name))await loadProfile(name);
  }catch(e){
   alert("Could not load or create this student's profile. No existing student progress was deleted. Please check the connection and try again.");
   console.error("Student profile load/create failed:",e);
@@ -714,11 +714,38 @@ async function deleteSelectedStudent(){
  }
 }
 $("deleteStudent").addEventListener("click",deleteSelectedStudent);
-$("student").addEventListener("change",()=>{
+let studentSelectionRequest=0;
+$("student").addEventListener("change",async()=>{
  const selected=$("student").value;
+ const request=++studentSelectionRequest;
  $("newStudent").hidden=selected!=="__new__";
- if(!$("newStudent").hidden)$("newStudent").focus();
  updateDeleteStudentButton();
+ if(selected==="__new__"){
+  $("newStudent").focus();
+  return;
+ }
+ if(!selected){
+  student="";profileKey="";support="guided";stars=0;lifetimeStars=0;purchases=[];done=new Set();lastMission=-1;
+  pendingProfileSave=false;pendingRankUp=null;
+  stats();map();
+  return;
+ }
+ const button=$("enter"),originalLabel=button.textContent;
+ button.disabled=true;button.textContent="Loading profile…";
+ try{
+  await loadProfile(selected);
+  if(request!==studentSelectionRequest||$("student").value!==selected)return;
+  stats();map();
+ }catch(e){
+  if(request===studentSelectionRequest){
+   console.error("Student selection profile load failed:",e);
+   alert("Could not load this student's profile. Their saved progress has not been changed. Please check the connection and try again.");
+  }
+ }finally{
+  if(request===studentSelectionRequest){
+   button.disabled=false;button.textContent=originalLabel;
+  }
+ }
 });
 function start(){
  // Populate the student menu before any map rendering or network request.
