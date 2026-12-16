@@ -365,26 +365,26 @@ add(6,"Restore the Royal Beacon","Use the evidence and route to complete the res
  step("Type BEACON RESTORED in the dictation field.","Enter the exact phrase BEACON RESTORED.",()=>normalize($("answerBox").innerText).toUpperCase()==="BEACON RESTORED")
 ],{answer:true,answerTitle:"Royal Beacon transmission",find:true,dictation:true,line:"The Static fades. Tavi, Rin, Byte, and the Archivist watch as the Royal Beacon shines again. The Kingdom's messages are safe because you can now find, move, restore, and share information independently.",portrait:"👑",guide:"The Archivist"});
 
-let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
+let student="",profileKey="",support="guided",stars=0,lifetimeStars=0,purchases=[],done=new Set(),current=0,lastMission=-1,clipboard="",undo=[],redo=[],stepIndex=0,hintUsed=false,passed=false,activeRegion=0,introMode=false,state={},lastState="",localProfiles={},inputGroupTarget=null,pendingShortcutCheck=false,shortcutPasteChecked=false,pendingProfileSave=false,completionSaving=false,nextBusy=false,pendingRankUp=null;
 try{const cached=JSON.parse(localStorage.getItem("keyboardKingdomProfilesV1")||"{}");if(cached&&typeof cached==="object"&&!Array.isArray(cached))localProfiles=cached}catch(e){}
 function normalize(v){return String(v||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
 function routeText(value){return String(value||"").trim().replace(/^[“”"'‘’]+|[“”"'‘’]+$/g,"").replace(/[.,;:!?]+$/g,"").trim()}
 function keyFor(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
-function persistLocal(){if(!profileKey)return;try{localProfiles[profileKey]={name:student,stars,lifetimeStars,purchases,done:[...done]};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}catch(e){console.warn("Local profile cache could not be updated; cloud save remains authoritative.",e)}}
-async function saveProfile(){if(!profileKey)throw new Error("No active student profile.");const row={student_key:profileKey,student_name:student,support,stars,lifetime_stars:lifetimeStars,purchases,completed_missions:[...done],updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
+function persistLocal(){if(!profileKey)return;try{localProfiles[profileKey]={name:student,stars,lifetimeStars,purchases,done:[...done],lastMission};localStorage.setItem("keyboardKingdomProfilesV1",JSON.stringify(localProfiles))}catch(e){console.warn("Local profile cache could not be updated; cloud save remains authoritative.",e)}}
+async function saveProfile(){if(!profileKey)throw new Error("No active student profile.");const row={student_key:profileKey,student_name:student,support,stars,lifetime_stars:lifetimeStars,purchases,completed_missions:[...done],last_mission:lastMission,updated_at:new Date().toISOString()};const {error}=await db.from("keyboard_kingdom_progress").upsert(row,{onConflict:"student_key"});if(error)throw error;persistLocal()}
 function normalizeDone(values){return new Set((Array.isArray(values)?values:[]).filter(v=>typeof v==="number"||(typeof v==="string"&&v.trim()!==""&&Number.isInteger(Number(v)))).map(Number).filter(v=>Number.isInteger(v)&&v>=0&&v<missions.length))}
 async function loadProfile(name){
  const nextKey=keyFor(name);
- const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,stars,lifetime_stars,purchases,completed_missions").eq("student_key",nextKey).maybeSingle();
+ const {data,error}=await db.from("keyboard_kingdom_progress").select("student_name,stars,lifetime_stars,purchases,completed_missions,last_mission").eq("student_key",nextKey).maybeSingle();
  if(error)throw error;
  let old=localProfiles[nextKey];
  if(!old){try{const legacy=JSON.parse(localStorage.getItem("keyboardKingdomV1")||"{}");if(keyFor(legacy.name||"")===nextKey)old=legacy}catch(e){}}
- const previous={student,profileKey,support,stars,lifetimeStars,purchases,done};
+ const previous={student,profileKey,support,stars,lifetimeStars,purchases,done,lastMission};
  student=data?.student_name||name;profileKey=nextKey;
- if(data){stars=data.stars!==null&&data.stars!==undefined&&Number.isFinite(Number(data.stars))?Number(data.stars):(Number(old?.stars)||0);const savedLifetime=data.lifetime_stars!==null&&data.lifetime_stars!==undefined&&Number.isFinite(Number(data.lifetime_stars))?Number(data.lifetime_stars):(Number(old?.lifetimeStars)||0);lifetimeStars=Math.max(stars,savedLifetime,Number(old?.lifetimeStars)||0);purchases=[...new Set([...(Array.isArray(data.purchases)?data.purchases:[]),...(Array.isArray(old?.purchases)?old.purchases:[])])];done=normalizeDone([...(Array.isArray(data.completed_missions)?data.completed_missions:[]),...(Array.isArray(old?.done)?old.done:[])])}
- else{stars=Number(old?.stars)||0;lifetimeStars=Math.max(stars,Number(old?.lifetimeStars)||0);purchases=Array.isArray(old?.purchases)?old.purchases:[];done=normalizeDone(old?.done)}
+ if(data){stars=data.stars!==null&&data.stars!==undefined&&Number.isFinite(Number(data.stars))?Number(data.stars):(Number(old?.stars)||0);const savedLifetime=data.lifetime_stars!==null&&data.lifetime_stars!==undefined&&Number.isFinite(Number(data.lifetime_stars))?Number(data.lifetime_stars):(Number(old?.lifetimeStars)||0);lifetimeStars=Math.max(stars,savedLifetime,Number(old?.lifetimeStars)||0);purchases=[...new Set([...(Array.isArray(data.purchases)?data.purchases:[]),...(Array.isArray(old?.purchases)?old.purchases:[])])];done=normalizeDone([...(Array.isArray(data.completed_missions)?data.completed_missions:[]),...(Array.isArray(old?.done)?old.done:[])]);lastMission=Number.isInteger(data.last_mission)&&data.last_mission>=0&&data.last_mission<missions.length?data.last_mission:(Number.isInteger(old?.lastMission)?old.lastMission:-1)}
+ else{stars=Number(old?.stars)||0;lifetimeStars=Math.max(stars,Number(old?.lifetimeStars)||0);purchases=Array.isArray(old?.purchases)?old.purchases:[];done=normalizeDone(old?.done);lastMission=Number.isInteger(old?.lastMission)?old.lastMission:-1}
  support="guided";pendingProfileSave=false;pendingRankUp=null;
- if(!data){try{await saveProfile()}catch(e){student=previous.student;profileKey=previous.profileKey;support=previous.support;stars=previous.stars;lifetimeStars=previous.lifetimeStars;purchases=previous.purchases;done=previous.done;stats();throw e}}
+ if(!data){try{await saveProfile()}catch(e){student=previous.student;profileKey=previous.profileKey;support=previous.support;stars=previous.stars;lifetimeStars=previous.lifetimeStars;purchases=previous.purchases;done=previous.done;lastMission=previous.lastMission;stats();throw e}}
  stats();persistLocal();
 }
 const ranks=[{name:"Recruit",threshold:0,icon:"🛡️"},{name:"Operator",threshold:12,icon:"⌨️"},{name:"Signal Master",threshold:25,icon:"📡"},{name:"Keyboard Guardian",threshold:45,icon:"👑"}];
@@ -454,7 +454,7 @@ function readState(){return JSON.stringify([$("editor").innerHTML,$("answerBox")
 function restoreState(s){let a=JSON.parse(s);$("editor").innerHTML=a[0];$("answerBox").innerHTML=a[1];lastState=readState();inputGroupTarget=null}
 function recordUndo(){const now=readState();if(lastState!==now){undo.push(lastState);if(undo.length>40)undo.shift();lastState=now;redo=[]}inputGroupTarget=null;state.undo=0;state.redo=0;state.selectAll=false}
 function load(){
- introMode=false;screen("mission");$("mapBack").textContent="← Kingdom map";const m=missions[current];support=m.region===0?"guided":m.region<=2?"standard":"challenge";freshState();
+ introMode=false;lastMission=current;persistLocal();saveProfile().catch(e=>console.warn("Resume position could not be saved yet:",e));screen("mission");$("mapBack").textContent="← Kingdom map";const m=missions[current];support=m.region===0?"guided":m.region<=2?"standard":"challenge";freshState();
  $("missionTitle").textContent=m.title;$("regionLabel").textContent="Region "+(m.region+1)+" · "+regions[m.region][1];
  $("portrait").textContent=m.portrait||regions[m.region][4];$("guide").textContent=m.guide||regions[m.region][3];$("line").textContent=m.line||regions[m.region][5];
  $("task").textContent=m.steps[0].task;$("missionNo").textContent=(current+1)+"/"+missions.length;
@@ -636,7 +636,12 @@ $("enter").onclick=async()=>{
   alert("The student profile loaded, but the kingdom screen could not be opened. Please try again.");
  }finally{$("enter").disabled=false}
 };
-function startAdventure(){const nextRegion=firstUnfinishedRegion();if(nextRegion<0){showCampaignComplete();return}activeRegion=nextRegion;loadChapterIntro()}
+function startAdventure(){
+ const saved=Number.isInteger(lastMission)&&lastMission>=0&&lastMission<missions.length?lastMission:-1;
+ if(saved>=0&&!done.has(saved)){current=saved;activeRegion=missions[saved].region;load();return}
+ const nextRegion=firstUnfinishedRegion();if(nextRegion<0){showCampaignComplete();return}
+ activeRegion=nextRegion;loadChapterIntro();
+}
 
 function renderStudentChoices(names){
  const select=$("student"),current=select.value;
