@@ -778,7 +778,8 @@ function renderTabs(){$("tabStrip").hidden=false;$("tabStrip").innerHTML="";for(
 function trackInput(e){if(passed)return;const now=readState();if(now!==lastState){const typing=["insertText","deleteContentBackward","deleteContentForward"].includes(e.inputType),sameGroup=typing&&inputGroupTarget===e.currentTarget;if(!sameGroup){undo.push(lastState);if(undo.length>40)undo.shift()}redo=[];lastState=now;inputGroupTarget=typing?e.currentTarget:null;state.undo=0;state.redo=0;state.selectAll=false}checkStep(e.inputType==="insertFromPaste")}
 document.addEventListener("keydown",e=>{
  if(!arcadeRun||arcadeRun.gameId!=="defend-kingdom"||!$("arcade").classList.contains("active")||arcadeRun.answered)return;
- if(["Control","Shift","Alt","Meta"].includes(e.key))return;
+ if(["Control","Shift","Alt","Meta","Tab","Enter","Escape","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+ if(!e.ctrlKey&&!e.metaKey&&!/^[a-z]$/i.test(e.key))return;
  if(e.ctrlKey||e.metaKey)e.preventDefault();
  const q=arcadeRun.question;if(!q)return;const key=e.key.toLowerCase();let correct=false;
  if(q.skill.shortcut==="Ctrl + Shift + Z / Ctrl + Y")correct=(e.ctrlKey&&!e.metaKey&&((key==="y"&&!e.shiftKey)||(key==="z"&&e.shiftKey)));
