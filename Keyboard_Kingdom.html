@@ -475,7 +475,25 @@ const arcadePowerups=[
 {id:"star-multiplier",name:"Star Multiplier",icon:"⭐",price:12,description:"Double the stars earned in this challenge."}
 ];
 const arcadeGameNames={"treasure-rush":"Treasure Rush","defend-kingdom":"Defend the Kingdom","spell-sprint":"Spell Sprint"};
-function arcadeSkills(){const found=new Map();missions.forEach(m=>{if(!regionUnlocked(m.region))return;String(m.shortcut||"").split(" / ").forEach(shortcut=>{const key=normalize(shortcut);if(key&&!found.has(key))found.set(key,{shortcut:key,meaning:m.meaning||"Use the keyboard shortcut",region:m.region})})});return [...found.values()]}
+const arcadeSkillCatalog=[
+ {region:0,shortcut:"Ctrl + A",meaning:"Select all text"},
+ {region:0,shortcut:"Ctrl + C",meaning:"Copy selected text"},
+ {region:0,shortcut:"Ctrl + V",meaning:"Paste copied text"},
+ {region:0,shortcut:"Ctrl + X",meaning:"Cut selected text"},
+ {region:1,shortcut:"Ctrl + Z",meaning:"Undo the last change"},
+ {region:1,shortcut:"Ctrl + Shift + Z / Ctrl + Y",meaning:"Redo the last undone change"},
+ {region:3,shortcut:"Ctrl + F",meaning:"Find text on the page"},
+ {region:4,shortcut:"Ctrl + T",meaning:"Open a new browser tab"},
+ {region:4,shortcut:"Ctrl + Tab",meaning:"Move to the next tab"},
+ {region:4,shortcut:"Ctrl + Shift + Tab",meaning:"Move to the previous tab"},
+ {region:5,shortcut:"Ctrl + +",meaning:"Zoom in"},
+ {region:5,shortcut:"Ctrl + -",meaning:"Zoom out"},
+ {region:5,shortcut:"Ctrl + Shift + .",meaning:"Increase text size"},
+ {region:5,shortcut:"Ctrl + Shift + ,",meaning:"Decrease text size"},
+ {region:5,shortcut:"Ctrl + P",meaning:"Open print preview"},
+ {region:6,shortcut:"Search + D",meaning:"Start Chromebook dictation"}
+];
+function arcadeSkills(){return arcadeSkillCatalog.filter(skill=>regionUnlocked(skill.region)&&missions.some(m=>m.region===skill.region&&String(m.shortcut||"").includes(skill.shortcut)))}
 function renderArcadeShop(){
  $("arcadeBalance").textContent=stars;const total=arcadePowerups.reduce((n,p)=>n+(Number(powerupInventory[p.id])||0),0);
  $("arcadeInventorySummary").textContent=total?arcadePowerups.map(p=>(Number(powerupInventory[p.id])||0)>0?p.icon+" "+powerupInventory[p.id]:"").filter(Boolean).join(" · "):"None";
