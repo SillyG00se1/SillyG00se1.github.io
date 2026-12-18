@@ -79,10 +79,12 @@ function scaffoldInstruction(value){
  t=t.replace(/Click the simulated Ctrl\+T key(?: below the document)?(?: twice)?\./gi,m=>/twice/i.test(m)?"Open two new browser tabs.":"Open a new browser tab.");
  t=t.replace(/Click the simulated Ctrl\+Shift\+Tab key(?: twice)?\./gi,m=>/twice/i.test(m)?"Move back two browser tabs.":"Move to the previous browser tab.");
  t=t.replace(/Click the simulated Ctrl\+Tab key(?: twice)?\./gi,m=>/twice/i.test(m)?"Move forward two browser tabs.":"Move to the next browser tab.");
+ t=t.replace(/\bFind (.+?) with Ctrl\s*\+\s*F\./gi,"Open Find and search for $1.");
  t=t.replace(/\bPress\s+(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+|\s+and\s+[+,-])(?:\s*\/\s*(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+))*\s+to\s+/gi,"");
  t=t.replace(/\b(?:and\s+)?use\s+(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+|\s+and\s+[+,-])\s+to\s+(cut|copy|paste)\s+it/gi,(m,verb)=>"and "+verb+" it");
  t=t.replace(/\s+(?:with|using|and\s+press(?:ing)?|then\s+press(?:ing)?|press(?:ing)?)\s+(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+|\s+and\s+[+,-])(?:\s*\/\s*(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+))*/gi,"");
  t=t.replace(/\s+,/g,",").replace(/,\s*(?:then)?\s*\./gi,".").replace(/\bthen\s*\./gi,".").replace(/\s{2,}/g," ").replace(/\s+([.,])/g,"$1").trim();
+ if(t)t=t.charAt(0).toUpperCase()+t.slice(1);
  if(t&&!/[.!?]$/.test(t))t+=".";
  return t;
 }
