@@ -73,7 +73,24 @@ let missions=[];
    - checkStep advances exactly one validated step per action; do not restore auto-skip loops.
    - Undo-only lessons seed initialUndo; redo-only lessons seed initialRedo.
 */
-function add(region,title,task,shortcut,meaning,doc,steps,extra={}){missions.push({region,title,task,shortcut,meaning,doc,steps,...extra})}
+const lessonCountByRegion=Array(regions.length).fill(0);
+function scaffoldInstruction(value){
+ let t=String(value||"");
+ t=t.replace(/Click the simulated Ctrl\+T key(?: below the document)?(?: twice)?\./gi,m=>/twice/i.test(m)?"Open two new browser tabs.":"Open a new browser tab.");
+ t=t.replace(/Click the simulated Ctrl\+Shift\+Tab key(?: twice)?\./gi,m=>/twice/i.test(m)?"Move back two browser tabs.":"Move to the previous browser tab.");
+ t=t.replace(/Click the simulated Ctrl\+Tab key(?: twice)?\./gi,m=>/twice/i.test(m)?"Move forward two browser tabs.":"Move to the next browser tab.");
+ t=t.replace(/\bPress\s+(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+|\s+and\s+[+,-])(?:\s*\/\s*(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+))*\s+to\s+/gi,"");
+ t=t.replace(/\b(?:and\s+)?use\s+(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+|\s+and\s+[+,-])\s+to\s+(cut|copy|paste)\s+it/gi,(m,verb)=>"and "+verb+" it");
+ t=t.replace(/\s+(?:with|using|and\s+press(?:ing)?|then\s+press(?:ing)?|press(?:ing)?)\s+(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+|\s+and\s+[+,-])(?:\s*\/\s*(?:Ctrl|Search)\s*(?:\+\s*(?:Shift\s*\+\s*)?[A-Za-z+.,-]+))*/gi,"");
+ t=t.replace(/\s+,/g,",").replace(/,\s*(?:then)?\s*\./gi,".").replace(/\bthen\s*\./gi,".").replace(/\s{2,}/g," ").replace(/\s+([.,])/g,"$1").trim();
+ if(t&&!/[.!?]$/.test(t))t+=".";
+ return t;
+}
+function add(region,title,task,shortcut,meaning,doc,steps,extra={}){
+ const lessonNumber=lessonCountByRegion[region]||0;lessonCountByRegion[region]=lessonNumber+1;
+ if(lessonNumber>=5){task=scaffoldInstruction(task);steps=steps.map(item=>({...item,task:scaffoldInstruction(item.task)}))}
+ missions.push({region,title,task,shortcut,meaning,doc,steps,...extra})
+}
 const step=(task,hint,check)=>({task,hint,check});
 add(0,"The scattered message","Select all the text.","Ctrl + A","Select all","The crystal key is hidden beneath the old bridge.",[
 step("Select all of the message with Ctrl+A.","Click inside the document, then press Ctrl+A.",()=>state.selectAll&&getSelection().toString().trim()===$("editor").innerText.trim())
